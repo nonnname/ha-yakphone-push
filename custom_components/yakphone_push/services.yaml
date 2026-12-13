@@ -9,14 +9,14 @@ incoming_call:
           multiple: true
     caller_uri:
       required: true
-      example: "sip:100@example.invalid"
+      example: "sip:front-door@example.invalid"
       selector:
         text:
     caller_name:
-      example: "Front door"
+      example: "Front door intercom"
       selector:
         text:
     call_id:
-      example: "example-call-id"
+      example: "replace-with-intercom-call-id"
       selector:
         text:

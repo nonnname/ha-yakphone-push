@@ -53,6 +53,10 @@ def register_actions(hass: HomeAssistant) -> None:
             if not device or device.disabled_by:
                 unavailable += 1
                 continue
+            key = next((key for domain, key in device.identifiers if domain == DOMAIN), None)
+            if key not in phones:
+                unavailable += 1
+                continue
             if (
                 user
                 and not user.is_admin
@@ -64,10 +68,6 @@ def register_actions(hass: HomeAssistant) -> None:
                 )
             ):
                 raise Unauthorized(context=call.context)
-            key = next((key for domain, key in device.identifiers if domain == DOMAIN), None)
-            if key not in phones:
-                unavailable += 1
-                continue
             selected[key] = phones[key]
 
         results = await asyncio.gather(

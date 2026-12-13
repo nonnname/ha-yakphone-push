@@ -1,4 +1,4 @@
-"""Send one request to Yak Managed Relay without following redirects."""
+"""Shared delivery tracking and Managed Relay transport."""
 
 import asyncio
 import re
@@ -91,11 +91,10 @@ class Result:
     latency: int
 
 
-class Relay:
+class Delivery:
     """Per-device duplicate reservations. Store no phone credentials here."""
 
-    def __init__(self, session: aiohttp.ClientSession) -> None:
-        self.session = session
+    def __init__(self) -> None:
         self.on_result: Callable[[Result], None] | None = None
         self._active: dict[str, asyncio.Task[Result]] = {}
         self._completed: dict[str, tuple[float, Result]] = {}
@@ -117,13 +116,31 @@ class Relay:
         call_id = payload["call_id"]
         try:
             result = await self._request(token, payload, start)
-            if result.status not in {"rejected", "rate_limited", "connection_failed"}:
+            if result.status in {"accepted", "unknown_outcome", "timeout", "network_error"}:
                 self._completed[call_id] = (start + WINDOW, result)
             return result
         finally:
             self._active.pop(call_id, None)
 
     async def _request(self, token: str, payload: dict[str, str], start: float) -> Result:
+        status = await self._post(token, payload)
+        result = Result(status, datetime.now(UTC), round((monotonic() - start) * 1000))
+        if self.on_result:
+            self.on_result(result)
+        return result
+
+    async def _post(self, token, payload):
+        raise NotImplementedError
+
+
+class Relay(Delivery):
+    label = "Managed Relay"
+
+    def __init__(self, session: aiohttp.ClientSession) -> None:
+        super().__init__()
+        self.session = session
+
+    async def _post(self, token, payload):
         try:
             async with self.session.post(
                 URL, json={**payload, "token": token}, timeout=TIMEOUT, allow_redirects=False
@@ -142,7 +159,4 @@ class Relay:
             status = "timeout"
         except aiohttp.ClientError, OSError:
             status = "network_error"
-        result = Result(status, datetime.now(UTC), round((monotonic() - start) * 1000))
-        if self.on_result:
-            self.on_result(result)
-        return result
+        return status

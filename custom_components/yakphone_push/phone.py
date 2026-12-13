@@ -10,38 +10,43 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 
-from .api import Relay, Result
-from .const import CONF_YAK_PHONE_PUSH_TOKEN, DOMAIN
+from .api import Delivery, Result
+from .const import ALERT, CONF_YAK_PHONE_PUSH_TOKEN, DIRECT, DOMAIN, SECRET
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def fingerprint(subentry):
+    values = tuple(subentry.data.get(k) for k in (CONF_YAK_PHONE_PUSH_TOKEN, DIRECT, SECRET, ALERT))
+    return sha256(repr(values).encode()).digest()
 
 
 class Phone:
     """Track only non-sensitive metadata for the last completed attempt."""
 
-    def __init__(self, subentry: ConfigSubentry, relay: Relay) -> None:
+    def __init__(self, subentry: ConfigSubentry, relay: Delivery) -> None:
         self.subentry = subentry
         self.relay = relay
         self.relay.on_result = self._record
-        self._credential = sha256(subentry.data[CONF_YAK_PHONE_PUSH_TOKEN].encode()).digest()
+        self._credential = fingerprint(subentry)
         self.last: Result | None = None
         self.errors = 0
         self.listeners: set[Callable[[], None]] = set()
 
     def matches(self, subentry: ConfigSubentry) -> bool:
         """Config subentry data may be mutated in place by Home Assistant."""
-        return (
-            self._credential == sha256(subentry.data[CONF_YAK_PHONE_PUSH_TOKEN].encode()).digest()
-        )
+        return self._credential == fingerprint(subentry)
 
     @property
     def id(self) -> str:
         return self.subentry.subentry_id
 
     async def send(self, payload: dict[str, str]) -> None:
+        if not self.matches(self.subentry):
+            raise HomeAssistantError("Phone configuration changed. Retry after reload.")
         result = await self.relay.send(self.subentry.data[CONF_YAK_PHONE_PUSH_TOKEN], payload)
         if result.status != "accepted":
-            raise HomeAssistantError(f"Yak Managed Relay delivery failed ({result.status})")
+            raise HomeAssistantError(f"Yak {self.relay.label} delivery failed ({result.status})")
 
     def _record(self, result: Result) -> None:
         """Update diagnostics once per HTTP request, regardless of waiter count."""
@@ -78,5 +83,5 @@ class PhoneEntity(Entity):
             identifiers={(DOMAIN, phone.id)},
             name=phone.subentry.title,
             manufacturer="Yak Phone",
-            model="Managed Relay",
+            model=phone.relay.label,
         )

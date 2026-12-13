@@ -1,14 +1,17 @@
 {
   "domain": "yakphone_push",
   "name": "Yak Phone Push",
+  "categories": ["messaging_notifications.push_notifications"],
   "codeowners": [
     "@nonnname"
   ],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/nonnname/ha-yakphone-push",
   "integration_type": "service",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/nonnname/ha-yakphone-push/issues",
+  "requirements": ["h2==4.4.1"],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

@@ -190,6 +190,48 @@ async def test_lifecycle(tmp_path, monkeypatch):
         )
         assert session.post.call_args.kwargs["json"]["caller_name"] == "Test call"
         await run_blueprint(hass, device.id, session)
+        import base64
+
+        provider = AsyncMock()
+        provider.post.return_value = "accepted"
+        load_signer = MagicMock(side_effect=[FileNotFoundError(), provider, FileNotFoundError()])
+        monkeypatch.setattr("custom_components.yakphone_push.apns.AppleProvider.load", load_signer)
+
+        async def change(direct):
+            edit = await subs.async_init(
+                handler, context={"source": "reconfigure", "subentry_id": phone.id}
+            )
+            values = {**form("Changed", "c"), "direct_apns": direct}
+            if direct:
+                values["push_secret"] = base64.b64encode(bytes(32)).decode()
+            await subs.async_configure(edit["flow_id"], values)
+            await hass.async_block_till_done()
+
+        before = session.post.call_count
+        await change(True)
+        with pytest.raises(HomeAssistantError, match="1 of 1"):
+            await ring()
+        direct_phone = entry.runtime_data[phone.id]
+        assert direct_phone.last.status == "signer_unavailable"
+        hass.config_entries.async_update_subentry(
+            entry, entry.subentries[phone.id], title="Reload direct phone"
+        )
+        await hass.async_block_till_done()
+        assert entry.runtime_data[phone.id] is direct_phone
+        await ring()
+        provider.post.assert_awaited_once()
+        assert session.post.call_count == before
+        await change(False)
+        provider.close.assert_awaited_once()
+        await ring()
+        assert session.post.call_count == before + 1
+        await change(True)
+        with pytest.raises(HomeAssistantError, match="1 of 1"):
+            await ring()
+        assert entry.runtime_data[phone.id].last.status == "signer_unavailable"
+        assert load_signer.call_count == 3
+        provider.post.assert_awaited_once()
+        await change(False)
         await hass.config_entries.async_unload(entry.entry_id)
         assert all(x.state == "unavailable" for x in hass.states.async_all("notify"))
         await hass.config_entries.async_setup(entry.entry_id)
@@ -270,13 +312,22 @@ async def check_permissions_and_disabled(hass, first, second, session, monkeypat
         )
 
     before = session.post.call_count
+    registry = dr.async_get(hass)
+    stale = registry.async_get_or_create(
+        config_entry_id=first.config_entry_id,
+        identifiers={(DOMAIN, "stale-phone")},
+    )
     with monkeypatch.context() as patch:
         patch.setattr(type(hass.auth), "async_get_user", AsyncMock(return_value=user))
         for ids in orders:
             with pytest.raises(Unauthorized):
                 await send(ids, "unauthorized", Context(user_id="test-user"))
-    assert session.post.call_count == before
-    registry = dr.async_get(hass)
+        assert session.post.call_count == before
+        with pytest.raises(HomeAssistantError, match="1 of 2"):
+            await send([stale.id, first.id], "stale", Context(user_id="test-user"))
+        assert session.post.call_count == before + 1
+        assert session.post.call_args.kwargs["json"]["token"] == "a" * 64
+    before = session.post.call_count
     registry.async_update_device(second.id, disabled_by=dr.DeviceEntryDisabler.USER)
     try:
         for i, ids in enumerate(orders):

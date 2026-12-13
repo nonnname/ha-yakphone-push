@@ -4,11 +4,17 @@ import probatio as vol
 from homeassistant.config_entries import ConfigFlow, ConfigSubentryFlow
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
-from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.selector import (
+    BooleanSelector,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import normalize_token, validate_field
+from .apns import decode_secret
+from .const import ALERT, DEFAULT_SENDER, DIRECT, DOMAIN, NAME, PHONE, SECRET, SENDER
 from .const import CONF_YAK_PHONE_PUSH_TOKEN as TOKEN
-from .const import DEFAULT_SENDER, DOMAIN, NAME, PHONE, SENDER
 
 
 def phone_schema(current=None):
@@ -26,6 +32,11 @@ def phone_schema(current=None):
             vol.Required(CONF_NAME, default=current.title if current else ""): str,
             marker(vol.Secret(TOKEN)): password,
             vol.Required(SENDER, default=sender): str,
+            vol.Optional(
+                DIRECT, default=bool(current and current.data.get(DIRECT))
+            ): BooleanSelector(),
+            vol.Optional(vol.Secret(SECRET)): password,
+            vol.Optional(vol.Secret(ALERT)): password,
         }
     )
 
@@ -36,10 +47,33 @@ def parse_phone(values, phones=(), current=None):
         raise ValueError("invalid_name")
     raw = values.get(TOKEN, "")
     token = current.data[TOKEN] if current and not raw.strip() else normalize_token(raw)
-    if any(p is not current and p.data[TOKEN] == token for p in phones):
+    if any(p is not current and token in (p.data[TOKEN], p.data.get(ALERT)) for p in phones):
         raise ValueError("duplicate_token")
     sender = validate_field(values[SENDER].strip(), 1024, uri=True)
-    return title, {TOKEN: token, SENDER: sender}
+    data = {TOKEN: token, SENDER: sender}
+    secret = values.get(SECRET, "").strip()
+    alert = values.get(ALERT, "").strip()
+    if not values.get(DIRECT, current.data.get(DIRECT, False) if current else False):
+        if secret or alert:
+            raise ValueError("enable_direct")
+        return title, data
+    if current and current.data[TOKEN] == token:
+        if not secret or secret == current.data.get(SECRET):
+            alert = alert or current.data.get(ALERT, "")
+        secret = secret or current.data.get(SECRET, "")
+    decode_secret(secret)
+    data.update({DIRECT: True, SECRET: secret})
+    if alert:
+        try:
+            alert = normalize_token(alert)
+        except ValueError:
+            raise ValueError("invalid_alert") from None
+        if alert == token or any(
+            p is not current and alert in (p.data[TOKEN], p.data.get(ALERT)) for p in phones
+        ):
+            raise ValueError("invalid_alert")
+        data[ALERT] = alert
+    return title, data
 
 
 class YakFlow(ConfigFlow, domain=DOMAIN):
