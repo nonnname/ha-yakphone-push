@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pievienojiet tālruni",
+        "description": "Managed Relay koplieto push saturu ar Yak. Self-Hosted Push tos šifrē un nosūta tieši uz Apple. Iestatīšana neko nesūta.",
+        "data": {
+          "name": "Ierīces nosaukums",
+          "yak_phone_push_token": "Yak Phone Push marķieris",
+          "sender_uri": "Ziņojuma sūtītājs SIP URI",
+          "direct_apns": "Self-Hosted Push (tiešais Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (tikai ziņojumiem)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Atveriet Yak Phone → Settings → Push Notifications un kopējiet VoIP Push Token.",
+          "sender_uri": "Izmanto ziņojumiem un testa zvaniem. Testa poga zvana īstajam tālrunim bez SIP audio savienojuma.",
+          "direct_apns": "Nepieciešams Yak parakstīšanas fails Home Assistant un ražošanas lietotnē. Izslēdzot šo funkciju, tiek noņemti tiešie akreditācijas dati un tiek atlasīts Managed Relay.",
+          "push_secret": "Nepieciešams tiešai piegādei. Kopējiet push_secret no Self-Hosted Push šajā tālrunī.",
+          "alert_token": "Pēc izvēles zvaniem. Atkārtoti ievadiet ziņojumus, mainot tālruņa marķieri vai noslēpumu."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ielīmējiet derīgu heksadecimālo Yak Phone Push marķieri.",
+      "duplicate_token": "Šis Yak Phone Push marķieris jau ir konfigurēts.",
+      "invalid_name": "Ievadiet ierīces nosaukumu.",
+      "invalid_uri": "Ievadiet derīgu SIP URI.",
+      "invalid_field": "Pārbaudiet SIP URI garumu un rakstzīmes.",
+      "enable_direct": "Iespējojiet Self-Hosted Push, lai izmantotu tiešos akreditācijas datus.",
+      "invalid_alert": "Ievadiet atsevišķu, derīgu Yak Phone brīdinājuma marķieri ziņojumiem.",
+      "invalid_push_secret": "Ievadiet 32 baitu Base64 push_secret no Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Izmantojiet Pievienot tālruni esošajā integrācijā."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Tālrunis",
+      "initiate_flow": {
+        "user": "Pievienojiet tālruni"
+      },
+      "step": {
+        "user": {
+          "title": "Pievienojiet tālruni",
+          "description": "Managed Relay koplieto push saturu ar Yak. Self-Hosted Push tos šifrē un nosūta tieši uz Apple. Iestatīšana neko nesūta.",
+          "data": {
+            "name": "Ierīces nosaukums",
+            "yak_phone_push_token": "Yak Phone Push marķieris",
+            "sender_uri": "Ziņojuma sūtītājs SIP URI",
+            "direct_apns": "Self-Hosted Push (tiešais Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (tikai ziņojumiem)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Atveriet Yak Phone → Settings → Push Notifications un kopējiet VoIP Push Token.",
+            "sender_uri": "Izmanto ziņojumiem un testa zvaniem. Testa poga zvana īstajam tālrunim bez SIP audio savienojuma.",
+            "direct_apns": "Nepieciešams Yak parakstīšanas fails Home Assistant un ražošanas lietotnē. Izslēdzot šo funkciju, tiek noņemti tiešie akreditācijas dati un tiek atlasīts Managed Relay.",
+            "push_secret": "Nepieciešams tiešai piegādei. Kopējiet push_secret no Self-Hosted Push šajā tālrunī.",
+            "alert_token": "Pēc izvēles zvaniem. Atkārtoti ievadiet ziņojumus, mainot tālruņa marķieri vai noslēpumu."
+          }
+        },
+        "reconfigure": {
+          "title": "Pārkonfigurēt tālruni",
+          "description": "Atstājiet akreditācijas datus tukšus, lai tos saglabātu tam pašam tālrunim. Managed Relay koplieto push saturu ar Yak. Self-Hosted Push tos šifrē un nosūta tieši uz Apple. Iestatīšana neko nesūta.",
+          "data": {
+            "name": "Ierīces nosaukums",
+            "yak_phone_push_token": "Yak Phone Push marķieris",
+            "sender_uri": "Ziņojuma sūtītājs SIP URI",
+            "direct_apns": "Self-Hosted Push (tiešais Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (tikai ziņojumiem)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Atveriet Yak Phone → Settings → Push Notifications un kopējiet VoIP Push Token.",
+            "sender_uri": "Izmanto ziņojumiem un testa zvaniem. Testa poga zvana īstajam tālrunim bez SIP audio savienojuma.",
+            "direct_apns": "Nepieciešams Yak parakstīšanas fails Home Assistant un ražošanas lietotnē. Izslēdzot šo funkciju, tiek noņemti tiešie akreditācijas dati un tiek atlasīts Managed Relay.",
+            "push_secret": "Nepieciešams tiešai piegādei. Kopējiet push_secret no Self-Hosted Push šajā tālrunī.",
+            "alert_token": "Pēc izvēles zvaniem. Atkārtoti ievadiet ziņojumus, mainot tālruņa marķieri vai noslēpumu."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Ielīmējiet derīgu heksadecimālo Yak Phone Push marķieri.",
+        "duplicate_token": "Šis Yak Phone Push marķieris jau ir konfigurēts.",
+        "invalid_name": "Ievadiet ierīces nosaukumu.",
+        "invalid_uri": "Ievadiet derīgu SIP URI.",
+        "invalid_field": "Pārbaudiet SIP URI garumu un rakstzīmes.",
+        "enable_direct": "Iespējojiet Self-Hosted Push, lai izmantotu tiešos akreditācijas datus.",
+        "invalid_alert": "Ievadiet atsevišķu, derīgu Yak Phone brīdinājuma marķieri ziņojumiem.",
+        "invalid_push_secret": "Ievadiet 32 baitu Base64 push_secret no Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Zvanīt uz tālruni (tikai testam)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Pēdējais grūdiens"
+      },
+      "latency": {
+        "name": "Pēdējā nospiešanas latentums"
+      },
+      "status": {
+        "name": "Pēdējā nospiešanas statuss"
+      },
+      "errors": {
+        "name": "Push kļūdas"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Ienākošais zvans",
+      "description": "Pamodiniet atlasītos tālruņus, izmantojot to konfigurēto piegādes metodi. PBX ir jāpiegādā SIP zvans.",
+      "fields": {
+        "device_id": {
+          "name": "Tālruņi",
+          "description": "Tālruņi zvanīšanai."
+        },
+        "caller_uri": {
+          "name": "Zvanītājs SIP URI",
+          "description": "SIP zvanītāja adrese."
+        },
+        "caller_name": {
+          "name": "Zvanītāja vārds",
+          "description": "Tālruņa parādītais vārds."
+        },
+        "call_id": {
+          "name": "Zvana ID",
+          "description": "Atkārtoti izmantojiet PBX ID vienam un tam pašam zvanam. Izlaidiet jauna ID ģenerēšanu."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adăugați telefon",
+        "description": "Managed Relay partajează conținut push cu Yak. Self-Hosted Push le criptează și le trimite direct către Apple. Configurarea nu trimite nimic.",
+        "data": {
+          "name": "Numele dispozitivului",
+          "yak_phone_push_token": "Jeton Yak Phone Push",
+          "sender_uri": "Expeditorul mesajului SIP URI",
+          "direct_apns": "Self-Hosted Push (direct Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (numai mesaje)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Deschideți Yak Phone → Settings → Push Notifications și copiați VoIP Push Token.",
+          "sender_uri": "Folosit pentru mesaje și apeluri de testare. Butonul de testare sună un telefon real fără o conexiune audio SIP.",
+          "direct_apns": "Necesită fișierul de semnare Yak pe Home Assistant și aplicația de producție. Dezactivarea acestei opțiuni elimină acreditările directe și selectează Managed Relay.",
+          "push_secret": "Necesar pentru livrare directă. Copiați push_secret de pe Self-Hosted Push pe acest telefon.",
+          "alert_token": "Opțional pentru apeluri. Reintroduceți pentru mesaje când schimbați simbolul sau secretul telefonului."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Lipiți un token Yak Phone Push hexazecimal valid.",
+      "duplicate_token": "Acest token Yak Phone Push este deja configurat.",
+      "invalid_name": "Introduceți un nume de dispozitiv.",
+      "invalid_uri": "Introduceți un SIP URI valid.",
+      "invalid_field": "Verificați lungimea și caracterele SIP URI.",
+      "enable_direct": "Activați Self-Hosted Push pentru a utiliza acreditările directe.",
+      "invalid_alert": "Introduceți un simbol de alertă Yak Phone separat, valid pentru mesaje.",
+      "invalid_push_secret": "Introduceți Base64 push_secret de 32 de octeți din Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Utilizați Adăugați telefon pe integrarea existentă."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Adăugați telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Adăugați telefon",
+          "description": "Managed Relay partajează conținut push cu Yak. Self-Hosted Push le criptează și le trimite direct către Apple. Configurarea nu trimite nimic.",
+          "data": {
+            "name": "Numele dispozitivului",
+            "yak_phone_push_token": "Jeton Yak Phone Push",
+            "sender_uri": "Expeditorul mesajului SIP URI",
+            "direct_apns": "Self-Hosted Push (direct Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (numai mesaje)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Deschideți Yak Phone → Settings → Push Notifications și copiați VoIP Push Token.",
+            "sender_uri": "Folosit pentru mesaje și apeluri de testare. Butonul de testare sună un telefon real fără o conexiune audio SIP.",
+            "direct_apns": "Necesită fișierul de semnare Yak pe Home Assistant și aplicația de producție. Dezactivarea acestei opțiuni elimină acreditările directe și selectează Managed Relay.",
+            "push_secret": "Necesar pentru livrare directă. Copiați push_secret de pe Self-Hosted Push pe acest telefon.",
+            "alert_token": "Opțional pentru apeluri. Reintroduceți pentru mesaje când schimbați simbolul sau secretul telefonului."
+          }
+        },
+        "reconfigure": {
+          "title": "Reconfigurați telefonul",
+          "description": "Lăsați acreditările necompletate pentru a le păstra pentru același telefon. Managed Relay partajează conținut push cu Yak. Self-Hosted Push le criptează și le trimite direct către Apple. Configurarea nu trimite nimic.",
+          "data": {
+            "name": "Numele dispozitivului",
+            "yak_phone_push_token": "Jeton Yak Phone Push",
+            "sender_uri": "Expeditorul mesajului SIP URI",
+            "direct_apns": "Self-Hosted Push (direct Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (numai mesaje)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Deschideți Yak Phone → Settings → Push Notifications și copiați VoIP Push Token.",
+            "sender_uri": "Folosit pentru mesaje și apeluri de testare. Butonul de testare sună un telefon real fără o conexiune audio SIP.",
+            "direct_apns": "Necesită fișierul de semnare Yak pe Home Assistant și aplicația de producție. Dezactivarea acestei opțiuni elimină acreditările directe și selectează Managed Relay.",
+            "push_secret": "Necesar pentru livrare directă. Copiați push_secret de pe Self-Hosted Push pe acest telefon.",
+            "alert_token": "Opțional pentru apeluri. Reintroduceți pentru mesaje când schimbați simbolul sau secretul telefonului."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Lipiți un token Yak Phone Push hexazecimal valid.",
+        "duplicate_token": "Acest token Yak Phone Push este deja configurat.",
+        "invalid_name": "Introduceți un nume de dispozitiv.",
+        "invalid_uri": "Introduceți un SIP URI valid.",
+        "invalid_field": "Verificați lungimea și caracterele SIP URI.",
+        "enable_direct": "Activați Self-Hosted Push pentru a utiliza acreditările directe.",
+        "invalid_alert": "Introduceți un simbol de alertă Yak Phone separat, valid pentru mesaje.",
+        "invalid_push_secret": "Introduceți Base64 push_secret de 32 de octeți din Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Sună telefon (numai test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Ultima împingere"
+      },
+      "latency": {
+        "name": "Latența ultimului push"
+      },
+      "status": {
+        "name": "Starea ultimului push"
+      },
+      "errors": {
+        "name": "Erori push"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Apel primit",
+      "description": "Treziți telefoanele selectate folosind metoda lor de livrare configurată. PBX trebuie să livreze apelul SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Telefoane",
+          "description": "Telefoane să sune."
+        },
+        "caller_uri": {
+          "name": "Apelant SIP URI",
+          "description": "SIP adresa apelantului."
+        },
+        "caller_name": {
+          "name": "Numele apelantului",
+          "description": "Numele afișat de telefon."
+        },
+        "call_id": {
+          "name": "ID de apel",
+          "description": "Reutilizați ID-ul PBX pentru același apel. Omiteți generarea unui nou ID."
+        }
+      }
+    }
+  }
+}

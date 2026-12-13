@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shto telefonin",
+        "description": "Managed Relay ndan përmbajtjen push me Yak. Self-Hosted Push i kodon ato dhe i dërgon drejtpërdrejt te Apple. Konfigurimi nuk dërgon asgjë.",
+        "data": {
+          "name": "Emri i pajisjes",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Dërguesi i mesazhit SIP URI",
+          "direct_apns": "Self-Hosted Push (drejtpërdrejt Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (vetëm mesazhet)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Hapni Yak Phone → Settings → Push Notifications dhe kopjoni VoIP Push Token.",
+          "sender_uri": "Përdoret për mesazhe dhe telefonata testuese. Butoni i testimit bie në një telefon të vërtetë pa një lidhje audio SIP.",
+          "direct_apns": "Kërkon skedarin e nënshkrimit Yak në Home Assistant dhe aplikacionin e prodhimit. Çaktivizimi i kësaj heq kredencialet e drejtpërdrejta dhe zgjedh Managed Relay.",
+          "push_secret": "Kërkohet për dërgesë direkte. Kopjo push_secret nga Self-Hosted Push në këtë telefon.",
+          "alert_token": "Opsionale për thirrje. Rivendosni për mesazhe kur ndryshoni kodin ose sekretin e telefonit."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ngjit një shenjë të vlefshme heksadecimal Yak Phone Push.",
+      "duplicate_token": "Ky Token Yak Phone Push është konfiguruar tashmë.",
+      "invalid_name": "Futni një emër pajisjeje.",
+      "invalid_uri": "Fut një SIP URI të vlefshme.",
+      "invalid_field": "Kontrolloni gjatësinë dhe karakteret e SIP URI.",
+      "enable_direct": "Aktivizo Self-Hosted Push për të përdorur kredencialet e drejtpërdrejta.",
+      "invalid_alert": "Fut një shenjë alarmi të veçantë, të vlefshme Yak Phone për mesazhet.",
+      "invalid_push_secret": "Futni Base64 32 bajt push_secret nga Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Përdorni Shto telefonin në integrimin ekzistues."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefoni",
+      "initiate_flow": {
+        "user": "Shto telefonin"
+      },
+      "step": {
+        "user": {
+          "title": "Shto telefonin",
+          "description": "Managed Relay ndan përmbajtjen push me Yak. Self-Hosted Push i kodon ato dhe i dërgon drejtpërdrejt te Apple. Konfigurimi nuk dërgon asgjë.",
+          "data": {
+            "name": "Emri i pajisjes",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Dërguesi i mesazhit SIP URI",
+            "direct_apns": "Self-Hosted Push (drejtpërdrejt Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (vetëm mesazhet)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Hapni Yak Phone → Settings → Push Notifications dhe kopjoni VoIP Push Token.",
+            "sender_uri": "Përdoret për mesazhe dhe telefonata testuese. Butoni i testimit bie në një telefon të vërtetë pa një lidhje audio SIP.",
+            "direct_apns": "Kërkon skedarin e nënshkrimit Yak në Home Assistant dhe aplikacionin e prodhimit. Çaktivizimi i kësaj heq kredencialet e drejtpërdrejta dhe zgjedh Managed Relay.",
+            "push_secret": "Kërkohet për dërgesë direkte. Kopjo push_secret nga Self-Hosted Push në këtë telefon.",
+            "alert_token": "Opsionale për thirrje. Rivendosni për mesazhe kur ndryshoni kodin ose sekretin e telefonit."
+          }
+        },
+        "reconfigure": {
+          "title": "Rikonfiguro telefonin",
+          "description": "Lërini kredencialet bosh për t'i mbajtur ato për të njëjtin telefon. Managed Relay ndan përmbajtjen push me Yak. Self-Hosted Push i kodon ato dhe i dërgon drejtpërdrejt te Apple. Konfigurimi nuk dërgon asgjë.",
+          "data": {
+            "name": "Emri i pajisjes",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Dërguesi i mesazhit SIP URI",
+            "direct_apns": "Self-Hosted Push (drejtpërdrejt Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (vetëm mesazhet)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Hapni Yak Phone → Settings → Push Notifications dhe kopjoni VoIP Push Token.",
+            "sender_uri": "Përdoret për mesazhe dhe telefonata testuese. Butoni i testimit bie në një telefon të vërtetë pa një lidhje audio SIP.",
+            "direct_apns": "Kërkon skedarin e nënshkrimit Yak në Home Assistant dhe aplikacionin e prodhimit. Çaktivizimi i kësaj heq kredencialet e drejtpërdrejta dhe zgjedh Managed Relay.",
+            "push_secret": "Kërkohet për dërgesë direkte. Kopjo push_secret nga Self-Hosted Push në këtë telefon.",
+            "alert_token": "Opsionale për thirrje. Rivendosni për mesazhe kur ndryshoni kodin ose sekretin e telefonit."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Ngjit një shenjë të vlefshme heksadecimal Yak Phone Push.",
+        "duplicate_token": "Ky Token Yak Phone Push është konfiguruar tashmë.",
+        "invalid_name": "Futni një emër pajisjeje.",
+        "invalid_uri": "Fut një SIP URI të vlefshme.",
+        "invalid_field": "Kontrolloni gjatësinë dhe karakteret e SIP URI.",
+        "enable_direct": "Aktivizo Self-Hosted Push për të përdorur kredencialet e drejtpërdrejta.",
+        "invalid_alert": "Fut një shenjë alarmi të veçantë, të vlefshme Yak Phone për mesazhet.",
+        "invalid_push_secret": "Futni Base64 32 bajt push_secret nga Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Zilja e telefonit (vetëm provë)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Shtytja e fundit"
+      },
+      "latency": {
+        "name": "Vonesa e shtytjes së fundit"
+      },
+      "status": {
+        "name": "Statusi i shtytjes së fundit"
+      },
+      "errors": {
+        "name": "Gabimet e shtytjes"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Telefonatë hyrëse",
+      "description": "Zgjoni telefonat e zgjedhur duke përdorur metodën e tyre të konfiguruar të dorëzimit. PBX duhet të kryejë thirrjen SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonat",
+          "description": "Telefonat të bien."
+        },
+        "caller_uri": {
+          "name": "Telefonuesi SIP URI",
+          "description": "SIP adresa e telefonuesit."
+        },
+        "caller_name": {
+          "name": "Emri i thirrësit",
+          "description": "Emri i shfaqur nga telefoni."
+        },
+        "call_id": {
+          "name": "ID e thirrjes",
+          "description": "Ripërdorni ID-në PBX për të njëjtën telefonatë. Hiq për të krijuar një ID të re."
+        }
+      }
+    }
+  }
+}

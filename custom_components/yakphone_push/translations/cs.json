@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přidat telefon",
+        "description": "Managed Relay sdílí obsah push se Yak. Self-Hosted Push je zašifruje a odešle přímo do Apple. Instalační program nic neodesílá.",
+        "data": {
+          "name": "Název zařízení",
+          "yak_phone_push_token": "Token Yak Phone Push",
+          "sender_uri": "Odesílatel zpráv SIP URI",
+          "direct_apns": "Self-Hosted Push (přímý Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (pouze zprávy)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Otevřete Yak Phone → Settings → Push Notifications a zkopírujte VoIP Push Token.",
+          "sender_uri": "Používá se pro zprávy a testovací hovory. Testovací tlačítko zazvoní skutečný telefon bez zvukového připojení SIP.",
+          "direct_apns": "Vyžaduje podpisový soubor Yak na Home Assistant a produkční aplikaci. Vypnutím této možnosti odeberete přímá pověření a vyberete Managed Relay.",
+          "push_secret": "Vyžaduje se pro přímé doručení. Zkopírujte push_secret z Self-Hosted Push na tomto telefonu.",
+          "alert_token": "Volitelné pro hovory. Při změně tokenu telefonu nebo tajného klíče zadejte zprávy znovu."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Vložte platný hexadecimální token Yak Phone Push.",
+      "duplicate_token": "Tento token Yak Phone Push je již nakonfigurován.",
+      "invalid_name": "Zadejte název zařízení.",
+      "invalid_uri": "Zadejte platný SIP URI.",
+      "invalid_field": "Zkontrolujte délku a znaky SIP URI.",
+      "enable_direct": "Povolte Self-Hosted Push pro použití přímých přihlašovacích údajů.",
+      "invalid_alert": "Zadejte samostatný platný token výstrahy Yak Phone pro zprávy.",
+      "invalid_push_secret": "Zadejte 32bajtový Base64 push_secret z Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Na existující integraci použijte Přidat telefon."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Přidat telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Přidat telefon",
+          "description": "Managed Relay sdílí obsah push se Yak. Self-Hosted Push je zašifruje a odešle přímo do Apple. Instalační program nic neodesílá.",
+          "data": {
+            "name": "Název zařízení",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Odesílatel zpráv SIP URI",
+            "direct_apns": "Self-Hosted Push (přímý Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (pouze zprávy)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Otevřete Yak Phone → Settings → Push Notifications a zkopírujte VoIP Push Token.",
+            "sender_uri": "Používá se pro zprávy a testovací hovory. Testovací tlačítko zazvoní skutečný telefon bez zvukového připojení SIP.",
+            "direct_apns": "Vyžaduje podpisový soubor Yak na Home Assistant a produkční aplikaci. Vypnutím této možnosti odeberete přímá pověření a vyberete Managed Relay.",
+            "push_secret": "Vyžaduje se pro přímé doručení. Zkopírujte push_secret z Self-Hosted Push na tomto telefonu.",
+            "alert_token": "Volitelné pro hovory. Při změně tokenu telefonu nebo tajného klíče zadejte zprávy znovu."
+          }
+        },
+        "reconfigure": {
+          "title": "Překonfigurujte telefon",
+          "description": "Nechte přihlašovací údaje prázdné, abyste je ponechali pro stejný telefon. Managed Relay sdílí obsah push se Yak. Self-Hosted Push je zašifruje a odešle přímo do Apple. Instalační program nic neodesílá.",
+          "data": {
+            "name": "Název zařízení",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Odesílatel zpráv SIP URI",
+            "direct_apns": "Self-Hosted Push (přímý Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (pouze zprávy)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Otevřete Yak Phone → Settings → Push Notifications a zkopírujte VoIP Push Token.",
+            "sender_uri": "Používá se pro zprávy a testovací hovory. Testovací tlačítko zazvoní skutečný telefon bez zvukového připojení SIP.",
+            "direct_apns": "Vyžaduje podpisový soubor Yak na Home Assistant a produkční aplikaci. Vypnutím této možnosti odeberete přímá pověření a vyberete Managed Relay.",
+            "push_secret": "Vyžaduje se pro přímé doručení. Zkopírujte push_secret z Self-Hosted Push na tomto telefonu.",
+            "alert_token": "Volitelné pro hovory. Při změně tokenu telefonu nebo tajného klíče zadejte zprávy znovu."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Vložte platný hexadecimální token Yak Phone Push.",
+        "duplicate_token": "Tento token Yak Phone Push je již nakonfigurován.",
+        "invalid_name": "Zadejte název zařízení.",
+        "invalid_uri": "Zadejte platný SIP URI.",
+        "invalid_field": "Zkontrolujte délku a znaky SIP URI.",
+        "enable_direct": "Povolte Self-Hosted Push pro použití přímých přihlašovacích údajů.",
+        "invalid_alert": "Zadejte samostatný platný token výstrahy Yak Phone pro zprávy.",
+        "invalid_push_secret": "Zadejte 32bajtový Base64 push_secret z Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Prozvonit telefon (pouze test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Poslední zatlačení"
+      },
+      "latency": {
+        "name": "Latence posledního stisknutí"
+      },
+      "status": {
+        "name": "Stav posledního stisknutí"
+      },
+      "errors": {
+        "name": "Chyby push"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Příchozí hovor",
+      "description": "Probudit vybrané telefony pomocí jejich nakonfigurovaného způsobu doručení. PBX musí doručit volání SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Telefony",
+          "description": "Telefony na zvonění."
+        },
+        "caller_uri": {
+          "name": "Volající SIP URI",
+          "description": "SIP adresa volajícího."
+        },
+        "caller_name": {
+          "name": "Jméno volajícího",
+          "description": "Zobrazovaný název zobrazený telefonem."
+        },
+        "call_id": {
+          "name": "ID hovoru",
+          "description": "Znovu použijte ID PBX pro stejné volání. Vynechejte vygenerování nového ID."
+        }
+      }
+    }
+  }
+}

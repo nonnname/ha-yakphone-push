@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "전화 추가",
+        "description": "Managed Relay는 Yak와 푸시 콘텐츠를 공유합니다. Self-Hosted Push는 이를 암호화하여 Apple로 직접 보냅니다. 설치 프로그램은 아무 것도 보내지 않습니다.",
+        "data": {
+          "name": "장치 이름",
+          "yak_phone_push_token": "Yak Phone Push 토큰",
+          "sender_uri": "메시지 발신자 SIP URI",
+          "direct_apns": "Self-Hosted Push(직접 Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token(메시지만)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications를 열고 VoIP Push Token를 복사합니다.",
+          "sender_uri": "메시지 및 테스트 호출에 사용됩니다. 테스트 버튼은 SIP 오디오 연결 없이 실제 전화기에서 벨을 울립니다.",
+          "direct_apns": "Home Assistant 및 프로덕션 앱에 Yak 서명 파일이 필요합니다. 이 기능을 끄면 직접 자격 증명이 제거되고 Managed Relay가 선택됩니다.",
+          "push_secret": "직접 배송에 필요합니다. 이 전화기의 Self-Hosted Push에서 push_secret를 복사합니다.",
+          "alert_token": "통화의 경우 선택 사항입니다. 전화 토큰이나 비밀번호를 변경할 때 메시지를 다시 입력하세요."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "유효한 16진수 Yak Phone Push 토큰을 붙여넣으세요.",
+      "duplicate_token": "이 Yak Phone Push 토큰은 이미 구성되어 있습니다.",
+      "invalid_name": "장치 이름을 입력하세요.",
+      "invalid_uri": "유효한 SIP URI를 입력하세요.",
+      "invalid_field": "SIP URI의 길이와 문자를 확인하세요.",
+      "enable_direct": "직접 자격 증명을 사용하려면 Self-Hosted Push를 활성화하세요.",
+      "invalid_alert": "메시지에 대해 별도의 유효한 Yak Phone 경고 토큰을 입력하세요.",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push에서 32바이트 Base64 push_secret를 입력합니다."
+    },
+    "abort": {
+      "single_instance_allowed": "기존 통합에서 전화 추가를 사용하세요."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "전화",
+      "initiate_flow": {
+        "user": "전화 추가"
+      },
+      "step": {
+        "user": {
+          "title": "전화 추가",
+          "description": "Managed Relay는 Yak와 푸시 콘텐츠를 공유합니다. Self-Hosted Push는 이를 암호화하여 Apple로 직접 보냅니다. 설치 프로그램은 아무 것도 보내지 않습니다.",
+          "data": {
+            "name": "장치 이름",
+            "yak_phone_push_token": "Yak Phone Push 토큰",
+            "sender_uri": "메시지 발신자 SIP URI",
+            "direct_apns": "Self-Hosted Push(직접 Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token(메시지만)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications를 열고 VoIP Push Token를 복사합니다.",
+            "sender_uri": "메시지 및 테스트 호출에 사용됩니다. 테스트 버튼은 SIP 오디오 연결 없이 실제 전화기에서 벨을 울립니다.",
+            "direct_apns": "Home Assistant 및 프로덕션 앱에 Yak 서명 파일이 필요합니다. 이 기능을 끄면 직접 자격 증명이 제거되고 Managed Relay가 선택됩니다.",
+            "push_secret": "직접 배송에 필요합니다. 이 전화기의 Self-Hosted Push에서 push_secret를 복사합니다.",
+            "alert_token": "통화의 경우 선택 사항입니다. 전화 토큰이나 비밀번호를 변경할 때 메시지를 다시 입력하세요."
+          }
+        },
+        "reconfigure": {
+          "title": "전화 재구성",
+          "description": "동일한 전화기에 대해 자격 증명을 유지하려면 자격 증명을 비워 두세요. Managed Relay는 Yak와 푸시 콘텐츠를 공유합니다. Self-Hosted Push는 이를 암호화하여 Apple로 직접 보냅니다. 설치 프로그램은 아무 것도 보내지 않습니다.",
+          "data": {
+            "name": "장치 이름",
+            "yak_phone_push_token": "Yak Phone Push 토큰",
+            "sender_uri": "메시지 발신자 SIP URI",
+            "direct_apns": "Self-Hosted Push(직접 Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token(메시지만)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications를 열고 VoIP Push Token를 복사합니다.",
+            "sender_uri": "메시지 및 테스트 호출에 사용됩니다. 테스트 버튼은 SIP 오디오 연결 없이 실제 전화기에서 벨을 울립니다.",
+            "direct_apns": "Home Assistant 및 프로덕션 앱에 Yak 서명 파일이 필요합니다. 이 기능을 끄면 직접 자격 증명이 제거되고 Managed Relay가 선택됩니다.",
+            "push_secret": "직접 배송에 필요합니다. 이 전화기의 Self-Hosted Push에서 push_secret를 복사합니다.",
+            "alert_token": "통화의 경우 선택 사항입니다. 전화 토큰이나 비밀번호를 변경할 때 메시지를 다시 입력하세요."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "유효한 16진수 Yak Phone Push 토큰을 붙여넣으세요.",
+        "duplicate_token": "이 Yak Phone Push 토큰은 이미 구성되어 있습니다.",
+        "invalid_name": "장치 이름을 입력하세요.",
+        "invalid_uri": "유효한 SIP URI를 입력하세요.",
+        "invalid_field": "SIP URI의 길이와 문자를 확인하세요.",
+        "enable_direct": "직접 자격 증명을 사용하려면 Self-Hosted Push를 활성화하세요.",
+        "invalid_alert": "메시지에 대해 별도의 유효한 Yak Phone 경고 토큰을 입력하세요.",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push에서 32바이트 Base64 push_secret를 입력합니다."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "전화벨 울리기(테스트 전용)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "마지막 푸시"
+      },
+      "latency": {
+        "name": "마지막 푸시 대기 시간"
+      },
+      "status": {
+        "name": "마지막 푸시 상태"
+      },
+      "errors": {
+        "name": "푸시 오류"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "전화 수신",
+      "description": "구성된 전달 방법을 사용하여 선택한 전화기를 깨우십시오. PBX는 SIP 호출을 전달해야 합니다.",
+      "fields": {
+        "device_id": {
+          "name": "전화기",
+          "description": "벨이 울리는 전화."
+        },
+        "caller_uri": {
+          "name": "발신자 SIP URI",
+          "description": "발신자의 SIP 주소입니다."
+        },
+        "caller_name": {
+          "name": "발신자 이름",
+          "description": "전화기에 표시되는 표시 이름입니다."
+        },
+        "call_id": {
+          "name": "통화 ID",
+          "description": "동일한 통화에 PBX ID를 재사용하세요. 새 ID를 생성하려면 생략하세요."
+        }
+      }
+    }
+  }
+}

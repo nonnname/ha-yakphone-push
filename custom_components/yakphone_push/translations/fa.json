@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "تلفن را اضافه کنید",
+        "description": "Managed Relay محتویات فشار را با Yak به اشتراک می گذارد. Self-Hosted Push آنها را رمزگذاری می کند و مستقیماً به Apple ارسال می کند. راه اندازی چیزی ارسال نمی کند.",
+        "data": {
+          "name": "نام دستگاه",
+          "yak_phone_push_token": "رمز Yak Phone Push",
+          "sender_uri": "فرستنده پیام SIP URI",
+          "direct_apns": "Self-Hosted Push (مستقیم Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (فقط پیام ها)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications را باز کرده و VoIP Push Token را کپی کنید.",
+          "sender_uri": "برای پیام ها و تماس های آزمایشی استفاده می شود. دکمه تست یک تلفن واقعی بدون اتصال صوتی SIP زنگ می زند.",
+          "direct_apns": "به فایل امضای Yak در Home Assistant و برنامه تولید نیاز دارد. با خاموش کردن این حالت، اعتبار مستقیم حذف می شود و Managed Relay انتخاب می شود.",
+          "push_secret": "برای تحویل مستقیم مورد نیاز است. push_secret را از Self-Hosted Push در این گوشی کپی کنید.",
+          "alert_token": "اختیاری برای تماس. هنگام تغییر رمز یا رمز تلفن، پیام‌ها را دوباره وارد کنید."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "یک توکن هگزادسیمال معتبر Yak Phone Push جایگذاری کنید.",
+      "duplicate_token": "این رمز Yak Phone Push قبلاً پیکربندی شده است.",
+      "invalid_name": "نام دستگاه را وارد کنید.",
+      "invalid_uri": "یک SIP URI معتبر وارد کنید.",
+      "invalid_field": "طول و کاراکترهای SIP URI را بررسی کنید.",
+      "enable_direct": "Self-Hosted Push را برای استفاده از اعتبار مستقیم فعال کنید.",
+      "invalid_alert": "یک رمز هشدار جداگانه و معتبر Yak Phone برای پیام ها وارد کنید.",
+      "invalid_push_secret": "Base64 push_secret 32 بایتی را از Yak Phone Self-Hosted Push وارد کنید."
+    },
+    "abort": {
+      "single_instance_allowed": "از افزودن تلفن در ادغام موجود استفاده کنید."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "تلفن",
+      "initiate_flow": {
+        "user": "تلفن را اضافه کنید"
+      },
+      "step": {
+        "user": {
+          "title": "تلفن را اضافه کنید",
+          "description": "Managed Relay محتویات فشار را با Yak به اشتراک می گذارد. Self-Hosted Push آنها را رمزگذاری می کند و مستقیماً به Apple ارسال می کند. راه اندازی چیزی ارسال نمی کند.",
+          "data": {
+            "name": "نام دستگاه",
+            "yak_phone_push_token": "رمز Yak Phone Push",
+            "sender_uri": "فرستنده پیام SIP URI",
+            "direct_apns": "Self-Hosted Push (مستقیم Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (فقط پیام ها)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications را باز کرده و VoIP Push Token را کپی کنید.",
+            "sender_uri": "برای پیام ها و تماس های آزمایشی استفاده می شود. دکمه تست یک تلفن واقعی بدون اتصال صوتی SIP زنگ می زند.",
+            "direct_apns": "به فایل امضای Yak در Home Assistant و برنامه تولید نیاز دارد. با خاموش کردن این حالت، اعتبار مستقیم حذف می شود و Managed Relay انتخاب می شود.",
+            "push_secret": "برای تحویل مستقیم مورد نیاز است. push_secret را از Self-Hosted Push در این گوشی کپی کنید.",
+            "alert_token": "اختیاری برای تماس. هنگام تغییر رمز یا رمز تلفن، پیام‌ها را دوباره وارد کنید."
+          }
+        },
+        "reconfigure": {
+          "title": "تنظیم مجدد گوشی",
+          "description": "اعتبارنامه ها را خالی بگذارید تا برای همان تلفن نگه دارید. Managed Relay محتویات فشار را با Yak به اشتراک می گذارد. Self-Hosted Push آنها را رمزگذاری می کند و مستقیماً به Apple ارسال می کند. راه اندازی چیزی ارسال نمی کند.",
+          "data": {
+            "name": "نام دستگاه",
+            "yak_phone_push_token": "رمز Yak Phone Push",
+            "sender_uri": "فرستنده پیام SIP URI",
+            "direct_apns": "Self-Hosted Push (مستقیم Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (فقط پیام ها)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications را باز کرده و VoIP Push Token را کپی کنید.",
+            "sender_uri": "برای پیام ها و تماس های آزمایشی استفاده می شود. دکمه تست یک تلفن واقعی بدون اتصال صوتی SIP زنگ می زند.",
+            "direct_apns": "به فایل امضای Yak در Home Assistant و برنامه تولید نیاز دارد. با خاموش کردن این حالت، اعتبار مستقیم حذف می شود و Managed Relay انتخاب می شود.",
+            "push_secret": "برای تحویل مستقیم مورد نیاز است. push_secret را از Self-Hosted Push در این گوشی کپی کنید.",
+            "alert_token": "اختیاری برای تماس. هنگام تغییر رمز یا رمز تلفن، پیام‌ها را دوباره وارد کنید."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "یک توکن هگزادسیمال معتبر Yak Phone Push جایگذاری کنید.",
+        "duplicate_token": "این رمز Yak Phone Push قبلاً پیکربندی شده است.",
+        "invalid_name": "نام دستگاه را وارد کنید.",
+        "invalid_uri": "یک SIP URI معتبر وارد کنید.",
+        "invalid_field": "طول و کاراکترهای SIP URI را بررسی کنید.",
+        "enable_direct": "Self-Hosted Push را برای استفاده از اعتبار مستقیم فعال کنید.",
+        "invalid_alert": "یک رمز هشدار جداگانه و معتبر Yak Phone برای پیام ها وارد کنید.",
+        "invalid_push_secret": "Base64 push_secret 32 بایتی را از Yak Phone Self-Hosted Push وارد کنید."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "زنگ تلفن (فقط تست)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "آخرین فشار"
+      },
+      "latency": {
+        "name": "تأخیر آخرین فشار"
+      },
+      "status": {
+        "name": "وضعیت آخرین فشار"
+      },
+      "errors": {
+        "name": "خطاهای فشار"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "تماس ورودی",
+      "description": "تلفن های انتخاب شده را با استفاده از روش تحویل پیکربندی شده آنها بیدار کنید. PBX باید تماس SIP را ارائه دهد.",
+      "fields": {
+        "device_id": {
+          "name": "تلفن ها",
+          "description": "تلفن ها برای زنگ زدن"
+        },
+        "caller_uri": {
+          "name": "تماس گیرنده SIP URI",
+          "description": "آدرس SIP تماس گیرنده."
+        },
+        "caller_name": {
+          "name": "نام تماس گیرنده",
+          "description": "نام نمایش داده شده توسط تلفن."
+        },
+        "call_id": {
+          "name": "شناسه تماس",
+          "description": "برای همان تماس، از شناسه PBX دوباره استفاده کنید. از تولید یک شناسه جدید صرف نظر کنید."
+        }
+      }
+    }
+  }
+}

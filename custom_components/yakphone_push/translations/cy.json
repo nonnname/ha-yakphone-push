@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ychwanegu ffôn",
+        "description": "Mae Managed Relay yn rhannu cynnwys gwthio â Yak. Mae Self-Hosted Push yn eu hamgryptio ac yn eu hanfon yn uniongyrchol i Apple. Nid yw'r gosodiad yn anfon dim.",
+        "data": {
+          "name": "Enw dyfais",
+          "yak_phone_push_token": "Tocyn Yak Phone Push",
+          "sender_uri": "Anfonwr y neges SIP URI",
+          "direct_apns": "Self-Hosted Push (uniongyrchol Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (negeseuon yn unig)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Agor Yak Phone → Settings → Push Notifications a chopïo'r VoIP Push Token.",
+          "sender_uri": "Defnyddir ar gyfer negeseuon a galwadau prawf. Mae'r botwm prawf yn canu ffôn go iawn heb gysylltiad sain SIP.",
+          "direct_apns": "Yn gofyn am ffeil arwyddo Yak ar Home Assistant a'r app cynhyrchu. Mae diffodd hwn yn dileu manylion adnabod uniongyrchol ac yn dewis Managed Relay.",
+          "push_secret": "Yn ofynnol ar gyfer danfoniad uniongyrchol. Copïwch push_secret o Self-Hosted Push ar y ffôn hwn.",
+          "alert_token": "Dewisol ar gyfer galwadau. Ail-gofnodwch ar gyfer negeseuon wrth newid y tocyn ffôn neu'r gyfrinach."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Gludo Tocyn Yak Phone Push hecsadegol dilys.",
+      "duplicate_token": "Mae'r Tocyn Yak Phone Push hwn eisoes wedi'i ffurfweddu.",
+      "invalid_name": "Rhowch enw dyfais.",
+      "invalid_uri": "Rhowch SIP URI dilys.",
+      "invalid_field": "Gwiriwch hyd a chymeriadau'r SIP URI.",
+      "enable_direct": "Galluogi Self-Hosted Push i ddefnyddio'r manylion uniongyrchol.",
+      "invalid_alert": "Rhowch docyn rhybuddio Yak Phone dilys ar wahân ar gyfer negeseuon.",
+      "invalid_push_secret": "Rhowch y Base64 push_secret 32-byte o Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Defnyddiwch Ychwanegu ffôn ar yr integreiddiad presennol."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Ffon",
+      "initiate_flow": {
+        "user": "Ychwanegu ffôn"
+      },
+      "step": {
+        "user": {
+          "title": "Ychwanegu ffôn",
+          "description": "Mae Managed Relay yn rhannu cynnwys gwthio â Yak. Mae Self-Hosted Push yn eu hamgryptio ac yn eu hanfon yn uniongyrchol i Apple. Nid yw'r gosodiad yn anfon dim.",
+          "data": {
+            "name": "Enw dyfais",
+            "yak_phone_push_token": "Tocyn Yak Phone Push",
+            "sender_uri": "Anfonwr y neges SIP URI",
+            "direct_apns": "Self-Hosted Push (uniongyrchol Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (negeseuon yn unig)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Agor Yak Phone → Settings → Push Notifications a chopïo'r VoIP Push Token.",
+            "sender_uri": "Defnyddir ar gyfer negeseuon a galwadau prawf. Mae'r botwm prawf yn canu ffôn go iawn heb gysylltiad sain SIP.",
+            "direct_apns": "Yn gofyn am ffeil arwyddo Yak ar Home Assistant a'r app cynhyrchu. Mae diffodd hwn yn dileu manylion adnabod uniongyrchol ac yn dewis Managed Relay.",
+            "push_secret": "Yn ofynnol ar gyfer danfoniad uniongyrchol. Copïwch push_secret o Self-Hosted Push ar y ffôn hwn.",
+            "alert_token": "Dewisol ar gyfer galwadau. Ail-gofnodwch ar gyfer negeseuon wrth newid y tocyn ffôn neu'r gyfrinach."
+          }
+        },
+        "reconfigure": {
+          "title": "Ail-ffurfweddu ffôn",
+          "description": "Gadewch y manylion adnabod yn wag i'w cadw ar gyfer yr un ffôn. Mae Managed Relay yn rhannu cynnwys gwthio â Yak. Mae Self-Hosted Push yn eu hamgryptio ac yn eu hanfon yn uniongyrchol i Apple. Nid yw'r gosodiad yn anfon dim.",
+          "data": {
+            "name": "Enw dyfais",
+            "yak_phone_push_token": "Tocyn Yak Phone Push",
+            "sender_uri": "Anfonwr y neges SIP URI",
+            "direct_apns": "Self-Hosted Push (uniongyrchol Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (negeseuon yn unig)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Agor Yak Phone → Settings → Push Notifications a chopïo'r VoIP Push Token.",
+            "sender_uri": "Defnyddir ar gyfer negeseuon a galwadau prawf. Mae'r botwm prawf yn canu ffôn go iawn heb gysylltiad sain SIP.",
+            "direct_apns": "Yn gofyn am ffeil arwyddo Yak ar Home Assistant a'r app cynhyrchu. Mae diffodd hwn yn dileu manylion adnabod uniongyrchol ac yn dewis Managed Relay.",
+            "push_secret": "Yn ofynnol ar gyfer danfoniad uniongyrchol. Copïwch push_secret o Self-Hosted Push ar y ffôn hwn.",
+            "alert_token": "Dewisol ar gyfer galwadau. Ail-gofnodwch ar gyfer negeseuon wrth newid y tocyn ffôn neu'r gyfrinach."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Gludo Tocyn Yak Phone Push hecsadegol dilys.",
+        "duplicate_token": "Mae'r Tocyn Yak Phone Push hwn eisoes wedi'i ffurfweddu.",
+        "invalid_name": "Rhowch enw dyfais.",
+        "invalid_uri": "Rhowch SIP URI dilys.",
+        "invalid_field": "Gwiriwch hyd a chymeriadau'r SIP URI.",
+        "enable_direct": "Galluogi Self-Hosted Push i ddefnyddio'r manylion uniongyrchol.",
+        "invalid_alert": "Rhowch docyn rhybuddio Yak Phone dilys ar wahân ar gyfer negeseuon.",
+        "invalid_push_secret": "Rhowch y Base64 push_secret 32-byte o Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Ffonio ffôn (prawf yn unig)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Gwthiad olaf"
+      },
+      "latency": {
+        "name": "latency gwthio olaf"
+      },
+      "status": {
+        "name": "Statws gwthio olaf"
+      },
+      "errors": {
+        "name": "Gwthio gwallau"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Galwad sy'n dod i mewn",
+      "description": "Deffro ffonau dethol gan ddefnyddio eu dull danfon wedi'i ffurfweddu. Rhaid i'r PBX gyflwyno'r alwad SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Ffonau",
+          "description": "Ffonau i'w ffonio."
+        },
+        "caller_uri": {
+          "name": "Galwr SIP URI",
+          "description": "SIP cyfeiriad y galwr."
+        },
+        "caller_name": {
+          "name": "Enw'r galwr",
+          "description": "Enw arddangos a ddangosir gan y ffôn."
+        },
+        "call_id": {
+          "name": "ID galwad",
+          "description": "Ailddefnyddiwch yr ID PBX ar gyfer yr un alwad. Hepgorer i gynhyrchu ID newydd."
+        }
+      }
+    }
+  }
+}

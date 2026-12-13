@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "தொலைபேசியைச் சேர்க்கவும்",
+        "description": "Managed Relay Yak உடன் புஷ் உள்ளடக்கங்களைப் பகிர்ந்து கொள்கிறது. Self-Hosted Push அவற்றை என்க்ரிப்ட் செய்து நேரடியாக Apple க்கு அனுப்புகிறது. அமைப்பு எதையும் அனுப்பாது.",
+        "data": {
+          "name": "சாதனத்தின் பெயர்",
+          "yak_phone_push_token": "Yak Phone Push டோக்கன்",
+          "sender_uri": "செய்தி அனுப்புபவர் SIP URI",
+          "direct_apns": "Self-Hosted Push (நேரடி Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (செய்திகள் மட்டும்)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications ஐ திறந்து VoIP Push Token ஐ நகலெடுக்கவும்.",
+          "sender_uri": "செய்திகள் மற்றும் சோதனை அழைப்புகளுக்குப் பயன்படுத்தப்படுகிறது. சோதனை பொத்தான் SIP ஆடியோ இணைப்பு இல்லாமல் உண்மையான ஃபோனை ரிங் செய்யும்.",
+          "direct_apns": "Home Assistant மற்றும் தயாரிப்பு பயன்பாட்டில் Yak கையொப்பமிடும் கோப்பு தேவை. இதை முடக்குவது நேரடிச் சான்றுகளை அகற்றி Managed Relayஐத் தேர்ந்தெடுக்கும்.",
+          "push_secret": "நேரடி விநியோகம் தேவை. இந்த மொபைலில் Self-Hosted Push இலிருந்து push_secret ஐ நகலெடுக்கவும்.",
+          "alert_token": "அழைப்புகளுக்கு விருப்பமானது. ஃபோன் டோக்கனை அல்லது ரகசியத்தை மாற்றும்போது செய்திகளை மீண்டும் உள்ளிடவும்."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "சரியான ஹெக்ஸாடெசிமல் Yak Phone Push டோக்கனை ஒட்டவும்.",
+      "duplicate_token": "இந்த Yak Phone Push டோக்கன் ஏற்கனவே உள்ளமைக்கப்பட்டுள்ளது.",
+      "invalid_name": "சாதனத்தின் பெயரை உள்ளிடவும்.",
+      "invalid_uri": "சரியான SIP URI ஐ உள்ளிடவும்.",
+      "invalid_field": "SIP URI இன் நீளம் மற்றும் எழுத்துக்களைச் சரிபார்க்கவும்.",
+      "enable_direct": "நேரடிச் சான்றுகளைப் பயன்படுத்த Self-Hosted Push ஐ இயக்கவும்.",
+      "invalid_alert": "செய்திகளுக்கான தனி, செல்லுபடியாகும் Yak Phone எச்சரிக்கை டோக்கனை உள்ளிடவும்.",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push இலிருந்து 32-பைட் Base64 push_secret ஐ உள்ளிடவும்."
+    },
+    "abort": {
+      "single_instance_allowed": "ஏற்கனவே உள்ள ஒருங்கிணைப்பில் சேர் ஃபோனைப் பயன்படுத்தவும்."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "தொலைபேசி",
+      "initiate_flow": {
+        "user": "தொலைபேசியைச் சேர்க்கவும்"
+      },
+      "step": {
+        "user": {
+          "title": "தொலைபேசியைச் சேர்க்கவும்",
+          "description": "Managed Relay Yak உடன் புஷ் உள்ளடக்கங்களைப் பகிர்ந்து கொள்கிறது. Self-Hosted Push அவற்றை என்க்ரிப்ட் செய்து நேரடியாக Apple க்கு அனுப்புகிறது. அமைப்பு எதையும் அனுப்பாது.",
+          "data": {
+            "name": "சாதனத்தின் பெயர்",
+            "yak_phone_push_token": "Yak Phone Push டோக்கன்",
+            "sender_uri": "செய்தி அனுப்புபவர் SIP URI",
+            "direct_apns": "Self-Hosted Push (நேரடி Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (செய்திகள் மட்டும்)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications ஐ திறந்து VoIP Push Token ஐ நகலெடுக்கவும்.",
+            "sender_uri": "செய்திகள் மற்றும் சோதனை அழைப்புகளுக்குப் பயன்படுத்தப்படுகிறது. சோதனை பொத்தான் SIP ஆடியோ இணைப்பு இல்லாமல் உண்மையான ஃபோனை ரிங் செய்யும்.",
+            "direct_apns": "Home Assistant மற்றும் தயாரிப்பு பயன்பாட்டில் Yak கையொப்பமிடும் கோப்பு தேவை. இதை முடக்குவது நேரடிச் சான்றுகளை அகற்றி Managed Relayஐத் தேர்ந்தெடுக்கும்.",
+            "push_secret": "நேரடி விநியோகம் தேவை. இந்த மொபைலில் Self-Hosted Push இலிருந்து push_secret ஐ நகலெடுக்கவும்.",
+            "alert_token": "அழைப்புகளுக்கு விருப்பமானது. ஃபோன் டோக்கனை அல்லது ரகசியத்தை மாற்றும்போது செய்திகளை மீண்டும் உள்ளிடவும்."
+          }
+        },
+        "reconfigure": {
+          "title": "தொலைபேசியை மறுகட்டமைக்கவும்",
+          "description": "நற்சான்றிதழ்களை ஒரே தொலைபேசியில் வைத்திருக்க அவற்றை காலியாக விடவும். Managed Relay Yak உடன் புஷ் உள்ளடக்கங்களைப் பகிர்ந்து கொள்கிறது. Self-Hosted Push அவற்றை என்க்ரிப்ட் செய்து நேரடியாக Apple க்கு அனுப்புகிறது. அமைப்பு எதையும் அனுப்பாது.",
+          "data": {
+            "name": "சாதனத்தின் பெயர்",
+            "yak_phone_push_token": "Yak Phone Push டோக்கன்",
+            "sender_uri": "செய்தி அனுப்புபவர் SIP URI",
+            "direct_apns": "Self-Hosted Push (நேரடி Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (செய்திகள் மட்டும்)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications ஐ திறந்து VoIP Push Token ஐ நகலெடுக்கவும்.",
+            "sender_uri": "செய்திகள் மற்றும் சோதனை அழைப்புகளுக்குப் பயன்படுத்தப்படுகிறது. சோதனை பொத்தான் SIP ஆடியோ இணைப்பு இல்லாமல் உண்மையான ஃபோனை ரிங் செய்யும்.",
+            "direct_apns": "Home Assistant மற்றும் தயாரிப்பு பயன்பாட்டில் Yak கையொப்பமிடும் கோப்பு தேவை. இதை முடக்குவது நேரடிச் சான்றுகளை அகற்றி Managed Relayஐத் தேர்ந்தெடுக்கும்.",
+            "push_secret": "நேரடி விநியோகம் தேவை. இந்த மொபைலில் Self-Hosted Push இலிருந்து push_secret ஐ நகலெடுக்கவும்.",
+            "alert_token": "அழைப்புகளுக்கு விருப்பமானது. ஃபோன் டோக்கனை அல்லது ரகசியத்தை மாற்றும்போது செய்திகளை மீண்டும் உள்ளிடவும்."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "சரியான ஹெக்ஸாடெசிமல் Yak Phone Push டோக்கனை ஒட்டவும்.",
+        "duplicate_token": "இந்த Yak Phone Push டோக்கன் ஏற்கனவே உள்ளமைக்கப்பட்டுள்ளது.",
+        "invalid_name": "சாதனத்தின் பெயரை உள்ளிடவும்.",
+        "invalid_uri": "சரியான SIP URI ஐ உள்ளிடவும்.",
+        "invalid_field": "SIP URI இன் நீளம் மற்றும் எழுத்துக்களைச் சரிபார்க்கவும்.",
+        "enable_direct": "நேரடிச் சான்றுகளைப் பயன்படுத்த Self-Hosted Push ஐ இயக்கவும்.",
+        "invalid_alert": "செய்திகளுக்கான தனி, செல்லுபடியாகும் Yak Phone எச்சரிக்கை டோக்கனை உள்ளிடவும்.",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push இலிருந்து 32-பைட் Base64 push_secret ஐ உள்ளிடவும்."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "ரிங் ஃபோன் (சோதனை மட்டும்)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "கடைசி தள்ளு"
+      },
+      "latency": {
+        "name": "கடைசி தள்ளு தாமதம்"
+      },
+      "status": {
+        "name": "கடைசி தள்ளு நிலை"
+      },
+      "errors": {
+        "name": "மிகுதி பிழைகள்"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "உள்வரும் அழைப்பு",
+      "description": "தேர்ந்தெடுக்கப்பட்ட ஃபோன்களை அவற்றின் உள்ளமைக்கப்பட்ட டெலிவரி முறையைப் பயன்படுத்தி எழுப்பவும். PBX SIP அழைப்பை வழங்க வேண்டும்.",
+      "fields": {
+        "device_id": {
+          "name": "தொலைபேசிகள்",
+          "description": "ஒலிக்க வேண்டிய தொலைபேசிகள்."
+        },
+        "caller_uri": {
+          "name": "அழைப்பாளர் SIP URI",
+          "description": "அழைப்பவரின் SIP முகவரி."
+        },
+        "caller_name": {
+          "name": "அழைப்பாளர் பெயர்",
+          "description": "ஃபோன் மூலம் காட்டப்படும் காட்சி பெயர்."
+        },
+        "call_id": {
+          "name": "அழைப்பு ஐடி",
+          "description": "அதே அழைப்பிற்கு PBX ஐடியை மீண்டும் பயன்படுத்தவும். புதிய ஐடியை உருவாக்குவதைத் தவிர்க்கவும்."
+        }
+      }
+    }
+  }
+}

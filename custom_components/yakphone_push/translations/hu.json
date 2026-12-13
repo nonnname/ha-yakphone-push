@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Telefon hozzáadása",
+        "description": "A Managed Relay push tartalmakat oszt meg a Yak-vel. A Self-Hosted Push titkosítja őket, és közvetlenül elküldi a Apple-nek. A beállítás nem küld semmit.",
+        "data": {
+          "name": "Eszköz neve",
+          "yak_phone_push_token": "Yak Phone Push token",
+          "sender_uri": "Üzenet küldője SIP URI",
+          "direct_apns": "Self-Hosted Push (közvetlen Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (csak üzenetek)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Nyissa meg a Yak Phone → Settings → Push Notifications elemet, és másolja a VoIP Push Token fájlt.",
+          "sender_uri": "Üzenetekhez és teszthívásokhoz használják. A tesztgomb SIP audiocsatlakozás nélküli valódi telefont csenget.",
+          "direct_apns": "Szükséges a Yak aláíró fájl a Home Assistant és az éles alkalmazáshoz. Ennek kikapcsolása eltávolítja a közvetlen hitelesítő adatokat, és kiválasztja a Managed Relay lehetőséget.",
+          "push_secret": "Közvetlen szállításhoz szükséges. Másolja a push_secret Self-Hosted Push fájlt ezen a telefonon.",
+          "alert_token": "Választható hívásokhoz. Írja be újra az üzenetekhez, amikor módosítja a telefon tokenjét vagy titkosságát."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Illesszen be egy érvényes hexadecimális Yak Phone Push tokent.",
+      "duplicate_token": "Ez a Yak Phone Push token már konfigurálva van.",
+      "invalid_name": "Adja meg az eszköz nevét.",
+      "invalid_uri": "Adjon meg egy érvényes SIP URI kódot.",
+      "invalid_field": "Ellenőrizze a SIP URI hosszát és karaktereit.",
+      "enable_direct": "A közvetlen hitelesítő adatok használatához engedélyezze a Self-Hosted Push fájlt.",
+      "invalid_alert": "Írjon be egy külön érvényes Yak Phone riasztási tokent az üzenetekhez.",
+      "invalid_push_secret": "Írja be a 32 bájtos Base64 push_secret fájlt a Yak Phone Self-Hosted Push fájlból."
+    },
+    "abort": {
+      "single_instance_allowed": "Használja a Telefon hozzáadása lehetőséget a meglévő integrációhoz."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Telefon hozzáadása"
+      },
+      "step": {
+        "user": {
+          "title": "Telefon hozzáadása",
+          "description": "A Managed Relay push tartalmakat oszt meg a Yak-vel. A Self-Hosted Push titkosítja őket, és közvetlenül elküldi a Apple-nek. A beállítás nem küld semmit.",
+          "data": {
+            "name": "Eszköz neve",
+            "yak_phone_push_token": "Yak Phone Push token",
+            "sender_uri": "Üzenet küldője SIP URI",
+            "direct_apns": "Self-Hosted Push (közvetlen Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (csak üzenetek)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Nyissa meg a Yak Phone → Settings → Push Notifications elemet, és másolja a VoIP Push Token fájlt.",
+            "sender_uri": "Üzenetekhez és teszthívásokhoz használják. A tesztgomb SIP audiocsatlakozás nélküli valódi telefont csenget.",
+            "direct_apns": "Szükséges a Yak aláíró fájl a Home Assistant és az éles alkalmazáshoz. Ennek kikapcsolása eltávolítja a közvetlen hitelesítő adatokat, és kiválasztja a Managed Relay lehetőséget.",
+            "push_secret": "Közvetlen szállításhoz szükséges. Másolja a push_secret Self-Hosted Push fájlt ezen a telefonon.",
+            "alert_token": "Választható hívásokhoz. Írja be újra az üzenetekhez, amikor módosítja a telefon tokenjét vagy titkosságát."
+          }
+        },
+        "reconfigure": {
+          "title": "Konfigurálja újra a telefont",
+          "description": "Hagyja üresen a hitelesítő adatokat, ha ugyanazon a telefonon szeretné megőrizni őket. A Managed Relay push tartalmakat oszt meg a Yak-vel. A Self-Hosted Push titkosítja őket, és közvetlenül elküldi a Apple-nek. A beállítás nem küld semmit.",
+          "data": {
+            "name": "Eszköz neve",
+            "yak_phone_push_token": "Yak Phone Push token",
+            "sender_uri": "Üzenet küldője SIP URI",
+            "direct_apns": "Self-Hosted Push (közvetlen Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (csak üzenetek)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Nyissa meg a Yak Phone → Settings → Push Notifications elemet, és másolja a VoIP Push Token fájlt.",
+            "sender_uri": "Üzenetekhez és teszthívásokhoz használják. A tesztgomb SIP audiocsatlakozás nélküli valódi telefont csenget.",
+            "direct_apns": "Szükséges a Yak aláíró fájl a Home Assistant és az éles alkalmazáshoz. Ennek kikapcsolása eltávolítja a közvetlen hitelesítő adatokat, és kiválasztja a Managed Relay lehetőséget.",
+            "push_secret": "Közvetlen szállításhoz szükséges. Másolja a push_secret Self-Hosted Push fájlt ezen a telefonon.",
+            "alert_token": "Választható hívásokhoz. Írja be újra az üzenetekhez, amikor módosítja a telefon tokenjét vagy titkosságát."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Illesszen be egy érvényes hexadecimális Yak Phone Push tokent.",
+        "duplicate_token": "Ez a Yak Phone Push token már konfigurálva van.",
+        "invalid_name": "Adja meg az eszköz nevét.",
+        "invalid_uri": "Adjon meg egy érvényes SIP URI kódot.",
+        "invalid_field": "Ellenőrizze a SIP URI hosszát és karaktereit.",
+        "enable_direct": "A közvetlen hitelesítő adatok használatához engedélyezze a Self-Hosted Push fájlt.",
+        "invalid_alert": "Írjon be egy külön érvényes Yak Phone riasztási tokent az üzenetekhez.",
+        "invalid_push_secret": "Írja be a 32 bájtos Base64 push_secret fájlt a Yak Phone Self-Hosted Push fájlból."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Csengő telefon (csak teszt)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Utolsó lökés"
+      },
+      "latency": {
+        "name": "Utolsó nyomás késleltetése"
+      },
+      "status": {
+        "name": "Utolsó nyomás állapota"
+      },
+      "errors": {
+        "name": "Push hibák"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Bejövő hívás",
+      "description": "A kiválasztott telefonok felébresztése a beállított kézbesítési móddal. A PBX-nek le kell adnia a SIP hívást.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonok",
+          "description": "Telefonok csengeni."
+        },
+        "caller_uri": {
+          "name": "Hívó SIP URI",
+          "description": "SIP a hívó fél címe."
+        },
+        "caller_name": {
+          "name": "A hívó neve",
+          "description": "A telefon által megjelenített név."
+        },
+        "call_id": {
+          "name": "Hívásazonosító",
+          "description": "Használja újra a PBX azonosítót ugyanahhoz a híváshoz. Hagyja el az új azonosító létrehozását."
+        }
+      }
+    }
+  }
+}

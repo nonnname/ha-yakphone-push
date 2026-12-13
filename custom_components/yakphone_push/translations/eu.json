@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gehitu telefonoa",
+        "description": "Managed Relay push edukiak partekatzen ditu Yak-rekin. Self-Hosted Push-k zifratzen ditu eta zuzenean Apple-ra bidaltzen ditu. Konfigurazioak ez du ezer bidaltzen.",
+        "data": {
+          "name": "Gailuaren izena",
+          "yak_phone_push_token": "Yak Phone Push Tokena",
+          "sender_uri": "SIP URI mezu-igorlea",
+          "direct_apns": "Self-Hosted Push (zuzeneko Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (mezuak soilik)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Ireki Yak Phone → Settings → Push Notifications eta kopiatu VoIP Push Token.",
+          "sender_uri": "Mezuetarako eta proba deietarako erabiltzen da. Proba botoiak benetako telefono bat jotzen du SIP audio konexiorik gabe.",
+          "direct_apns": "Yak sinatzeko fitxategia behar du Home Assistant-n eta ekoizpen-aplikazioan. Hau desaktibatzen baduzu, zuzeneko kredentzialak kentzen dira eta Managed Relay hautatzen da.",
+          "push_secret": "Zuzeneko entregarako beharrezkoa da. Kopiatu push_secret Self-Hosted Push-tik telefono honetan.",
+          "alert_token": "Deietarako aukerakoa. Sartu berriro mezuak telefonoaren tokena edo sekretua aldatzean."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Itsatsi baliozko Yak Phone Push Token hamaseitar bat.",
+      "duplicate_token": "Yak Phone Push Token hau dagoeneko konfiguratuta dago.",
+      "invalid_name": "Sartu gailuaren izena.",
+      "invalid_uri": "Sartu baliozko SIP URI.",
+      "invalid_field": "Egiaztatu SIP URI-ren luzera eta karaktereak.",
+      "enable_direct": "Gaitu Self-Hosted Push zuzeneko kredentzialak erabiltzeko.",
+      "invalid_alert": "Sartu mezuetarako Yak Phone alerta-token baliozko eta bereizi bat.",
+      "invalid_push_secret": "Sartu 32 byteko Base64 push_secret Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Erabili Gehitu telefonoa lehendik dagoen integrazioan."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefonoa",
+      "initiate_flow": {
+        "user": "Gehitu telefonoa"
+      },
+      "step": {
+        "user": {
+          "title": "Gehitu telefonoa",
+          "description": "Managed Relay push edukiak partekatzen ditu Yak-rekin. Self-Hosted Push-k zifratzen ditu eta zuzenean Apple-ra bidaltzen ditu. Konfigurazioak ez du ezer bidaltzen.",
+          "data": {
+            "name": "Gailuaren izena",
+            "yak_phone_push_token": "Yak Phone Push Tokena",
+            "sender_uri": "SIP URI mezu-igorlea",
+            "direct_apns": "Self-Hosted Push (zuzeneko Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (mezuak soilik)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ireki Yak Phone → Settings → Push Notifications eta kopiatu VoIP Push Token.",
+            "sender_uri": "Mezuetarako eta proba deietarako erabiltzen da. Proba botoiak benetako telefono bat jotzen du SIP audio konexiorik gabe.",
+            "direct_apns": "Yak sinatzeko fitxategia behar du Home Assistant-n eta ekoizpen-aplikazioan. Hau desaktibatzen baduzu, zuzeneko kredentzialak kentzen dira eta Managed Relay hautatzen da.",
+            "push_secret": "Zuzeneko entregarako beharrezkoa da. Kopiatu push_secret Self-Hosted Push-tik telefono honetan.",
+            "alert_token": "Deietarako aukerakoa. Sartu berriro mezuak telefonoaren tokena edo sekretua aldatzean."
+          }
+        },
+        "reconfigure": {
+          "title": "Telefonoa berriro konfiguratu",
+          "description": "Utzi kredentzialak hutsik telefono bererako gordetzeko. Managed Relay push edukiak partekatzen ditu Yak-rekin. Self-Hosted Push-k zifratzen ditu eta zuzenean Apple-ra bidaltzen ditu. Konfigurazioak ez du ezer bidaltzen.",
+          "data": {
+            "name": "Gailuaren izena",
+            "yak_phone_push_token": "Yak Phone Push Tokena",
+            "sender_uri": "SIP URI mezu-igorlea",
+            "direct_apns": "Self-Hosted Push (zuzeneko Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (mezuak soilik)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ireki Yak Phone → Settings → Push Notifications eta kopiatu VoIP Push Token.",
+            "sender_uri": "Mezuetarako eta proba deietarako erabiltzen da. Proba botoiak benetako telefono bat jotzen du SIP audio konexiorik gabe.",
+            "direct_apns": "Yak sinatzeko fitxategia behar du Home Assistant-n eta ekoizpen-aplikazioan. Hau desaktibatzen baduzu, zuzeneko kredentzialak kentzen dira eta Managed Relay hautatzen da.",
+            "push_secret": "Zuzeneko entregarako beharrezkoa da. Kopiatu push_secret Self-Hosted Push-tik telefono honetan.",
+            "alert_token": "Deietarako aukerakoa. Sartu berriro mezuak telefonoaren tokena edo sekretua aldatzean."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Itsatsi baliozko Yak Phone Push Token hamaseitar bat.",
+        "duplicate_token": "Yak Phone Push Token hau dagoeneko konfiguratuta dago.",
+        "invalid_name": "Sartu gailuaren izena.",
+        "invalid_uri": "Sartu baliozko SIP URI.",
+        "invalid_field": "Egiaztatu SIP URI-ren luzera eta karaktereak.",
+        "enable_direct": "Gaitu Self-Hosted Push zuzeneko kredentzialak erabiltzeko.",
+        "invalid_alert": "Sartu mezuetarako Yak Phone alerta-token baliozko eta bereizi bat.",
+        "invalid_push_secret": "Sartu 32 byteko Base64 push_secret Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Dei telefonoa (proba soilik)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Azken bultzada"
+      },
+      "latency": {
+        "name": "Azken bultzada latentzia"
+      },
+      "status": {
+        "name": "Azken bultzada egoera"
+      },
+      "errors": {
+        "name": "Push akatsak"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Sarrerako deia",
+      "description": "Esnatu hautatutako telefonoak konfiguratutako entrega-metodoa erabiliz. PBXk SIP deia eman behar du.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonoak",
+          "description": "Telefonoak jotzeko."
+        },
+        "caller_uri": {
+          "name": "SIP URI deitzailea",
+          "description": "SIP deitzailearen helbidea."
+        },
+        "caller_name": {
+          "name": "Deitzailearen izena",
+          "description": "Telefonoak erakusten duen bistaratzeko izena."
+        },
+        "call_id": {
+          "name": "Deitu ID",
+          "description": "Berrerabili PBX IDa dei bererako. Ez ezazu ID berri bat sortzeko."
+        }
+      }
+    }
+  }
+}

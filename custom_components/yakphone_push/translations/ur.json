@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "فون شامل کریں۔",
+        "description": "Managed Relay Yak کے ساتھ پش مواد کا اشتراک کرتا ہے۔ Self-Hosted Push انہیں خفیہ کرتا ہے اور براہ راست Apple کو بھیجتا ہے۔ سیٹ اپ کچھ نہیں بھیجتا ہے۔",
+        "data": {
+          "name": "ڈیوائس کا نام",
+          "yak_phone_push_token": "Yak Phone Push ٹوکن",
+          "sender_uri": "پیغام بھیجنے والا SIP URI",
+          "direct_apns": "Self-Hosted Push (براہ راست Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (صرف پیغامات)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications کھولیں اور VoIP Push Token کاپی کریں۔",
+          "sender_uri": "پیغامات اور ٹیسٹ کالز کے لیے استعمال کیا جاتا ہے۔ ٹیسٹ بٹن SIP آڈیو کنکشن کے بغیر ایک حقیقی فون کی گھنٹی بجتا ہے۔",
+          "direct_apns": "Home Assistant اور پروڈکشن ایپ پر Yak دستخط کرنے والی فائل کی ضرورت ہے۔ اسے آف کرنے سے براہ راست اسناد ہٹ جاتی ہیں اور Managed Relay کو منتخب کرتا ہے۔",
+          "push_secret": "براہ راست ترسیل کے لیے درکار ہے۔ اس فون پر Self-Hosted Push سے push_secret کاپی کریں۔",
+          "alert_token": "کالز کے لیے اختیاری۔ فون ٹوکن یا خفیہ تبدیل کرتے وقت پیغامات کے لیے دوبارہ درج کریں۔"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "ایک درست ہیکساڈیسیمل Yak Phone Push ٹوکن چسپاں کریں۔",
+      "duplicate_token": "یہ Yak Phone Push ٹوکن پہلے سے ترتیب شدہ ہے۔",
+      "invalid_name": "آلہ کا نام درج کریں۔",
+      "invalid_uri": "ایک درست SIP URI درج کریں۔",
+      "invalid_field": "SIP URI کی لمبائی اور حروف کو چیک کریں۔",
+      "enable_direct": "براہ راست اسناد استعمال کرنے کے لیے Self-Hosted Push کو فعال کریں۔",
+      "invalid_alert": "پیغامات کے لیے علیحدہ، درست Yak Phone الرٹ ٹوکن درج کریں۔",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push سے 32 بائٹ Base64 push_secret درج کریں۔"
+    },
+    "abort": {
+      "single_instance_allowed": "موجودہ انضمام پر فون شامل کریں کا استعمال کریں۔"
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "فون",
+      "initiate_flow": {
+        "user": "فون شامل کریں۔"
+      },
+      "step": {
+        "user": {
+          "title": "فون شامل کریں۔",
+          "description": "Managed Relay Yak کے ساتھ پش مواد کا اشتراک کرتا ہے۔ Self-Hosted Push انہیں خفیہ کرتا ہے اور براہ راست Apple کو بھیجتا ہے۔ سیٹ اپ کچھ نہیں بھیجتا ہے۔",
+          "data": {
+            "name": "ڈیوائس کا نام",
+            "yak_phone_push_token": "Yak Phone Push ٹوکن",
+            "sender_uri": "پیغام بھیجنے والا SIP URI",
+            "direct_apns": "Self-Hosted Push (براہ راست Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (صرف پیغامات)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications کھولیں اور VoIP Push Token کاپی کریں۔",
+            "sender_uri": "پیغامات اور ٹیسٹ کالز کے لیے استعمال کیا جاتا ہے۔ ٹیسٹ بٹن SIP آڈیو کنکشن کے بغیر ایک حقیقی فون کی گھنٹی بجتا ہے۔",
+            "direct_apns": "Home Assistant اور پروڈکشن ایپ پر Yak دستخط کرنے والی فائل کی ضرورت ہے۔ اسے آف کرنے سے براہ راست اسناد ہٹ جاتی ہیں اور Managed Relay کو منتخب کرتا ہے۔",
+            "push_secret": "براہ راست ترسیل کے لیے درکار ہے۔ اس فون پر Self-Hosted Push سے push_secret کاپی کریں۔",
+            "alert_token": "کالز کے لیے اختیاری۔ فون ٹوکن یا خفیہ تبدیل کرتے وقت پیغامات کے لیے دوبارہ درج کریں۔"
+          }
+        },
+        "reconfigure": {
+          "title": "فون کو دوبارہ ترتیب دیں۔",
+          "description": "اسی فون کے لیے اسناد رکھنے کے لیے انہیں خالی چھوڑ دیں۔ Managed Relay Yak کے ساتھ پش مواد کا اشتراک کرتا ہے۔ Self-Hosted Push انہیں خفیہ کرتا ہے اور براہ راست Apple کو بھیجتا ہے۔ سیٹ اپ کچھ نہیں بھیجتا ہے۔",
+          "data": {
+            "name": "ڈیوائس کا نام",
+            "yak_phone_push_token": "Yak Phone Push ٹوکن",
+            "sender_uri": "پیغام بھیجنے والا SIP URI",
+            "direct_apns": "Self-Hosted Push (براہ راست Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (صرف پیغامات)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications کھولیں اور VoIP Push Token کاپی کریں۔",
+            "sender_uri": "پیغامات اور ٹیسٹ کالز کے لیے استعمال کیا جاتا ہے۔ ٹیسٹ بٹن SIP آڈیو کنکشن کے بغیر ایک حقیقی فون کی گھنٹی بجتا ہے۔",
+            "direct_apns": "Home Assistant اور پروڈکشن ایپ پر Yak دستخط کرنے والی فائل کی ضرورت ہے۔ اسے آف کرنے سے براہ راست اسناد ہٹ جاتی ہیں اور Managed Relay کو منتخب کرتا ہے۔",
+            "push_secret": "براہ راست ترسیل کے لیے درکار ہے۔ اس فون پر Self-Hosted Push سے push_secret کاپی کریں۔",
+            "alert_token": "کالز کے لیے اختیاری۔ فون ٹوکن یا خفیہ تبدیل کرتے وقت پیغامات کے لیے دوبارہ درج کریں۔"
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "ایک درست ہیکساڈیسیمل Yak Phone Push ٹوکن چسپاں کریں۔",
+        "duplicate_token": "یہ Yak Phone Push ٹوکن پہلے سے ترتیب شدہ ہے۔",
+        "invalid_name": "آلہ کا نام درج کریں۔",
+        "invalid_uri": "ایک درست SIP URI درج کریں۔",
+        "invalid_field": "SIP URI کی لمبائی اور حروف کو چیک کریں۔",
+        "enable_direct": "براہ راست اسناد استعمال کرنے کے لیے Self-Hosted Push کو فعال کریں۔",
+        "invalid_alert": "پیغامات کے لیے علیحدہ، درست Yak Phone الرٹ ٹوکن درج کریں۔",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push سے 32 بائٹ Base64 push_secret درج کریں۔"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "فون کی گھنٹی بجائیں (صرف ٹیسٹ)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "آخری دھکا"
+      },
+      "latency": {
+        "name": "آخری پش لیٹنسی"
+      },
+      "status": {
+        "name": "آخری پش اسٹیٹس"
+      },
+      "errors": {
+        "name": "پش غلطیاں"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "آنے والی کال",
+      "description": "منتخب کردہ فونز کو ان کے ترتیب شدہ ڈیلیوری کا طریقہ استعمال کرتے ہوئے جگائیں۔ PBX کو SIP کال ڈیلیور کرنی چاہیے۔",
+      "fields": {
+        "device_id": {
+          "name": "فونز",
+          "description": "فون بجنے کے لیے۔"
+        },
+        "caller_uri": {
+          "name": "کالر SIP URI",
+          "description": "فون کرنے والے کا SIP پتہ۔"
+        },
+        "caller_name": {
+          "name": "پکارنے والے کا نام",
+          "description": "ڈسپلے کا نام فون کے ذریعہ دکھایا گیا ہے۔"
+        },
+        "call_id": {
+          "name": "کال آئی ڈی",
+          "description": "اسی کال کے لیے PBX ID دوبارہ استعمال کریں۔ ایک نئی ID تیار کرنا چھوڑ دیں۔"
+        }
+      }
+    }
+  }
+}

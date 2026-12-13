@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un téléphone",
+        "description": "Managed Relay partage le contenu push avec Yak. Self-Hosted Push les crypte et les envoie directement à Apple. Le programme d'installation n'envoie rien.",
+        "data": {
+          "name": "Nom de l'appareil",
+          "yak_phone_push_token": "Jeton Yak Phone Push",
+          "sender_uri": "Expéditeur du message SIP URI",
+          "direct_apns": "Self-Hosted Push (Apple directe APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (messages uniquement)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Ouvrez Yak Phone → Settings → Push Notifications et copiez le VoIP Push Token.",
+          "sender_uri": "Utilisé pour les messages et les appels tests. Le bouton de test fait sonner un vrai téléphone sans connexion audio SIP.",
+          "direct_apns": "Nécessite le fichier de signature Yak sur Home Assistant et l'application de production. La désactivation de cette option supprime les informations d'identification directes et sélectionne Managed Relay.",
+          "push_secret": "Nécessaire pour une livraison directe. Copiez push_secret de Self-Hosted Push sur ce téléphone.",
+          "alert_token": "Facultatif pour les appels. Saisissez à nouveau les messages lors de la modification du jeton ou du secret du téléphone."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Collez un jeton Yak Phone Push hexadécimal valide.",
+      "duplicate_token": "Ce jeton Yak Phone Push est déjà configuré.",
+      "invalid_name": "Saisissez un nom de périphérique.",
+      "invalid_uri": "Entrez un SIP URI valide.",
+      "invalid_field": "Vérifiez la longueur et les caractères du SIP URI.",
+      "enable_direct": "Autorisez Self-Hosted Push à utiliser les informations d’identification directes.",
+      "invalid_alert": "Entrez un jeton d'alerte Yak Phone distinct et valide pour les messages.",
+      "invalid_push_secret": "Entrez le Base64 push_secret de 32 octets à partir de Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Utilisez Ajouter un téléphone sur l’intégration existante."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Téléphone",
+      "initiate_flow": {
+        "user": "Ajouter un téléphone"
+      },
+      "step": {
+        "user": {
+          "title": "Ajouter un téléphone",
+          "description": "Managed Relay partage le contenu push avec Yak. Self-Hosted Push les crypte et les envoie directement à Apple. Le programme d'installation n'envoie rien.",
+          "data": {
+            "name": "Nom de l'appareil",
+            "yak_phone_push_token": "Jeton Yak Phone Push",
+            "sender_uri": "Expéditeur du message SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple directe APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (messages uniquement)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ouvrez Yak Phone → Settings → Push Notifications et copiez le VoIP Push Token.",
+            "sender_uri": "Utilisé pour les messages et les appels tests. Le bouton de test fait sonner un vrai téléphone sans connexion audio SIP.",
+            "direct_apns": "Nécessite le fichier de signature Yak sur Home Assistant et l'application de production. La désactivation de cette option supprime les informations d'identification directes et sélectionne Managed Relay.",
+            "push_secret": "Nécessaire pour une livraison directe. Copiez push_secret de Self-Hosted Push sur ce téléphone.",
+            "alert_token": "Facultatif pour les appels. Saisissez à nouveau les messages lors de la modification du jeton ou du secret du téléphone."
+          }
+        },
+        "reconfigure": {
+          "title": "Reconfigurer le téléphone",
+          "description": "Laissez les informations d'identification vides pour les conserver pour le même téléphone. Managed Relay partage le contenu push avec Yak. Self-Hosted Push les crypte et les envoie directement à Apple. Le programme d'installation n'envoie rien.",
+          "data": {
+            "name": "Nom de l'appareil",
+            "yak_phone_push_token": "Jeton Yak Phone Push",
+            "sender_uri": "Expéditeur du message SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple directe APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (messages uniquement)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ouvrez Yak Phone → Settings → Push Notifications et copiez le VoIP Push Token.",
+            "sender_uri": "Utilisé pour les messages et les appels tests. Le bouton de test fait sonner un vrai téléphone sans connexion audio SIP.",
+            "direct_apns": "Nécessite le fichier de signature Yak sur Home Assistant et l'application de production. La désactivation de cette option supprime les informations d'identification directes et sélectionne Managed Relay.",
+            "push_secret": "Nécessaire pour une livraison directe. Copiez push_secret de Self-Hosted Push sur ce téléphone.",
+            "alert_token": "Facultatif pour les appels. Saisissez à nouveau les messages lors de la modification du jeton ou du secret du téléphone."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Collez un jeton Yak Phone Push hexadécimal valide.",
+        "duplicate_token": "Ce jeton Yak Phone Push est déjà configuré.",
+        "invalid_name": "Saisissez un nom de périphérique.",
+        "invalid_uri": "Entrez un SIP URI valide.",
+        "invalid_field": "Vérifiez la longueur et les caractères du SIP URI.",
+        "enable_direct": "Autorisez Self-Hosted Push à utiliser les informations d’identification directes.",
+        "invalid_alert": "Entrez un jeton d'alerte Yak Phone distinct et valide pour les messages.",
+        "invalid_push_secret": "Entrez le Base64 push_secret de 32 octets à partir de Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Téléphone à sonnerie (test uniquement)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Dernière poussée"
+      },
+      "latency": {
+        "name": "Latence de la dernière poussée"
+      },
+      "status": {
+        "name": "État du dernier push"
+      },
+      "errors": {
+        "name": "Erreurs de transmission"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Appel entrant",
+      "description": "Réveillez les téléphones sélectionnés en utilisant leur méthode de livraison configurée. Le PBX doit délivrer l'appel SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Téléphones",
+          "description": "Des téléphones pour sonner."
+        },
+        "caller_uri": {
+          "name": "Appelant SIP URI",
+          "description": "SIP Adresse de l'appelant."
+        },
+        "caller_name": {
+          "name": "Nom de l'appelant",
+          "description": "Nom affiché affiché par le téléphone."
+        },
+        "call_id": {
+          "name": "Identifiant d'appel",
+          "description": "Réutilisez l’ID PBX pour le même appel. Omettre de générer un nouvel identifiant."
+        }
+      }
+    }
+  }
+}

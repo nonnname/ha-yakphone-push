@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thêm điện thoại",
+        "description": "Managed Relay chia sẻ nội dung đẩy với Yak. Self-Hosted Push mã hóa chúng và gửi trực tiếp đến Apple. Thiết lập không gửi gì cả.",
+        "data": {
+          "name": "Tên thiết bị",
+          "yak_phone_push_token": "Mã thông báo Yak Phone Push",
+          "sender_uri": "Người gửi tin nhắn SIP URI",
+          "direct_apns": "Self-Hosted Push (trực tiếp Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (chỉ tin nhắn)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Mở Yak Phone → Settings → Push Notifications và sao chép VoIP Push Token.",
+          "sender_uri": "Dùng để nhắn tin và gọi thử. Nút kiểm tra đổ chuông điện thoại thật không có kết nối âm thanh SIP.",
+          "direct_apns": "Yêu cầu tệp ký Yak trên Home Assistant và ứng dụng sản xuất. Việc tắt tính năng này sẽ xóa thông tin xác thực trực tiếp và chọn Managed Relay.",
+          "push_secret": "Cần thiết để giao hàng trực tiếp. Sao chép push_secret từ Self-Hosted Push trên điện thoại này.",
+          "alert_token": "Tùy chọn cho các cuộc gọi. Nhập lại tin nhắn khi thay đổi mã thông báo hoặc bí mật của điện thoại."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Dán Mã thông báo Yak Phone Push thập lục phân hợp lệ.",
+      "duplicate_token": "Mã thông báo Yak Phone Push này đã được định cấu hình.",
+      "invalid_name": "Nhập tên thiết bị.",
+      "invalid_uri": "Nhập SIP URI hợp lệ.",
+      "invalid_field": "Kiểm tra độ dài và ký tự của SIP URI.",
+      "enable_direct": "Kích hoạt Self-Hosted Push để sử dụng thông tin xác thực trực tiếp.",
+      "invalid_alert": "Nhập mã thông báo cảnh báo Yak Phone riêng biệt, hợp lệ cho tin nhắn.",
+      "invalid_push_secret": "Nhập Base64 push_secret 32 byte từ Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Sử dụng Thêm điện thoại trên tích hợp hiện có."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Điện thoại",
+      "initiate_flow": {
+        "user": "Thêm điện thoại"
+      },
+      "step": {
+        "user": {
+          "title": "Thêm điện thoại",
+          "description": "Managed Relay chia sẻ nội dung đẩy với Yak. Self-Hosted Push mã hóa chúng và gửi trực tiếp đến Apple. Thiết lập không gửi gì cả.",
+          "data": {
+            "name": "Tên thiết bị",
+            "yak_phone_push_token": "Mã thông báo Yak Phone Push",
+            "sender_uri": "Người gửi tin nhắn SIP URI",
+            "direct_apns": "Self-Hosted Push (trực tiếp Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (chỉ tin nhắn)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Mở Yak Phone → Settings → Push Notifications và sao chép VoIP Push Token.",
+            "sender_uri": "Dùng để nhắn tin và gọi thử. Nút kiểm tra đổ chuông điện thoại thật không có kết nối âm thanh SIP.",
+            "direct_apns": "Yêu cầu tệp ký Yak trên Home Assistant và ứng dụng sản xuất. Việc tắt tính năng này sẽ xóa thông tin xác thực trực tiếp và chọn Managed Relay.",
+            "push_secret": "Cần thiết để giao hàng trực tiếp. Sao chép push_secret từ Self-Hosted Push trên điện thoại này.",
+            "alert_token": "Tùy chọn cho các cuộc gọi. Nhập lại tin nhắn khi thay đổi mã thông báo hoặc bí mật của điện thoại."
+          }
+        },
+        "reconfigure": {
+          "title": "Cấu hình lại điện thoại",
+          "description": "Để trống thông tin đăng nhập để giữ chúng cho cùng một điện thoại. Managed Relay chia sẻ nội dung đẩy với Yak. Self-Hosted Push mã hóa chúng và gửi trực tiếp đến Apple. Thiết lập không gửi gì cả.",
+          "data": {
+            "name": "Tên thiết bị",
+            "yak_phone_push_token": "Mã thông báo Yak Phone Push",
+            "sender_uri": "Người gửi tin nhắn SIP URI",
+            "direct_apns": "Self-Hosted Push (trực tiếp Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (chỉ tin nhắn)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Mở Yak Phone → Settings → Push Notifications và sao chép VoIP Push Token.",
+            "sender_uri": "Dùng để nhắn tin và gọi thử. Nút kiểm tra đổ chuông điện thoại thật không có kết nối âm thanh SIP.",
+            "direct_apns": "Yêu cầu tệp ký Yak trên Home Assistant và ứng dụng sản xuất. Việc tắt tính năng này sẽ xóa thông tin xác thực trực tiếp và chọn Managed Relay.",
+            "push_secret": "Cần thiết để giao hàng trực tiếp. Sao chép push_secret từ Self-Hosted Push trên điện thoại này.",
+            "alert_token": "Tùy chọn cho các cuộc gọi. Nhập lại tin nhắn khi thay đổi mã thông báo hoặc bí mật của điện thoại."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Dán Mã thông báo Yak Phone Push thập lục phân hợp lệ.",
+        "duplicate_token": "Mã thông báo Yak Phone Push này đã được định cấu hình.",
+        "invalid_name": "Nhập tên thiết bị.",
+        "invalid_uri": "Nhập SIP URI hợp lệ.",
+        "invalid_field": "Kiểm tra độ dài và ký tự của SIP URI.",
+        "enable_direct": "Kích hoạt Self-Hosted Push để sử dụng thông tin xác thực trực tiếp.",
+        "invalid_alert": "Nhập mã thông báo cảnh báo Yak Phone riêng biệt, hợp lệ cho tin nhắn.",
+        "invalid_push_secret": "Nhập Base64 push_secret 32 byte từ Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Đổ chuông điện thoại (chỉ thử nghiệm)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Lần đẩy cuối cùng"
+      },
+      "latency": {
+        "name": "Độ trễ đẩy lần cuối"
+      },
+      "status": {
+        "name": "Trạng thái đẩy cuối cùng"
+      },
+      "errors": {
+        "name": "Lỗi đẩy"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Cuộc gọi đến",
+      "description": "Đánh thức các điện thoại đã chọn bằng phương thức phân phối đã định cấu hình của chúng. PBX phải thực hiện cuộc gọi SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Điện thoại",
+          "description": "Điện thoại đổ chuông."
+        },
+        "caller_uri": {
+          "name": "Người gọi SIP URI",
+          "description": "Địa chỉ SIP của người gọi."
+        },
+        "caller_name": {
+          "name": "Tên người gọi",
+          "description": "Tên hiển thị được hiển thị bằng điện thoại."
+        },
+        "call_id": {
+          "name": "ID cuộc gọi",
+          "description": "Sử dụng lại ID PBX cho cùng một cuộc gọi. Bỏ qua để tạo ID mới."
+        }
+      }
+    }
+  }
+}

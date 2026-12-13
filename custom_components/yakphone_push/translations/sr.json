@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Додај телефон",
+        "description": "Managed Relay дели садржај обавештења са Yak. Self-Hosted Push га шифрује и шаље директно компанији Apple. Подешавање ништа не шаље.",
+        "data": {
+          "name": "Назив уређаја",
+          "yak_phone_push_token": "Yak Phone Push токен",
+          "sender_uri": "SIP URI пошиљаоца поруке",
+          "direct_apns": "Self-Hosted Push (директно преко Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (само поруке)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Отворите Yak Phone → Settings → Push Notifications и копирајте VoIP Push Token.",
+          "sender_uri": "Користи се за поруке и пробне позиве. Дугме за пробу ће позвонити на правом телефону без SIP аудио везе.",
+          "direct_apns": "Потребни су Yak датотека за потписивање у Home Assistant и продукцијска верзија апликације. Искључивањем се бришу подаци за директну испоруку и прелази на Managed Relay.",
+          "push_secret": "Потребно за директну испоруку. Копирајте push_secret из одељка Self-Hosted Push на овом телефону.",
+          "alert_token": "Није обавезно за позиве. За поруке поново унесите alert_token ако промените токен или тајну телефона."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Налепите важећи хексадецимални Yak Phone Push токен.",
+      "duplicate_token": "Овај Yak Phone Push токен је већ подешен.",
+      "invalid_name": "Унесите назив уређаја.",
+      "invalid_uri": "Унесите важећи SIP URI.",
+      "invalid_field": "Проверите дужину и знакове у SIP URI.",
+      "enable_direct": "Укључите Self-Hosted Push да бисте користили податке за директну испоруку.",
+      "invalid_alert": "Унесите засебан, важећи Yak Phone alert_token за поруке.",
+      "invalid_push_secret": "Унесите 32-бајтни Base64 push_secret из одељка Self-Hosted Push у Yak Phone."
+    },
+    "abort": {
+      "single_instance_allowed": "У постојећој интеграцији изаберите „Додај телефон“."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Телефон",
+      "initiate_flow": {
+        "user": "Додај телефон"
+      },
+      "step": {
+        "user": {
+          "title": "Додај телефон",
+          "description": "Managed Relay дели садржај обавештења са Yak. Self-Hosted Push га шифрује и шаље директно компанији Apple. Подешавање ништа не шаље.",
+          "data": {
+            "name": "Назив уређаја",
+            "yak_phone_push_token": "Yak Phone Push токен",
+            "sender_uri": "SIP URI пошиљаоца поруке",
+            "direct_apns": "Self-Hosted Push (директно преко Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (само поруке)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Отворите Yak Phone → Settings → Push Notifications и копирајте VoIP Push Token.",
+            "sender_uri": "Користи се за поруке и пробне позиве. Дугме за пробу ће позвонити на правом телефону без SIP аудио везе.",
+            "direct_apns": "Потребни су Yak датотека за потписивање у Home Assistant и продукцијска верзија апликације. Искључивањем се бришу подаци за директну испоруку и прелази на Managed Relay.",
+            "push_secret": "Потребно за директну испоруку. Копирајте push_secret из одељка Self-Hosted Push на овом телефону.",
+            "alert_token": "Није обавезно за позиве. За поруке поново унесите alert_token ако промените токен или тајну телефона."
+          }
+        },
+        "reconfigure": {
+          "title": "Поново подеси телефон",
+          "description": "Оставите поља за приступне податке празна да бисте их задржали за исти телефон. Managed Relay дели садржај обавештења са Yak. Self-Hosted Push га шифрује и шаље директно компанији Apple. Подешавање ништа не шаље.",
+          "data": {
+            "name": "Назив уређаја",
+            "yak_phone_push_token": "Yak Phone Push токен",
+            "sender_uri": "SIP URI пошиљаоца поруке",
+            "direct_apns": "Self-Hosted Push (директно преко Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (само поруке)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Отворите Yak Phone → Settings → Push Notifications и копирајте VoIP Push Token.",
+            "sender_uri": "Користи се за поруке и пробне позиве. Дугме за пробу ће позвонити на правом телефону без SIP аудио везе.",
+            "direct_apns": "Потребни су Yak датотека за потписивање у Home Assistant и продукцијска верзија апликације. Искључивањем се бришу подаци за директну испоруку и прелази на Managed Relay.",
+            "push_secret": "Потребно за директну испоруку. Копирајте push_secret из одељка Self-Hosted Push на овом телефону.",
+            "alert_token": "Није обавезно за позиве. За поруке поново унесите alert_token ако промените токен или тајну телефона."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Налепите важећи хексадецимални Yak Phone Push токен.",
+        "duplicate_token": "Овај Yak Phone Push токен је већ подешен.",
+        "invalid_name": "Унесите назив уређаја.",
+        "invalid_uri": "Унесите важећи SIP URI.",
+        "invalid_field": "Проверите дужину и знакове у SIP URI.",
+        "enable_direct": "Укључите Self-Hosted Push да бисте користили податке за директну испоруку.",
+        "invalid_alert": "Унесите засебан, важећи Yak Phone alert_token за поруке.",
+        "invalid_push_secret": "Унесите 32-бајтни Base64 push_secret из одељка Self-Hosted Push у Yak Phone."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Позвони на телефон (само проба)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Последње обавештење"
+      },
+      "latency": {
+        "name": "Кашњење последњег обавештења"
+      },
+      "status": {
+        "name": "Статус последњег обавештења"
+      },
+      "errors": {
+        "name": "Грешке у испоруци"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Долазни позив",
+      "description": "Пробудите изабране телефоне подешеним начином испоруке. PBX мора да испоручи SIP позив.",
+      "fields": {
+        "device_id": {
+          "name": "Телефони",
+          "description": "Телефони који ће звонити."
+        },
+        "caller_uri": {
+          "name": "SIP URI позиваоца",
+          "description": "SIP адреса позиваоца."
+        },
+        "caller_name": {
+          "name": "Име позиваоца",
+          "description": "Име које се приказује на телефону."
+        },
+        "call_id": {
+          "name": "ID позива",
+          "description": "Користите исти PBX ID за исти позив. Оставите празно да бисте генерисали нови ID."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Προσθήκη τηλεφώνου",
+        "description": "Το Managed Relay μοιράζεται περιεχόμενο push με το Yak. Το Self-Hosted Push τα κρυπτογραφεί και τα στέλνει απευθείας στο Apple. Η εγκατάσταση δεν στέλνει τίποτα.",
+        "data": {
+          "name": "Όνομα συσκευής",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Αποστολέας μηνύματος SIP URI",
+          "direct_apns": "Self-Hosted Push (απευθείας Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (μόνο μηνύματα)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Ανοίξτε το Yak Phone → Settings → Push Notifications και αντιγράψτε το VoIP Push Token.",
+          "sender_uri": "Χρησιμοποιείται για μηνύματα και δοκιμαστικές κλήσεις. Το κουμπί δοκιμής χτυπά ένα πραγματικό τηλέφωνο χωρίς σύνδεση ήχου SIP.",
+          "direct_apns": "Απαιτεί το αρχείο υπογραφής Yak στο Home Assistant και την εφαρμογή παραγωγής. Η απενεργοποίηση καταργεί τα άμεσα διαπιστευτήρια και επιλέγει το Managed Relay.",
+          "push_secret": "Απαιτείται για άμεση παράδοση. Αντιγράψτε το push_secret από το Self-Hosted Push σε αυτό το τηλέφωνο.",
+          "alert_token": "Προαιρετικό για κλήσεις. Εισαγάγετε ξανά για μηνύματα κατά την αλλαγή του διακριτικού ή του μυστικού τηλεφώνου."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Επικολλήστε ένα έγκυρο δεκαεξαδικό Yak Phone Push Token.",
+      "duplicate_token": "Αυτό το διακριτικό Yak Phone Push έχει ήδη διαμορφωθεί.",
+      "invalid_name": "Εισαγάγετε ένα όνομα συσκευής.",
+      "invalid_uri": "Εισαγάγετε ένα έγκυρο SIP URI.",
+      "invalid_field": "Ελέγξτε το μήκος και τους χαρακτήρες του SIP URI.",
+      "enable_direct": "Ενεργοποιήστε το Self-Hosted Push για χρήση των άμεσων διαπιστευτηρίων.",
+      "invalid_alert": "Εισαγάγετε ένα ξεχωριστό, έγκυρο διακριτικό ειδοποίησης Yak Phone για μηνύματα.",
+      "invalid_push_secret": "Εισαγάγετε το Base64 push_secret 32 byte από το Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Χρησιμοποιήστε την Προσθήκη τηλεφώνου στην υπάρχουσα ενσωμάτωση."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Τηλέφωνο",
+      "initiate_flow": {
+        "user": "Προσθήκη τηλεφώνου"
+      },
+      "step": {
+        "user": {
+          "title": "Προσθήκη τηλεφώνου",
+          "description": "Το Managed Relay μοιράζεται περιεχόμενο push με το Yak. Το Self-Hosted Push τα κρυπτογραφεί και τα στέλνει απευθείας στο Apple. Η εγκατάσταση δεν στέλνει τίποτα.",
+          "data": {
+            "name": "Όνομα συσκευής",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Αποστολέας μηνύματος SIP URI",
+            "direct_apns": "Self-Hosted Push (απευθείας Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (μόνο μηνύματα)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ανοίξτε το Yak Phone → Settings → Push Notifications και αντιγράψτε το VoIP Push Token.",
+            "sender_uri": "Χρησιμοποιείται για μηνύματα και δοκιμαστικές κλήσεις. Το κουμπί δοκιμής χτυπά ένα πραγματικό τηλέφωνο χωρίς σύνδεση ήχου SIP.",
+            "direct_apns": "Απαιτεί το αρχείο υπογραφής Yak στο Home Assistant και την εφαρμογή παραγωγής. Η απενεργοποίηση καταργεί τα άμεσα διαπιστευτήρια και επιλέγει το Managed Relay.",
+            "push_secret": "Απαιτείται για άμεση παράδοση. Αντιγράψτε το push_secret από το Self-Hosted Push σε αυτό το τηλέφωνο.",
+            "alert_token": "Προαιρετικό για κλήσεις. Εισαγάγετε ξανά για μηνύματα κατά την αλλαγή του διακριτικού ή του μυστικού τηλεφώνου."
+          }
+        },
+        "reconfigure": {
+          "title": "Επαναδιαμόρφωση τηλεφώνου",
+          "description": "Αφήστε τα διαπιστευτήρια κενά για να τα διατηρήσετε για το ίδιο τηλέφωνο. Το Managed Relay μοιράζεται περιεχόμενο push με το Yak. Το Self-Hosted Push τα κρυπτογραφεί και τα στέλνει απευθείας στο Apple. Η εγκατάσταση δεν στέλνει τίποτα.",
+          "data": {
+            "name": "Όνομα συσκευής",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Αποστολέας μηνύματος SIP URI",
+            "direct_apns": "Self-Hosted Push (απευθείας Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (μόνο μηνύματα)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Ανοίξτε το Yak Phone → Settings → Push Notifications και αντιγράψτε το VoIP Push Token.",
+            "sender_uri": "Χρησιμοποιείται για μηνύματα και δοκιμαστικές κλήσεις. Το κουμπί δοκιμής χτυπά ένα πραγματικό τηλέφωνο χωρίς σύνδεση ήχου SIP.",
+            "direct_apns": "Απαιτεί το αρχείο υπογραφής Yak στο Home Assistant και την εφαρμογή παραγωγής. Η απενεργοποίηση καταργεί τα άμεσα διαπιστευτήρια και επιλέγει το Managed Relay.",
+            "push_secret": "Απαιτείται για άμεση παράδοση. Αντιγράψτε το push_secret από το Self-Hosted Push σε αυτό το τηλέφωνο.",
+            "alert_token": "Προαιρετικό για κλήσεις. Εισαγάγετε ξανά για μηνύματα κατά την αλλαγή του διακριτικού ή του μυστικού τηλεφώνου."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Επικολλήστε ένα έγκυρο δεκαεξαδικό Yak Phone Push Token.",
+        "duplicate_token": "Αυτό το διακριτικό Yak Phone Push έχει ήδη διαμορφωθεί.",
+        "invalid_name": "Εισαγάγετε ένα όνομα συσκευής.",
+        "invalid_uri": "Εισαγάγετε ένα έγκυρο SIP URI.",
+        "invalid_field": "Ελέγξτε το μήκος και τους χαρακτήρες του SIP URI.",
+        "enable_direct": "Ενεργοποιήστε το Self-Hosted Push για χρήση των άμεσων διαπιστευτηρίων.",
+        "invalid_alert": "Εισαγάγετε ένα ξεχωριστό, έγκυρο διακριτικό ειδοποίησης Yak Phone για μηνύματα.",
+        "invalid_push_secret": "Εισαγάγετε το Base64 push_secret 32 byte από το Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Κλήση τηλεφώνου (μόνο δοκιμή)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Τελευταία ώθηση"
+      },
+      "latency": {
+        "name": "Καθυστέρηση τελευταίας ώθησης"
+      },
+      "status": {
+        "name": "Κατάσταση τελευταίας ώθησης"
+      },
+      "errors": {
+        "name": "Σφάλματα ώθησης"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Εισερχόμενη κλήση",
+      "description": "Αφυπνίστε επιλεγμένα τηλέφωνα χρησιμοποιώντας τη διαμορφωμένη μέθοδο παράδοσης. Το PBX πρέπει να παραδώσει την κλήση SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Τηλέφωνα",
+          "description": "Τηλέφωνα να χτυπούν."
+        },
+        "caller_uri": {
+          "name": "Καλούν SIP URI",
+          "description": "SIP διεύθυνση του καλούντος."
+        },
+        "caller_name": {
+          "name": "Όνομα καλούντος",
+          "description": "Εμφανιζόμενο όνομα που εμφανίζεται από το τηλέφωνο."
+        },
+        "call_id": {
+          "name": "Αναγνωριστικό κλήσης",
+          "description": "Χρησιμοποιήστε ξανά το αναγνωριστικό PBX για την ίδια κλήση. Παράλειψη δημιουργίας νέου αναγνωριστικού."
+        }
+      }
+    }
+  }
+}

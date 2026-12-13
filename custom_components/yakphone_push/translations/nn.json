@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Legg til telefon",
+        "description": "Managed Relay deler innhaldet i pushvarsla med Yak. Self-Hosted Push krypterer innhaldet og sender det direkte til Apple. Oppsettet sender ingenting.",
+        "data": {
+          "name": "Einingsnamn",
+          "yak_phone_push_token": "Yak Phone Push-token",
+          "sender_uri": "SIP URI til meldingsavsendar",
+          "direct_apns": "Self-Hosted Push (direkte via Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (berre meldingar)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Opne Yak Phone → Settings → Push Notifications og kopier VoIP Push Token.",
+          "sender_uri": "Vert brukt til meldingar og testanrop. Testknappen får ein ekte telefon til å ringje utan lydsamband via SIP.",
+          "direct_apns": "Krev Yak-signaturfila i Home Assistant og produksjonsversjonen av appen. Slår du dette av, vert tilgangsopplysningane for direkte levering fjerna og Managed Relay valt.",
+          "push_secret": "Påkravd ved direkte levering. Kopier push_secret frå Self-Hosted Push på denne telefonen.",
+          "alert_token": "Valfritt for anrop. Skriv inn alert_token på nytt for meldingar dersom du endrar telefontokenet eller løyndomen."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Lim inn eit gyldig heksadesimalt Yak Phone Push-token.",
+      "duplicate_token": "Dette Yak Phone Push-tokenet er allereie konfigurert.",
+      "invalid_name": "Skriv inn eit einingsnamn.",
+      "invalid_uri": "Skriv inn ein gyldig SIP URI.",
+      "invalid_field": "Kontroller lengda og teikna i SIP URI.",
+      "enable_direct": "Slå på Self-Hosted Push for å bruke tilgangsopplysningane til direkte levering.",
+      "invalid_alert": "Skriv inn eit eige, gyldig Yak Phone alert_token for meldingar.",
+      "invalid_push_secret": "Skriv inn det 32 byte lange Base64 push_secret frå Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Vel «Legg til telefon» i den eksisterande integrasjonen."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Legg til telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Legg til telefon",
+          "description": "Managed Relay deler innhaldet i pushvarsla med Yak. Self-Hosted Push krypterer innhaldet og sender det direkte til Apple. Oppsettet sender ingenting.",
+          "data": {
+            "name": "Einingsnamn",
+            "yak_phone_push_token": "Yak Phone Push-token",
+            "sender_uri": "SIP URI til meldingsavsendar",
+            "direct_apns": "Self-Hosted Push (direkte via Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (berre meldingar)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Opne Yak Phone → Settings → Push Notifications og kopier VoIP Push Token.",
+            "sender_uri": "Vert brukt til meldingar og testanrop. Testknappen får ein ekte telefon til å ringje utan lydsamband via SIP.",
+            "direct_apns": "Krev Yak-signaturfila i Home Assistant og produksjonsversjonen av appen. Slår du dette av, vert tilgangsopplysningane for direkte levering fjerna og Managed Relay valt.",
+            "push_secret": "Påkravd ved direkte levering. Kopier push_secret frå Self-Hosted Push på denne telefonen.",
+            "alert_token": "Valfritt for anrop. Skriv inn alert_token på nytt for meldingar dersom du endrar telefontokenet eller løyndomen."
+          }
+        },
+        "reconfigure": {
+          "title": "Konfigurer telefonen på nytt",
+          "description": "Lat tilgangsfelta stå tomme for å behalde opplysningane for same telefon. Managed Relay deler innhaldet i pushvarsla med Yak. Self-Hosted Push krypterer innhaldet og sender det direkte til Apple. Oppsettet sender ingenting.",
+          "data": {
+            "name": "Einingsnamn",
+            "yak_phone_push_token": "Yak Phone Push-token",
+            "sender_uri": "SIP URI til meldingsavsendar",
+            "direct_apns": "Self-Hosted Push (direkte via Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (berre meldingar)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Opne Yak Phone → Settings → Push Notifications og kopier VoIP Push Token.",
+            "sender_uri": "Vert brukt til meldingar og testanrop. Testknappen får ein ekte telefon til å ringje utan lydsamband via SIP.",
+            "direct_apns": "Krev Yak-signaturfila i Home Assistant og produksjonsversjonen av appen. Slår du dette av, vert tilgangsopplysningane for direkte levering fjerna og Managed Relay valt.",
+            "push_secret": "Påkravd ved direkte levering. Kopier push_secret frå Self-Hosted Push på denne telefonen.",
+            "alert_token": "Valfritt for anrop. Skriv inn alert_token på nytt for meldingar dersom du endrar telefontokenet eller løyndomen."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Lim inn eit gyldig heksadesimalt Yak Phone Push-token.",
+        "duplicate_token": "Dette Yak Phone Push-tokenet er allereie konfigurert.",
+        "invalid_name": "Skriv inn eit einingsnamn.",
+        "invalid_uri": "Skriv inn ein gyldig SIP URI.",
+        "invalid_field": "Kontroller lengda og teikna i SIP URI.",
+        "enable_direct": "Slå på Self-Hosted Push for å bruke tilgangsopplysningane til direkte levering.",
+        "invalid_alert": "Skriv inn eit eige, gyldig Yak Phone alert_token for meldingar.",
+        "invalid_push_secret": "Skriv inn det 32 byte lange Base64 push_secret frå Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Få telefonen til å ringje (berre test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Siste pushvarsel"
+      },
+      "latency": {
+        "name": "Seinking for siste pushvarsel"
+      },
+      "status": {
+        "name": "Status for siste pushvarsel"
+      },
+      "errors": {
+        "name": "Pushfeil"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Innkomande anrop",
+      "description": "Vekk dei valde telefonane med leveringsmåten deira. PBX må levere SIP-anropet.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonar",
+          "description": "Telefonar som skal ringje."
+        },
+        "caller_uri": {
+          "name": "SIP URI til innringjaren",
+          "description": "SIP-adressa til innringjaren."
+        },
+        "caller_name": {
+          "name": "Namn på innringjaren",
+          "description": "Visingsnamnet på telefonen."
+        },
+        "call_id": {
+          "name": "Anrops-ID",
+          "description": "Bruk same PBX-ID for same anrop. Lat feltet stå tomt for å opprette ein ny ID."
+        }
+      }
+    }
+  }
+}

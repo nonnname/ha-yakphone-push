@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pridėti telefoną",
+        "description": "Managed Relay dalijasi tiesioginiu turiniu su Yak. Self-Hosted Push juos užšifruoja ir siunčia tiesiai į Apple. Sąranka nieko nesiunčia.",
+        "data": {
+          "name": "Įrenginio pavadinimas",
+          "yak_phone_push_token": "Žetonas Yak Phone Push",
+          "sender_uri": "Žinutės siuntėjas SIP URI",
+          "direct_apns": "Self-Hosted Push (tiesioginis Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (tik pranešimai)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Atidarykite Yak Phone → Settings → Push Notifications ir nukopijuokite VoIP Push Token.",
+          "sender_uri": "Naudojamas žinutėms ir bandomiesiems skambučiams. Bandymo mygtukas skamba tikrame telefone be SIP garso jungties.",
+          "direct_apns": "Reikia Yak pasirašymo failo Home Assistant ir gamybos programos. Išjungus tai pašalinami tiesioginiai kredencialai ir pasirenkamas Managed Relay.",
+          "push_secret": "Reikalingas tiesioginiam pristatymui. Nukopijuokite push_secret iš Self-Hosted Push šiame telefone.",
+          "alert_token": "Neprivaloma skambinant. Iš naujo įveskite pranešimus, kai keičiate telefono prieigos raktą arba paslaptį."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Įklijuokite galiojantį šešioliktainį Yak Phone Push prieigos raktą.",
+      "duplicate_token": "Šis Yak Phone Push prieigos raktas jau sukonfigūruotas.",
+      "invalid_name": "Įveskite įrenginio pavadinimą.",
+      "invalid_uri": "Įveskite tinkamą SIP URI.",
+      "invalid_field": "Patikrinkite SIP URI ilgį ir simbolius.",
+      "enable_direct": "Įgalinkite Self-Hosted Push, kad galėtumėte naudoti tiesioginius kredencialus.",
+      "invalid_alert": "Įveskite atskirą galiojantį pranešimų Yak Phone įspėjimo prieigos raktą.",
+      "invalid_push_secret": "Įveskite 32 baitų Base64 push_secret iš Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Esamoje integracijoje naudokite Pridėti telefoną."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefonas",
+      "initiate_flow": {
+        "user": "Pridėti telefoną"
+      },
+      "step": {
+        "user": {
+          "title": "Pridėti telefoną",
+          "description": "Managed Relay dalijasi tiesioginiu turiniu su Yak. Self-Hosted Push juos užšifruoja ir siunčia tiesiai į Apple. Sąranka nieko nesiunčia.",
+          "data": {
+            "name": "Įrenginio pavadinimas",
+            "yak_phone_push_token": "Žetonas Yak Phone Push",
+            "sender_uri": "Žinutės siuntėjas SIP URI",
+            "direct_apns": "Self-Hosted Push (tiesioginis Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (tik pranešimai)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Atidarykite Yak Phone → Settings → Push Notifications ir nukopijuokite VoIP Push Token.",
+            "sender_uri": "Naudojamas žinutėms ir bandomiesiems skambučiams. Bandymo mygtukas skamba tikrame telefone be SIP garso jungties.",
+            "direct_apns": "Reikia Yak pasirašymo failo Home Assistant ir gamybos programos. Išjungus tai pašalinami tiesioginiai kredencialai ir pasirenkamas Managed Relay.",
+            "push_secret": "Reikalingas tiesioginiam pristatymui. Nukopijuokite push_secret iš Self-Hosted Push šiame telefone.",
+            "alert_token": "Neprivaloma skambinant. Iš naujo įveskite pranešimus, kai keičiate telefono prieigos raktą arba paslaptį."
+          }
+        },
+        "reconfigure": {
+          "title": "Iš naujo sukonfigūruoti telefoną",
+          "description": "Palikite tuščius prisijungimo duomenis, kad jie liktų tame pačiame telefone. Managed Relay dalijasi tiesioginiu turiniu su Yak. Self-Hosted Push juos užšifruoja ir siunčia tiesiai į Apple. Sąranka nieko nesiunčia.",
+          "data": {
+            "name": "Įrenginio pavadinimas",
+            "yak_phone_push_token": "Žetonas Yak Phone Push",
+            "sender_uri": "Žinutės siuntėjas SIP URI",
+            "direct_apns": "Self-Hosted Push (tiesioginis Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (tik pranešimai)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Atidarykite Yak Phone → Settings → Push Notifications ir nukopijuokite VoIP Push Token.",
+            "sender_uri": "Naudojamas žinutėms ir bandomiesiems skambučiams. Bandymo mygtukas skamba tikrame telefone be SIP garso jungties.",
+            "direct_apns": "Reikia Yak pasirašymo failo Home Assistant ir gamybos programos. Išjungus tai pašalinami tiesioginiai kredencialai ir pasirenkamas Managed Relay.",
+            "push_secret": "Reikalingas tiesioginiam pristatymui. Nukopijuokite push_secret iš Self-Hosted Push šiame telefone.",
+            "alert_token": "Neprivaloma skambinant. Iš naujo įveskite pranešimus, kai keičiate telefono prieigos raktą arba paslaptį."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Įklijuokite galiojantį šešioliktainį Yak Phone Push prieigos raktą.",
+        "duplicate_token": "Šis Yak Phone Push prieigos raktas jau sukonfigūruotas.",
+        "invalid_name": "Įveskite įrenginio pavadinimą.",
+        "invalid_uri": "Įveskite tinkamą SIP URI.",
+        "invalid_field": "Patikrinkite SIP URI ilgį ir simbolius.",
+        "enable_direct": "Įgalinkite Self-Hosted Push, kad galėtumėte naudoti tiesioginius kredencialus.",
+        "invalid_alert": "Įveskite atskirą galiojantį pranešimų Yak Phone įspėjimo prieigos raktą.",
+        "invalid_push_secret": "Įveskite 32 baitų Base64 push_secret iš Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Skambėti telefonu (tik bandymas)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Paskutinis postūmis"
+      },
+      "latency": {
+        "name": "Paskutinio paspaudimo delsa"
+      },
+      "status": {
+        "name": "Paskutinio paspaudimo būsena"
+      },
+      "errors": {
+        "name": "Stūmimo klaidos"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Įeinantis skambutis",
+      "description": "Pažadinkite pasirinktus telefonus naudodami sukonfigūruotą pristatymo būdą. PBX turi pateikti SIP skambutį.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonai",
+          "description": "Telefonai skambinti."
+        },
+        "caller_uri": {
+          "name": "Skambintojas SIP URI",
+          "description": "SIP skambinančiojo adresas."
+        },
+        "caller_name": {
+          "name": "Skambintojo vardas",
+          "description": "Telefone rodomas vardas."
+        },
+        "call_id": {
+          "name": "Skambučio ID",
+          "description": "Dar kartą naudokite PBX ID tam pačiam skambučiui. Praleiskite generuoti naują ID."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cuir fón leis",
+        "description": "Roinneann Managed Relay inneachar bhrú le Yak. Déanann Self-Hosted Push iad a chriptiú agus seolann go díreach chuig Apple. Ní sheolann an tsuiteáil rud ar bith.",
+        "data": {
+          "name": "Ainm an ghléis",
+          "yak_phone_push_token": "Yak Phone Push Comhartha",
+          "sender_uri": "Seoltóir na teachtaireachta SIP URI",
+          "direct_apns": "Self-Hosted Push (Apple APNs díreach)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (teachtaireachtaí amháin)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Oscail Yak Phone → Settings → Push Notifications agus cóipeáil an VoIP Push Token.",
+          "sender_uri": "Úsáidtear é le haghaidh teachtaireachtaí agus glaonna tástála. Glaonn an cnaipe tástála fíorfhón gan nasc fuaime SIP.",
+          "direct_apns": "Teastaíonn an comhad sínithe Yak ar Home Assistant agus an aip táirgthe. Má mhúchadh é seo, bainfear na dintiúir dhíreacha agus roghnaíonn sé Managed Relay.",
+          "push_secret": "Ag teastáil le haghaidh seachadadh díreach. Cóipeáil push_secret ó Self-Hosted Push ar an bhfón seo.",
+          "alert_token": "Roghnach le haghaidh glaonna. Cuir isteach arís le haghaidh teachtaireachtaí nuair a athraíonn tú an comhartha gutháin nó an rún."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Greamaigh Comhartha heicsidheachúlach bailí Yak Phone Push.",
+      "duplicate_token": "Tá an Yak Phone Push Token seo cumraithe cheana féin.",
+      "invalid_name": "Cuir isteach ainm gléas.",
+      "invalid_uri": "Cuir isteach SIP URI bailí.",
+      "invalid_field": "Seiceáil fad agus carachtair an SIP URI.",
+      "enable_direct": "Cumasaigh Self-Hosted Push chun na dintiúir dhíreacha a úsáid.",
+      "invalid_alert": "Cuir isteach comhartha foláirimh Yak Phone ar leith le haghaidh teachtaireachtaí.",
+      "invalid_push_secret": "Cuir isteach an Base64 push_secret 32-beart ó Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Úsáid Cuir fón ar an gcomhtháthú atá ann cheana féin."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Fón",
+      "initiate_flow": {
+        "user": "Cuir fón leis"
+      },
+      "step": {
+        "user": {
+          "title": "Cuir fón leis",
+          "description": "Roinneann Managed Relay inneachar bhrú le Yak. Déanann Self-Hosted Push iad a chriptiú agus seolann go díreach chuig Apple. Ní sheolann an tsuiteáil rud ar bith.",
+          "data": {
+            "name": "Ainm an ghléis",
+            "yak_phone_push_token": "Yak Phone Push Comhartha",
+            "sender_uri": "Seoltóir na teachtaireachta SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple APNs díreach)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (teachtaireachtaí amháin)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Oscail Yak Phone → Settings → Push Notifications agus cóipeáil an VoIP Push Token.",
+            "sender_uri": "Úsáidtear é le haghaidh teachtaireachtaí agus glaonna tástála. Glaonn an cnaipe tástála fíorfhón gan nasc fuaime SIP.",
+            "direct_apns": "Teastaíonn an comhad sínithe Yak ar Home Assistant agus an aip táirgthe. Má mhúchadh é seo, bainfear na dintiúir dhíreacha agus roghnaíonn sé Managed Relay.",
+            "push_secret": "Ag teastáil le haghaidh seachadadh díreach. Cóipeáil push_secret ó Self-Hosted Push ar an bhfón seo.",
+            "alert_token": "Roghnach le haghaidh glaonna. Cuir isteach arís le haghaidh teachtaireachtaí nuair a athraíonn tú an comhartha gutháin nó an rún."
+          }
+        },
+        "reconfigure": {
+          "title": "Athchumrú fón",
+          "description": "Fág na dintiúir bán chun iad a choinneáil ar an bhfón céanna. Roinneann Managed Relay inneachar bhrú le Yak. Déanann Self-Hosted Push iad a chriptiú agus seolann go díreach chuig Apple. Ní sheolann an tsuiteáil rud ar bith.",
+          "data": {
+            "name": "Ainm an ghléis",
+            "yak_phone_push_token": "Yak Phone Push Comhartha",
+            "sender_uri": "Seoltóir na teachtaireachta SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple APNs díreach)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (teachtaireachtaí amháin)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Oscail Yak Phone → Settings → Push Notifications agus cóipeáil an VoIP Push Token.",
+            "sender_uri": "Úsáidtear é le haghaidh teachtaireachtaí agus glaonna tástála. Glaonn an cnaipe tástála fíorfhón gan nasc fuaime SIP.",
+            "direct_apns": "Teastaíonn an comhad sínithe Yak ar Home Assistant agus an aip táirgthe. Má mhúchadh é seo, bainfear na dintiúir dhíreacha agus roghnaíonn sé Managed Relay.",
+            "push_secret": "Ag teastáil le haghaidh seachadadh díreach. Cóipeáil push_secret ó Self-Hosted Push ar an bhfón seo.",
+            "alert_token": "Roghnach le haghaidh glaonna. Cuir isteach arís le haghaidh teachtaireachtaí nuair a athraíonn tú an comhartha gutháin nó an rún."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Greamaigh Comhartha heicsidheachúlach bailí Yak Phone Push.",
+        "duplicate_token": "Tá an Yak Phone Push Token seo cumraithe cheana féin.",
+        "invalid_name": "Cuir isteach ainm gléas.",
+        "invalid_uri": "Cuir isteach SIP URI bailí.",
+        "invalid_field": "Seiceáil fad agus carachtair an SIP URI.",
+        "enable_direct": "Cumasaigh Self-Hosted Push chun na dintiúir dhíreacha a úsáid.",
+        "invalid_alert": "Cuir isteach comhartha foláirimh Yak Phone ar leith le haghaidh teachtaireachtaí.",
+        "invalid_push_secret": "Cuir isteach an Base64 push_secret 32-beart ó Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Cuir glaoch ar an nguthán (tástáil amháin)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "An bhrú deireanach"
+      },
+      "latency": {
+        "name": "latency bhrú deiridh"
+      },
+      "status": {
+        "name": "Stádas an bhrú deiridh"
+      },
+      "errors": {
+        "name": "Earráidí a bhrú"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Glao isteach",
+      "description": "Múscail fóin roghnaithe ag baint úsáide as a modh seachadta cumraithe. Ní mór don PBX an glao SIP a sheachadadh.",
+      "fields": {
+        "device_id": {
+          "name": "Fóin",
+          "description": "Fón le glaoch."
+        },
+        "caller_uri": {
+          "name": "Glaoiteoir SIP URI",
+          "description": "SIP seoladh an ghlaoiteora."
+        },
+        "caller_name": {
+          "name": "Ainm an ghlaoiteora",
+          "description": "Ainm taispeána a thaispeánann an fón."
+        },
+        "call_id": {
+          "name": "ID glao",
+          "description": "Athúsáid an t-aitheantas PBX don ghlao céanna. Fág amach aitheantas nua a ghiniúint."
+        }
+      }
+    }
+  }
+}

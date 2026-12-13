@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Telefon",
+        "description": "Managed Relay deelt Push Inhalter mat Yak. Self-Hosted Push verschlësselt se a schéckt direkt op Apple. Setup schéckt näischt.",
+        "data": {
+          "name": "Apparat Numm",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Message Sender SIP URI",
+          "direct_apns": "Self-Hosted Push (direkt Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (nëmme Messagen)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Öffnen Yak Phone → Settings → Push Notifications a kopéiert den VoIP Push Token.",
+          "sender_uri": "Benotzt fir Messagen an Test Appellen. Den Testknäppchen schellt e richtegen Telefon ouni SIP Audioverbindung.",
+          "direct_apns": "Erfuerdert d'Yak Ënnerschrëftdatei op Home Assistant an d'Produktiounsapp. Dëst auszeschalten läscht direkt Umeldungsinformatiounen a wielt Managed Relay.",
+          "push_secret": "Néideg fir direkt Liwwerung. Kopéiert push_secret vun Self-Hosted Push op dësem Telefon.",
+          "alert_token": "Optional fir Uriff. Gitt erëm fir Messagen un wann Dir den Telefon Token oder Geheimnis ännert."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Paste eng valabel hexadezimal Yak Phone Push Token.",
+      "duplicate_token": "Dësen Yak Phone Push Token ass scho konfiguréiert.",
+      "invalid_name": "Gitt en Apparat Numm.",
+      "invalid_uri": "Gitt eng valabel SIP URI.",
+      "invalid_field": "Kuckt d'Längt an d'Charaktere vum SIP URI.",
+      "enable_direct": "Aktivéiert Self-Hosted Push fir déi direkt Umeldungsinformatiounen ze benotzen.",
+      "invalid_alert": "Gitt eng separat, valabel Yak Phone Alarm Token fir Messagen.",
+      "invalid_push_secret": "Gitt den 32-Byte Base64 push_secret vun Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Benotzt Add Telefon op der existéierender Integratioun."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Add Telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Add Telefon",
+          "description": "Managed Relay deelt Push Inhalter mat Yak. Self-Hosted Push verschlësselt se a schéckt direkt op Apple. Setup schéckt näischt.",
+          "data": {
+            "name": "Apparat Numm",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Message Sender SIP URI",
+            "direct_apns": "Self-Hosted Push (direkt Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nëmme Messagen)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Öffnen Yak Phone → Settings → Push Notifications a kopéiert den VoIP Push Token.",
+            "sender_uri": "Benotzt fir Messagen an Test Appellen. Den Testknäppchen schellt e richtegen Telefon ouni SIP Audioverbindung.",
+            "direct_apns": "Erfuerdert d'Yak Ënnerschrëftdatei op Home Assistant an d'Produktiounsapp. Dëst auszeschalten läscht direkt Umeldungsinformatiounen a wielt Managed Relay.",
+            "push_secret": "Néideg fir direkt Liwwerung. Kopéiert push_secret vun Self-Hosted Push op dësem Telefon.",
+            "alert_token": "Optional fir Uriff. Gitt erëm fir Messagen un wann Dir den Telefon Token oder Geheimnis ännert."
+          }
+        },
+        "reconfigure": {
+          "title": "Telefon nei konfiguréieren",
+          "description": "Loosst Umeldungsinformatiounen eidel fir se fir deeselwechten Telefon ze halen. Managed Relay deelt Push Inhalter mat Yak. Self-Hosted Push verschlësselt se a schéckt direkt op Apple. Setup schéckt näischt.",
+          "data": {
+            "name": "Apparat Numm",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Message Sender SIP URI",
+            "direct_apns": "Self-Hosted Push (direkt Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nëmme Messagen)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Öffnen Yak Phone → Settings → Push Notifications a kopéiert den VoIP Push Token.",
+            "sender_uri": "Benotzt fir Messagen an Test Appellen. Den Testknäppchen schellt e richtegen Telefon ouni SIP Audioverbindung.",
+            "direct_apns": "Erfuerdert d'Yak Ënnerschrëftdatei op Home Assistant an d'Produktiounsapp. Dëst auszeschalten läscht direkt Umeldungsinformatiounen a wielt Managed Relay.",
+            "push_secret": "Néideg fir direkt Liwwerung. Kopéiert push_secret vun Self-Hosted Push op dësem Telefon.",
+            "alert_token": "Optional fir Uriff. Gitt erëm fir Messagen un wann Dir den Telefon Token oder Geheimnis ännert."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Paste eng valabel hexadezimal Yak Phone Push Token.",
+        "duplicate_token": "Dësen Yak Phone Push Token ass scho konfiguréiert.",
+        "invalid_name": "Gitt en Apparat Numm.",
+        "invalid_uri": "Gitt eng valabel SIP URI.",
+        "invalid_field": "Kuckt d'Längt an d'Charaktere vum SIP URI.",
+        "enable_direct": "Aktivéiert Self-Hosted Push fir déi direkt Umeldungsinformatiounen ze benotzen.",
+        "invalid_alert": "Gitt eng separat, valabel Yak Phone Alarm Token fir Messagen.",
+        "invalid_push_secret": "Gitt den 32-Byte Base64 push_secret vun Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Ring Telefon (nëmmen Test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Last Push"
+      },
+      "latency": {
+        "name": "Last Push latency"
+      },
+      "status": {
+        "name": "Last Push Status"
+      },
+      "errors": {
+        "name": "Push Feeler"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Entréeën Uruff",
+      "description": "Erwecht ausgewielt Telefone mat hirer konfiguréierter Liwwermethod. Den PBX muss den SIP Uruff liwweren.",
+      "fields": {
+        "device_id": {
+          "name": "Handyen",
+          "description": "Telefone fir ze ruffen."
+        },
+        "caller_uri": {
+          "name": "Uruffer SIP URI",
+          "description": "SIP Adress vum Uruffer."
+        },
+        "caller_name": {
+          "name": "Numm vum Uruffer",
+          "description": "Display Numm vum Telefon gewisen."
+        },
+        "call_id": {
+          "name": "Call ID",
+          "description": "Weiderbenotzt d'PBX ID fir deeselwechten Uruff. Entlooss fir eng nei ID ze generéieren."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Telefon dezuefüege",
+        "description": "Managed Relay git de Inhalt vo de Push-Nachrichte a Yak wiiter. Self-Hosted Push verschlüsslet en und schickt en direkt a Apple. Bim Iirichte wird nüt verschickt.",
+        "data": {
+          "name": "Grätename",
+          "yak_phone_push_token": "Yak Phone Push-Token",
+          "sender_uri": "SIP URI vom Absender",
+          "direct_apns": "Self-Hosted Push (direkt über Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (nur für Nachrichte)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Mach Yak Phone → Settings → Push Notifications uf und kopier de VoIP Push Token.",
+          "sender_uri": "Für Nachrichte und Testaarüef. De Testchnopf laat es echtes Telefon lüüte, ohni SIP-Audioverbindig.",
+          "direct_apns": "Bruucht d Yak-Signierdatei in Home Assistant und d reguläri App-Version. Wänn du das usschaltsch, wird de Direktzuegang glöscht und Managed Relay aktiviert.",
+          "push_secret": "Für Direktzustellig nötig. Kopier push_secret us Self-Hosted Push uf däm Telefon.",
+          "alert_token": "Für Aarüef optional. Für Nachrichte muesch de alert_token nomal iigäh, wänn du de Token oder s Geheimnis vom Telefon ändersch."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Füeg en gültige hexadezimale Yak Phone Push-Token ii.",
+      "duplicate_token": "Dä Yak Phone Push-Token isch scho iigrichtet.",
+      "invalid_name": "Gib en Grätename ii.",
+      "invalid_uri": "Gib en gültige SIP URI ii.",
+      "invalid_field": "Prüef d Längi und d Zeiche vom SIP URI.",
+      "enable_direct": "Aktivier Self-Hosted Push, zum de Direktzuegang z bruuche.",
+      "invalid_alert": "Gib für Nachrichte en separate gültige Yak Phone alert_token ii.",
+      "invalid_push_secret": "Gib de 32 Byte lange Base64 push_secret us Yak Phone Self-Hosted Push ii."
+    },
+    "abort": {
+      "single_instance_allowed": "Wähl «Telefon dezuefüege» bi de bestehende Integration."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Telefon dezuefüege"
+      },
+      "step": {
+        "user": {
+          "title": "Telefon dezuefüege",
+          "description": "Managed Relay git de Inhalt vo de Push-Nachrichte a Yak wiiter. Self-Hosted Push verschlüsslet en und schickt en direkt a Apple. Bim Iirichte wird nüt verschickt.",
+          "data": {
+            "name": "Grätename",
+            "yak_phone_push_token": "Yak Phone Push-Token",
+            "sender_uri": "SIP URI vom Absender",
+            "direct_apns": "Self-Hosted Push (direkt über Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nur für Nachrichte)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Mach Yak Phone → Settings → Push Notifications uf und kopier de VoIP Push Token.",
+            "sender_uri": "Für Nachrichte und Testaarüef. De Testchnopf laat es echtes Telefon lüüte, ohni SIP-Audioverbindig.",
+            "direct_apns": "Bruucht d Yak-Signierdatei in Home Assistant und d reguläri App-Version. Wänn du das usschaltsch, wird de Direktzuegang glöscht und Managed Relay aktiviert.",
+            "push_secret": "Für Direktzustellig nötig. Kopier push_secret us Self-Hosted Push uf däm Telefon.",
+            "alert_token": "Für Aarüef optional. Für Nachrichte muesch de alert_token nomal iigäh, wänn du de Token oder s Geheimnis vom Telefon ändersch."
+          }
+        },
+        "reconfigure": {
+          "title": "Telefon neu iirichte",
+          "description": "Lah d Zuegangsdaten leer, zum sie fürs gliiche Telefon z bhalte. Managed Relay git de Inhalt vo de Push-Nachrichte a Yak wiiter. Self-Hosted Push verschlüsslet en und schickt en direkt a Apple. Bim Iirichte wird nüt verschickt.",
+          "data": {
+            "name": "Grätename",
+            "yak_phone_push_token": "Yak Phone Push-Token",
+            "sender_uri": "SIP URI vom Absender",
+            "direct_apns": "Self-Hosted Push (direkt über Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nur für Nachrichte)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Mach Yak Phone → Settings → Push Notifications uf und kopier de VoIP Push Token.",
+            "sender_uri": "Für Nachrichte und Testaarüef. De Testchnopf laat es echtes Telefon lüüte, ohni SIP-Audioverbindig.",
+            "direct_apns": "Bruucht d Yak-Signierdatei in Home Assistant und d reguläri App-Version. Wänn du das usschaltsch, wird de Direktzuegang glöscht und Managed Relay aktiviert.",
+            "push_secret": "Für Direktzustellig nötig. Kopier push_secret us Self-Hosted Push uf däm Telefon.",
+            "alert_token": "Für Aarüef optional. Für Nachrichte muesch de alert_token nomal iigäh, wänn du de Token oder s Geheimnis vom Telefon ändersch."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Füeg en gültige hexadezimale Yak Phone Push-Token ii.",
+        "duplicate_token": "Dä Yak Phone Push-Token isch scho iigrichtet.",
+        "invalid_name": "Gib en Grätename ii.",
+        "invalid_uri": "Gib en gültige SIP URI ii.",
+        "invalid_field": "Prüef d Längi und d Zeiche vom SIP URI.",
+        "enable_direct": "Aktivier Self-Hosted Push, zum de Direktzuegang z bruuche.",
+        "invalid_alert": "Gib für Nachrichte en separate gültige Yak Phone alert_token ii.",
+        "invalid_push_secret": "Gib de 32 Byte lange Base64 push_secret us Yak Phone Self-Hosted Push ii."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Telefon lüüte lah (nur Test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Letschti Push-Nachricht"
+      },
+      "latency": {
+        "name": "Verzögerig vo de letschte Push-Nachricht"
+      },
+      "status": {
+        "name": "Status vo de letschte Push-Nachricht"
+      },
+      "errors": {
+        "name": "Push-Fehler"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Iigohende Aaruef",
+      "description": "Weck d uswählte Telefon über d iigrichteti Zustelligsmethod. D PBX mues de SIP-Aaruef zustelle.",
+      "fields": {
+        "device_id": {
+          "name": "Telefon",
+          "description": "Telefon, wo sölled lüüte."
+        },
+        "caller_uri": {
+          "name": "SIP URI vom Aarüefende",
+          "description": "SIP-Adrässe vom Aarüefende."
+        },
+        "caller_name": {
+          "name": "Name vom Aarüefende",
+          "description": "Name, wo s Telefon aazeigt."
+        },
+        "call_id": {
+          "name": "Aaruef-ID",
+          "description": "Bruuch d PBX-ID für de gliich Aaruef nomal. Lah s Fäld leer für e neui ID."
+        }
+      }
+    }
+  }
+}

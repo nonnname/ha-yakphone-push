@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "新增電話",
+        "description": "Managed Relay 與 Yak 分享推播內容。 Self-Hosted Push對其進行加密並直接傳送至Apple。安裝程式不發送任何內容。",
+        "data": {
+          "name": "設備名稱",
+          "yak_phone_push_token": "Yak Phone Push 代幣",
+          "sender_uri": "訊息發送者 SIP URI",
+          "direct_apns": "Self-Hosted Push（直達Apple APNs）",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token（僅訊息）"
+        },
+        "data_description": {
+          "yak_phone_push_token": "開啟 Yak Phone → Settings → Push Notifications 並複製 VoIP Push Token。",
+          "sender_uri": "用於訊息和測試呼叫。測試按鈕會響鈴沒有 SIP 音訊連接的真實電話。",
+          "direct_apns": "需要 Home Assistant 和生產應用程式上的 Yak 簽章文件。關閉此功能將刪除直接憑證並選擇 Managed Relay。",
+          "push_secret": "需要直接交付。在這支手機上從 Self-Hosted Push 複製 push_secret。",
+          "alert_token": "通話時可選。更改電話令牌或密碼時重新輸入訊息。"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "貼上有效的十六進位 Yak Phone Push 令牌。",
+      "duplicate_token": "此 Yak Phone Push 令牌已配置。",
+      "invalid_name": "輸入設備名稱。",
+      "invalid_uri": "輸入有效的 SIP URI。",
+      "invalid_field": "檢查SIP URI的長度和字元。",
+      "enable_direct": "啟用 Self-Hosted Push 以使用直接憑證。",
+      "invalid_alert": "輸入單獨的、有效的 Yak Phone 訊息警報令牌。",
+      "invalid_push_secret": "輸入來自 Yak Phone Self-Hosted Push 的 32 位元組 Base64 push_secret。"
+    },
+    "abort": {
+      "single_instance_allowed": "在現有整合上使用新增電話。"
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "電話",
+      "initiate_flow": {
+        "user": "新增電話"
+      },
+      "step": {
+        "user": {
+          "title": "新增電話",
+          "description": "Managed Relay 與 Yak 分享推播內容。 Self-Hosted Push對其進行加密並直接傳送至Apple。安裝程式不發送任何內容。",
+          "data": {
+            "name": "設備名稱",
+            "yak_phone_push_token": "Yak Phone Push 代幣",
+            "sender_uri": "訊息發送者 SIP URI",
+            "direct_apns": "Self-Hosted Push（直達Apple APNs）",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token（僅訊息）"
+          },
+          "data_description": {
+            "yak_phone_push_token": "開啟 Yak Phone → Settings → Push Notifications 並複製 VoIP Push Token。",
+            "sender_uri": "用於訊息和測試呼叫。測試按鈕會響鈴沒有 SIP 音訊連接的真實電話。",
+            "direct_apns": "需要 Home Assistant 和生產應用程式上的 Yak 簽章文件。關閉此功能將刪除直接憑證並選擇 Managed Relay。",
+            "push_secret": "需要直接交付。在這支手機上從 Self-Hosted Push 複製 push_secret。",
+            "alert_token": "通話時可選。更改電話令牌或密碼時重新輸入訊息。"
+          }
+        },
+        "reconfigure": {
+          "title": "重新配置電話",
+          "description": "將憑證留空以將其保留在同一支手機上。 Managed Relay 與 Yak 分享推播內容。 Self-Hosted Push對其進行加密並直接傳送至Apple。安裝程式不發送任何內容。",
+          "data": {
+            "name": "設備名稱",
+            "yak_phone_push_token": "Yak Phone Push 代幣",
+            "sender_uri": "訊息發送者 SIP URI",
+            "direct_apns": "Self-Hosted Push（直達Apple APNs）",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token（僅訊息）"
+          },
+          "data_description": {
+            "yak_phone_push_token": "開啟 Yak Phone → Settings → Push Notifications 並複製 VoIP Push Token。",
+            "sender_uri": "用於訊息和測試呼叫。測試按鈕會響鈴沒有 SIP 音訊連接的真實電話。",
+            "direct_apns": "需要 Home Assistant 和生產應用程式上的 Yak 簽章文件。關閉此功能將刪除直接憑證並選擇 Managed Relay。",
+            "push_secret": "需要直接交付。在這支手機上從 Self-Hosted Push 複製 push_secret。",
+            "alert_token": "通話時可選。更改電話令牌或密碼時重新輸入訊息。"
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "貼上有效的十六進位 Yak Phone Push 令牌。",
+        "duplicate_token": "此 Yak Phone Push 令牌已配置。",
+        "invalid_name": "輸入設備名稱。",
+        "invalid_uri": "輸入有效的 SIP URI。",
+        "invalid_field": "檢查SIP URI的長度和字元。",
+        "enable_direct": "啟用 Self-Hosted Push 以使用直接憑證。",
+        "invalid_alert": "輸入單獨的、有效的 Yak Phone 訊息警報令牌。",
+        "invalid_push_secret": "輸入來自 Yak Phone Self-Hosted Push 的 32 位元組 Base64 push_secret。"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "响铃电话（仅测试）"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "最後一推"
+      },
+      "latency": {
+        "name": "最後一次推送延遲"
+      },
+      "status": {
+        "name": "最後推播狀態"
+      },
+      "errors": {
+        "name": "推播錯誤"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "來電",
+      "description": "使用配置的傳送方法喚醒選定的電話。 PBX 必須傳送 SIP 通話。",
+      "fields": {
+        "device_id": {
+          "name": "電話",
+          "description": "電話響了。"
+        },
+        "caller_uri": {
+          "name": "呼叫者 SIP URI",
+          "description": "SIP 呼叫者的位址。"
+        },
+        "caller_name": {
+          "name": "來電者姓名",
+          "description": "電話顯示的顯示名稱。"
+        },
+        "call_id": {
+          "name": "呼叫號碼",
+          "description": "在相同通話中重複使用 PBX ID。省略產生新 ID。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Afegeix el telèfon",
+        "description": "Managed Relay comparteix contingut push amb Yak. Self-Hosted Push els xifra i envia directament a Apple. La configuració no envia res.",
+        "data": {
+          "name": "Nom del dispositiu",
+          "yak_phone_push_token": "Fitxa Yak Phone Push",
+          "sender_uri": "Remitent del missatge SIP URI",
+          "direct_apns": "Self-Hosted Push (directe Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (només missatges)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Obriu Yak Phone → Settings → Push Notifications i copieu el VoIP Push Token.",
+          "sender_uri": "S'utilitza per a missatges i trucades de prova. El botó de prova sona un telèfon real sense connexió d'àudio SIP.",
+          "direct_apns": "Requereix el fitxer de signatura Yak a Home Assistant i l'aplicació de producció. En desactivar-ho, s'eliminen les credencials directes i se selecciona Managed Relay.",
+          "push_secret": "Necessari per al lliurament directe. Copia push_secret de Self-Hosted Push en aquest telèfon.",
+          "alert_token": "Opcional per a trucades. Torneu a introduir els missatges quan canvieu el testimoni o el secret del telèfon."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Enganxeu un testimoni Yak Phone Push hexadecimal vàlid.",
+      "duplicate_token": "Aquest testimoni Yak Phone Push ja està configurat.",
+      "invalid_name": "Introduïu un nom de dispositiu.",
+      "invalid_uri": "Introduïu un SIP URI vàlid.",
+      "invalid_field": "Comproveu la longitud i els caràcters del SIP URI.",
+      "enable_direct": "Habiliteu Self-Hosted Push per utilitzar les credencials directes.",
+      "invalid_alert": "Introduïu un testimoni d'alerta Yak Phone vàlid i separat per als missatges.",
+      "invalid_push_secret": "Introduïu el Base64 push_secret de 32 bytes de Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Utilitzeu Afegeix un telèfon a la integració existent."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telèfon",
+      "initiate_flow": {
+        "user": "Afegeix el telèfon"
+      },
+      "step": {
+        "user": {
+          "title": "Afegeix el telèfon",
+          "description": "Managed Relay comparteix contingut push amb Yak. Self-Hosted Push els xifra i envia directament a Apple. La configuració no envia res.",
+          "data": {
+            "name": "Nom del dispositiu",
+            "yak_phone_push_token": "Fitxa Yak Phone Push",
+            "sender_uri": "Remitent del missatge SIP URI",
+            "direct_apns": "Self-Hosted Push (directe Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (només missatges)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Obriu Yak Phone → Settings → Push Notifications i copieu el VoIP Push Token.",
+            "sender_uri": "S'utilitza per a missatges i trucades de prova. El botó de prova sona un telèfon real sense connexió d'àudio SIP.",
+            "direct_apns": "Requereix el fitxer de signatura Yak a Home Assistant i l'aplicació de producció. En desactivar-ho, s'eliminen les credencials directes i se selecciona Managed Relay.",
+            "push_secret": "Necessari per al lliurament directe. Copia push_secret de Self-Hosted Push en aquest telèfon.",
+            "alert_token": "Opcional per a trucades. Torneu a introduir els missatges quan canvieu el testimoni o el secret del telèfon."
+          }
+        },
+        "reconfigure": {
+          "title": "Reconfigura el telèfon",
+          "description": "Deixeu les credencials en blanc per mantenir-les per al mateix telèfon. Managed Relay comparteix contingut push amb Yak. Self-Hosted Push els xifra i envia directament a Apple. La configuració no envia res.",
+          "data": {
+            "name": "Nom del dispositiu",
+            "yak_phone_push_token": "Fitxa Yak Phone Push",
+            "sender_uri": "Remitent del missatge SIP URI",
+            "direct_apns": "Self-Hosted Push (directe Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (només missatges)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Obriu Yak Phone → Settings → Push Notifications i copieu el VoIP Push Token.",
+            "sender_uri": "S'utilitza per a missatges i trucades de prova. El botó de prova sona un telèfon real sense connexió d'àudio SIP.",
+            "direct_apns": "Requereix el fitxer de signatura Yak a Home Assistant i l'aplicació de producció. En desactivar-ho, s'eliminen les credencials directes i se selecciona Managed Relay.",
+            "push_secret": "Necessari per al lliurament directe. Copia push_secret de Self-Hosted Push en aquest telèfon.",
+            "alert_token": "Opcional per a trucades. Torneu a introduir els missatges quan canvieu el testimoni o el secret del telèfon."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Enganxeu un testimoni Yak Phone Push hexadecimal vàlid.",
+        "duplicate_token": "Aquest testimoni Yak Phone Push ja està configurat.",
+        "invalid_name": "Introduïu un nom de dispositiu.",
+        "invalid_uri": "Introduïu un SIP URI vàlid.",
+        "invalid_field": "Comproveu la longitud i els caràcters del SIP URI.",
+        "enable_direct": "Habiliteu Self-Hosted Push per utilitzar les credencials directes.",
+        "invalid_alert": "Introduïu un testimoni d'alerta Yak Phone vàlid i separat per als missatges.",
+        "invalid_push_secret": "Introduïu el Base64 push_secret de 32 bytes de Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Truca el telèfon (només prova)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Última empenta"
+      },
+      "latency": {
+        "name": "Latència de l'últim impuls"
+      },
+      "status": {
+        "name": "Estat de l'últim impuls"
+      },
+      "errors": {
+        "name": "Errors de push"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Trucada entrant",
+      "description": "Activa els telèfons seleccionats mitjançant el mètode de lliurament configurat. El PBX ha de lliurar la trucada SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Telèfons",
+          "description": "Telèfons per sonar."
+        },
+        "caller_uri": {
+          "name": "Trucador SIP URI",
+          "description": "SIP adreça de la persona que truca."
+        },
+        "caller_name": {
+          "name": "Nom de la persona que truca",
+          "description": "Nom que mostra el telèfon."
+        },
+        "call_id": {
+          "name": "Identificador de trucada",
+          "description": "Reutilitza l'ID de PBX per a la mateixa trucada. Omet generar un nou identificador."
+        }
+      }
+    }
+  }
+}

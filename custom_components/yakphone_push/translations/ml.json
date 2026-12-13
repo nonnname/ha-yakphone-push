@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ഫോൺ ചേർക്കുക",
+        "description": "Managed Relay Yak-മായി പുഷ് ഉള്ളടക്കങ്ങൾ പങ്കിടുന്നു. Self-Hosted Push അവയെ എൻക്രിപ്റ്റ് ചെയ്യുകയും Apple-ലേക്ക് നേരിട്ട് അയയ്ക്കുകയും ചെയ്യുന്നു. സജ്ജീകരണം ഒന്നും അയയ്ക്കുന്നില്ല.",
+        "data": {
+          "name": "ഉപകരണത്തിൻ്റെ പേര്",
+          "yak_phone_push_token": "Yak Phone Push ടോക്കൺ",
+          "sender_uri": "സന്ദേശം അയച്ചയാൾ SIP URI",
+          "direct_apns": "Self-Hosted Push (നേരിട്ട് Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (സന്ദേശങ്ങൾ മാത്രം)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications തുറന്ന് VoIP Push Token പകർത്തുക.",
+          "sender_uri": "സന്ദേശങ്ങൾക്കും ടെസ്റ്റ് കോളുകൾക്കും ഉപയോഗിക്കുന്നു. SIP ഓഡിയോ കണക്ഷൻ ഇല്ലാത്ത ഒരു യഥാർത്ഥ ഫോൺ ടെസ്റ്റ് ബട്ടൺ റിംഗ് ചെയ്യുന്നു.",
+          "direct_apns": "Home Assistant-ലും പ്രൊഡക്ഷൻ ആപ്പിലും Yak സൈനിംഗ് ഫയൽ ആവശ്യമാണ്. ഇത് ഓഫാക്കുന്നത് നേരിട്ടുള്ള ക്രെഡൻഷ്യലുകൾ നീക്കം ചെയ്യുകയും Managed Relay തിരഞ്ഞെടുക്കുകയും ചെയ്യുന്നു.",
+          "push_secret": "നേരിട്ടുള്ള ഡെലിവറി ആവശ്യമാണ്. ഈ ഫോണിൽ Self-Hosted Push-ൽ നിന്ന് push_secret പകർത്തുക.",
+          "alert_token": "കോളുകൾക്ക് ഓപ്ഷണൽ. ഫോൺ ടോക്കൺ അല്ലെങ്കിൽ രഹസ്യം മാറ്റുമ്പോൾ സന്ദേശങ്ങൾക്കായി വീണ്ടും നൽകുക."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "സാധുവായ ഹെക്സാഡെസിമൽ Yak Phone Push ടോക്കൺ ഒട്ടിക്കുക.",
+      "duplicate_token": "ഈ Yak Phone Push ടോക്കൺ ഇതിനകം കോൺഫിഗർ ചെയ്തിട്ടുണ്ട്.",
+      "invalid_name": "ഒരു ഉപകരണത്തിൻ്റെ പേര് നൽകുക.",
+      "invalid_uri": "ഒരു സാധുവായ SIP URI നൽകുക.",
+      "invalid_field": "SIP URI-ൻ്റെ നീളവും പ്രതീകങ്ങളും പരിശോധിക്കുക.",
+      "enable_direct": "നേരിട്ടുള്ള ക്രെഡൻഷ്യലുകൾ ഉപയോഗിക്കുന്നതിന് Self-Hosted Push പ്രവർത്തനക്ഷമമാക്കുക.",
+      "invalid_alert": "സന്ദേശങ്ങൾക്കായി ഒരു പ്രത്യേക, സാധുവായ Yak Phone അലേർട്ട് ടോക്കൺ നൽകുക.",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push-ൽ നിന്ന് 32-ബൈറ്റ് Base64 push_secret നൽകുക."
+    },
+    "abort": {
+      "single_instance_allowed": "നിലവിലുള്ള ഇൻ്റഗ്രേഷനിൽ ആഡ് ഫോൺ ഉപയോഗിക്കുക."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "ഫോൺ",
+      "initiate_flow": {
+        "user": "ഫോൺ ചേർക്കുക"
+      },
+      "step": {
+        "user": {
+          "title": "ഫോൺ ചേർക്കുക",
+          "description": "Managed Relay Yak-മായി പുഷ് ഉള്ളടക്കങ്ങൾ പങ്കിടുന്നു. Self-Hosted Push അവയെ എൻക്രിപ്റ്റ് ചെയ്യുകയും Apple-ലേക്ക് നേരിട്ട് അയയ്ക്കുകയും ചെയ്യുന്നു. സജ്ജീകരണം ഒന്നും അയയ്ക്കുന്നില്ല.",
+          "data": {
+            "name": "ഉപകരണത്തിൻ്റെ പേര്",
+            "yak_phone_push_token": "Yak Phone Push ടോക്കൺ",
+            "sender_uri": "സന്ദേശം അയച്ചയാൾ SIP URI",
+            "direct_apns": "Self-Hosted Push (നേരിട്ട് Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (സന്ദേശങ്ങൾ മാത്രം)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications തുറന്ന് VoIP Push Token പകർത്തുക.",
+            "sender_uri": "സന്ദേശങ്ങൾക്കും ടെസ്റ്റ് കോളുകൾക്കും ഉപയോഗിക്കുന്നു. SIP ഓഡിയോ കണക്ഷൻ ഇല്ലാത്ത ഒരു യഥാർത്ഥ ഫോൺ ടെസ്റ്റ് ബട്ടൺ റിംഗ് ചെയ്യുന്നു.",
+            "direct_apns": "Home Assistant-ലും പ്രൊഡക്ഷൻ ആപ്പിലും Yak സൈനിംഗ് ഫയൽ ആവശ്യമാണ്. ഇത് ഓഫാക്കുന്നത് നേരിട്ടുള്ള ക്രെഡൻഷ്യലുകൾ നീക്കം ചെയ്യുകയും Managed Relay തിരഞ്ഞെടുക്കുകയും ചെയ്യുന്നു.",
+            "push_secret": "നേരിട്ടുള്ള ഡെലിവറി ആവശ്യമാണ്. ഈ ഫോണിൽ Self-Hosted Push-ൽ നിന്ന് push_secret പകർത്തുക.",
+            "alert_token": "കോളുകൾക്ക് ഓപ്ഷണൽ. ഫോൺ ടോക്കൺ അല്ലെങ്കിൽ രഹസ്യം മാറ്റുമ്പോൾ സന്ദേശങ്ങൾക്കായി വീണ്ടും നൽകുക."
+          }
+        },
+        "reconfigure": {
+          "title": "ഫോൺ വീണ്ടും ക്രമീകരിക്കുക",
+          "description": "ക്രെഡൻഷ്യലുകൾ ഒരേ ഫോണിൽ സൂക്ഷിക്കാൻ അവ ശൂന്യമായി വിടുക. Managed Relay Yak-മായി പുഷ് ഉള്ളടക്കങ്ങൾ പങ്കിടുന്നു. Self-Hosted Push അവയെ എൻക്രിപ്റ്റ് ചെയ്യുകയും Apple-ലേക്ക് നേരിട്ട് അയയ്ക്കുകയും ചെയ്യുന്നു. സജ്ജീകരണം ഒന്നും അയയ്ക്കുന്നില്ല.",
+          "data": {
+            "name": "ഉപകരണത്തിൻ്റെ പേര്",
+            "yak_phone_push_token": "Yak Phone Push ടോക്കൺ",
+            "sender_uri": "സന്ദേശം അയച്ചയാൾ SIP URI",
+            "direct_apns": "Self-Hosted Push (നേരിട്ട് Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (സന്ദേശങ്ങൾ മാത്രം)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications തുറന്ന് VoIP Push Token പകർത്തുക.",
+            "sender_uri": "സന്ദേശങ്ങൾക്കും ടെസ്റ്റ് കോളുകൾക്കും ഉപയോഗിക്കുന്നു. SIP ഓഡിയോ കണക്ഷൻ ഇല്ലാത്ത ഒരു യഥാർത്ഥ ഫോൺ ടെസ്റ്റ് ബട്ടൺ റിംഗ് ചെയ്യുന്നു.",
+            "direct_apns": "Home Assistant-ലും പ്രൊഡക്ഷൻ ആപ്പിലും Yak സൈനിംഗ് ഫയൽ ആവശ്യമാണ്. ഇത് ഓഫാക്കുന്നത് നേരിട്ടുള്ള ക്രെഡൻഷ്യലുകൾ നീക്കം ചെയ്യുകയും Managed Relay തിരഞ്ഞെടുക്കുകയും ചെയ്യുന്നു.",
+            "push_secret": "നേരിട്ടുള്ള ഡെലിവറി ആവശ്യമാണ്. ഈ ഫോണിൽ Self-Hosted Push-ൽ നിന്ന് push_secret പകർത്തുക.",
+            "alert_token": "കോളുകൾക്ക് ഓപ്ഷണൽ. ഫോൺ ടോക്കൺ അല്ലെങ്കിൽ രഹസ്യം മാറ്റുമ്പോൾ സന്ദേശങ്ങൾക്കായി വീണ്ടും നൽകുക."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "സാധുവായ ഹെക്സാഡെസിമൽ Yak Phone Push ടോക്കൺ ഒട്ടിക്കുക.",
+        "duplicate_token": "ഈ Yak Phone Push ടോക്കൺ ഇതിനകം കോൺഫിഗർ ചെയ്തിട്ടുണ്ട്.",
+        "invalid_name": "ഒരു ഉപകരണത്തിൻ്റെ പേര് നൽകുക.",
+        "invalid_uri": "ഒരു സാധുവായ SIP URI നൽകുക.",
+        "invalid_field": "SIP URI-ൻ്റെ നീളവും പ്രതീകങ്ങളും പരിശോധിക്കുക.",
+        "enable_direct": "നേരിട്ടുള്ള ക്രെഡൻഷ്യലുകൾ ഉപയോഗിക്കുന്നതിന് Self-Hosted Push പ്രവർത്തനക്ഷമമാക്കുക.",
+        "invalid_alert": "സന്ദേശങ്ങൾക്കായി ഒരു പ്രത്യേക, സാധുവായ Yak Phone അലേർട്ട് ടോക്കൺ നൽകുക.",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push-ൽ നിന്ന് 32-ബൈറ്റ് Base64 push_secret നൽകുക."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "റിംഗ് ഫോൺ (ടെസ്റ്റ് മാത്രം)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "അവസാന തള്ളൽ"
+      },
+      "latency": {
+        "name": "അവസാന പുഷ് ലേറ്റൻസി"
+      },
+      "status": {
+        "name": "അവസാന പുഷ് നില"
+      },
+      "errors": {
+        "name": "പുഷ് പിശകുകൾ"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "ഇൻകമിംഗ് കോൾ",
+      "description": "തിരഞ്ഞെടുത്ത ഫോണുകൾ അവയുടെ കോൺഫിഗർ ചെയ്ത ഡെലിവറി രീതി ഉപയോഗിച്ച് ഉണർത്തുക. PBX SIP കോൾ ഡെലിവർ ചെയ്യണം.",
+      "fields": {
+        "device_id": {
+          "name": "ഫോണുകൾ",
+          "description": "റിംഗ് ചെയ്യാനുള്ള ഫോണുകൾ."
+        },
+        "caller_uri": {
+          "name": "കോളർ SIP URI",
+          "description": "വിളിക്കുന്നയാളുടെ SIP വിലാസം."
+        },
+        "caller_name": {
+          "name": "വിളിക്കുന്നയാളുടെ പേര്",
+          "description": "ഫോൺ കാണിക്കുന്ന ഡിസ്പ്ലേ പേര്."
+        },
+        "call_id": {
+          "name": "കോൾ ഐഡി",
+          "description": "അതേ കോളിനായി PBX ഐഡി വീണ്ടും ഉപയോഗിക്കുക. ഒരു പുതിയ ഐഡി സൃഷ്ടിക്കാൻ ഒഴിവാക്കുക."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "إضافة هاتف",
+        "description": "يقوم Managed Relay بمشاركة المحتويات مع Yak. يقوم Self-Hosted Push بتشفيرها وإرسالها مباشرة إلى Apple. الإعداد يرسل شيئا.",
+        "data": {
+          "name": "اسم الجهاز",
+          "yak_phone_push_token": "رمز Yak Phone Push",
+          "sender_uri": "مرسل الرسالة SIP URI",
+          "direct_apns": "Self-Hosted Push (Apple مباشر APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (الرسائل فقط)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "افتح Yak Phone → Settings → Push Notifications وانسخ VoIP Push Token.",
+          "sender_uri": "يستخدم للرسائل ومكالمات الاختبار. يرن زر الاختبار هاتفًا حقيقيًا بدون اتصال صوتي SIP.",
+          "direct_apns": "يتطلب ملف التوقيع Yak على Home Assistant وتطبيق الإنتاج. يؤدي إيقاف تشغيل هذا إلى إزالة بيانات الاعتماد المباشرة وتحديد Managed Relay.",
+          "push_secret": "مطلوب للتسليم المباشر. انسخ push_secret من Self-Hosted Push على هذا الهاتف.",
+          "alert_token": "اختياري للمكالمات. أعد إدخال الرسائل عند تغيير رمز الهاتف أو سره."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "قم بلصق رمز Yak Phone Push صالح سداسي عشري.",
+      "duplicate_token": "تم تكوين رمز Yak Phone Push هذا بالفعل.",
+      "invalid_name": "أدخل اسم الجهاز.",
+      "invalid_uri": "أدخل SIP URI صالحًا.",
+      "invalid_field": "تحقق من طول وأحرف SIP URI.",
+      "enable_direct": "قم بتمكين Self-Hosted Push لاستخدام بيانات الاعتماد المباشرة.",
+      "invalid_alert": "أدخل رمز تنبيه Yak Phone منفصل وصالح للرسائل.",
+      "invalid_push_secret": "أدخل Base64 push_secret ذو 32 بايت من Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "استخدم إضافة هاتف في التكامل الحالي."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "الهاتف",
+      "initiate_flow": {
+        "user": "إضافة هاتف"
+      },
+      "step": {
+        "user": {
+          "title": "إضافة هاتف",
+          "description": "يقوم Managed Relay بمشاركة المحتويات مع Yak. يقوم Self-Hosted Push بتشفيرها وإرسالها مباشرة إلى Apple. الإعداد يرسل شيئا.",
+          "data": {
+            "name": "اسم الجهاز",
+            "yak_phone_push_token": "رمز Yak Phone Push",
+            "sender_uri": "مرسل الرسالة SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple مباشر APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (الرسائل فقط)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "افتح Yak Phone → Settings → Push Notifications وانسخ VoIP Push Token.",
+            "sender_uri": "يستخدم للرسائل ومكالمات الاختبار. يرن زر الاختبار هاتفًا حقيقيًا بدون اتصال صوتي SIP.",
+            "direct_apns": "يتطلب ملف التوقيع Yak على Home Assistant وتطبيق الإنتاج. يؤدي إيقاف تشغيل هذا إلى إزالة بيانات الاعتماد المباشرة وتحديد Managed Relay.",
+            "push_secret": "مطلوب للتسليم المباشر. انسخ push_secret من Self-Hosted Push على هذا الهاتف.",
+            "alert_token": "اختياري للمكالمات. أعد إدخال الرسائل عند تغيير رمز الهاتف أو سره."
+          }
+        },
+        "reconfigure": {
+          "title": "إعادة تكوين الهاتف",
+          "description": "اترك بيانات الاعتماد فارغة للاحتفاظ بها لنفس الهاتف. يقوم Managed Relay بمشاركة المحتويات مع Yak. يقوم Self-Hosted Push بتشفيرها وإرسالها مباشرة إلى Apple. الإعداد يرسل شيئا.",
+          "data": {
+            "name": "اسم الجهاز",
+            "yak_phone_push_token": "رمز Yak Phone Push",
+            "sender_uri": "مرسل الرسالة SIP URI",
+            "direct_apns": "Self-Hosted Push (Apple مباشر APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (الرسائل فقط)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "افتح Yak Phone → Settings → Push Notifications وانسخ VoIP Push Token.",
+            "sender_uri": "يستخدم للرسائل ومكالمات الاختبار. يرن زر الاختبار هاتفًا حقيقيًا بدون اتصال صوتي SIP.",
+            "direct_apns": "يتطلب ملف التوقيع Yak على Home Assistant وتطبيق الإنتاج. يؤدي إيقاف تشغيل هذا إلى إزالة بيانات الاعتماد المباشرة وتحديد Managed Relay.",
+            "push_secret": "مطلوب للتسليم المباشر. انسخ push_secret من Self-Hosted Push على هذا الهاتف.",
+            "alert_token": "اختياري للمكالمات. أعد إدخال الرسائل عند تغيير رمز الهاتف أو سره."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "قم بلصق رمز Yak Phone Push صالح سداسي عشري.",
+        "duplicate_token": "تم تكوين رمز Yak Phone Push هذا بالفعل.",
+        "invalid_name": "أدخل اسم الجهاز.",
+        "invalid_uri": "أدخل SIP URI صالحًا.",
+        "invalid_field": "تحقق من طول وأحرف SIP URI.",
+        "enable_direct": "قم بتمكين Self-Hosted Push لاستخدام بيانات الاعتماد المباشرة.",
+        "invalid_alert": "أدخل رمز تنبيه Yak Phone منفصل وصالح للرسائل.",
+        "invalid_push_secret": "أدخل Base64 push_secret ذو 32 بايت من Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "الهاتف الدائري (اختبار فقط)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "الدفعة الأخيرة"
+      },
+      "latency": {
+        "name": "زمن انتقال الدفعة الأخيرة"
+      },
+      "status": {
+        "name": "حالة الدفع الأخيرة"
+      },
+      "errors": {
+        "name": "أخطاء الدفع"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "مكالمة واردة",
+      "description": "تنبيه الهواتف المحددة باستخدام طريقة التسليم التي تم تكوينها. يجب أن يقوم PBX بتسليم مكالمة SIP.",
+      "fields": {
+        "device_id": {
+          "name": "الهواتف",
+          "description": "الهواتف للرنين."
+        },
+        "caller_uri": {
+          "name": "المتصل SIP URI",
+          "description": "عنوان SIP للمتصل."
+        },
+        "caller_name": {
+          "name": "اسم المتصل",
+          "description": "اسم العرض الذي يظهر بواسطة الهاتف."
+        },
+        "call_id": {
+          "name": "معرف المكالمة",
+          "description": "أعد استخدام معرف PBX لنفس المكالمة. تجاهل إنشاء معرف جديد."
+        }
+      }
+    }
+  }
+}

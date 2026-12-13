@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Add interface translations for all 65 Home Assistant frontend locales.
+
 - Add per-phone encrypted direct APNs delivery for production Yak Phone calls and messages.
 - Keep existing devices on Managed Relay until explicitly reconfigured.
 - Recover direct delivery after the signing file is installed and release the APNs client when the last direct phone switches modes or is removed.

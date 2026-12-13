@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "הוסף טלפון",
+        "description": "Managed Relay חולק תוכן דחיפה עם Yak. Self-Hosted Push מצפין אותם ושולח ישירות אל Apple. ההתקנה לא שולחת כלום.",
+        "data": {
+          "name": "שם המכשיר",
+          "yak_phone_push_token": "אסימון Yak Phone Push",
+          "sender_uri": "שולח הודעה SIP URI",
+          "direct_apns": "Self-Hosted Push (ישיר Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (הודעות בלבד)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "פתח את Yak Phone → Settings → Push Notifications והעתק את ה-VoIP Push Token.",
+          "sender_uri": "משמש להודעות ושיחות בדיקה. כפתור הבדיקה מצלצל בטלפון אמיתי ללא חיבור שמע SIP.",
+          "direct_apns": "דורש את קובץ החתימה Yak ב-Home Assistant ובאפליקציית הייצור. כיבוי זה מסיר אישורים ישירים ובוחר Managed Relay.",
+          "push_secret": "נדרש למשלוח ישיר. העתק את push_secret מ-Self-Hosted Push בטלפון זה.",
+          "alert_token": "אופציונלי לשיחות. הכנס מחדש להודעות בעת החלפת אסימון הטלפון או הסוד."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "הדבק אסימון Yak Phone Push הקסדצימלי חוקי.",
+      "duplicate_token": "אסימון Yak Phone Push זה כבר מוגדר.",
+      "invalid_name": "הזן שם מכשיר.",
+      "invalid_uri": "הזן SIP URI חוקי.",
+      "invalid_field": "בדוק את האורך והתווים של ה-SIP URI.",
+      "enable_direct": "אפשר Self-Hosted Push להשתמש באישורים הישירים.",
+      "invalid_alert": "הזן אסימון התראה נפרד ותקף Yak Phone עבור הודעות.",
+      "invalid_push_secret": "הזן את 32 הבתים Base64 push_secret מ-Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "השתמש ב-Add phone בשילוב הקיים."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "טלפון",
+      "initiate_flow": {
+        "user": "הוסף טלפון"
+      },
+      "step": {
+        "user": {
+          "title": "הוסף טלפון",
+          "description": "Managed Relay חולק תוכן דחיפה עם Yak. Self-Hosted Push מצפין אותם ושולח ישירות אל Apple. ההתקנה לא שולחת כלום.",
+          "data": {
+            "name": "שם המכשיר",
+            "yak_phone_push_token": "אסימון Yak Phone Push",
+            "sender_uri": "שולח הודעה SIP URI",
+            "direct_apns": "Self-Hosted Push (ישיר Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (הודעות בלבד)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "פתח את Yak Phone → Settings → Push Notifications והעתק את ה-VoIP Push Token.",
+            "sender_uri": "משמש להודעות ושיחות בדיקה. כפתור הבדיקה מצלצל בטלפון אמיתי ללא חיבור שמע SIP.",
+            "direct_apns": "דורש את קובץ החתימה Yak ב-Home Assistant ובאפליקציית הייצור. כיבוי זה מסיר אישורים ישירים ובוחר Managed Relay.",
+            "push_secret": "נדרש למשלוח ישיר. העתק את push_secret מ-Self-Hosted Push בטלפון זה.",
+            "alert_token": "אופציונלי לשיחות. הכנס מחדש להודעות בעת החלפת אסימון הטלפון או הסוד."
+          }
+        },
+        "reconfigure": {
+          "title": "הגדר מחדש את הטלפון",
+          "description": "השאר את האישורים ריקים כדי לשמור אותם עבור אותו טלפון. Managed Relay חולק תוכן דחיפה עם Yak. Self-Hosted Push מצפין אותם ושולח ישירות אל Apple. ההתקנה לא שולחת כלום.",
+          "data": {
+            "name": "שם המכשיר",
+            "yak_phone_push_token": "אסימון Yak Phone Push",
+            "sender_uri": "שולח הודעה SIP URI",
+            "direct_apns": "Self-Hosted Push (ישיר Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (הודעות בלבד)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "פתח את Yak Phone → Settings → Push Notifications והעתק את ה-VoIP Push Token.",
+            "sender_uri": "משמש להודעות ושיחות בדיקה. כפתור הבדיקה מצלצל בטלפון אמיתי ללא חיבור שמע SIP.",
+            "direct_apns": "דורש את קובץ החתימה Yak ב-Home Assistant ובאפליקציית הייצור. כיבוי זה מסיר אישורים ישירים ובוחר Managed Relay.",
+            "push_secret": "נדרש למשלוח ישיר. העתק את push_secret מ-Self-Hosted Push בטלפון זה.",
+            "alert_token": "אופציונלי לשיחות. הכנס מחדש להודעות בעת החלפת אסימון הטלפון או הסוד."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "הדבק אסימון Yak Phone Push הקסדצימלי חוקי.",
+        "duplicate_token": "אסימון Yak Phone Push זה כבר מוגדר.",
+        "invalid_name": "הזן שם מכשיר.",
+        "invalid_uri": "הזן SIP URI חוקי.",
+        "invalid_field": "בדוק את האורך והתווים של ה-SIP URI.",
+        "enable_direct": "אפשר Self-Hosted Push להשתמש באישורים הישירים.",
+        "invalid_alert": "הזן אסימון התראה נפרד ותקף Yak Phone עבור הודעות.",
+        "invalid_push_secret": "הזן את 32 הבתים Base64 push_secret מ-Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "צלצול טלפון (בדיקה בלבד)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "דחיפה אחרונה"
+      },
+      "latency": {
+        "name": "זמן דחיפה אחרון"
+      },
+      "status": {
+        "name": "סטטוס דחיפה אחרונה"
+      },
+      "errors": {
+        "name": "שגיאות דחיפה"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "שיחה נכנסת",
+      "description": "העיר טלפונים נבחרים באמצעות שיטת המסירה המוגדרת שלהם. ה-PBX חייב לספק את הקריאה SIP.",
+      "fields": {
+        "device_id": {
+          "name": "טלפונים",
+          "description": "טלפונים לצלצול."
+        },
+        "caller_uri": {
+          "name": "מתקשר SIP URI",
+          "description": "כתובת SIP של המתקשר."
+        },
+        "caller_name": {
+          "name": "שם המתקשר",
+          "description": "שם תצוגה שמוצג על ידי הטלפון."
+        },
+        "call_id": {
+          "name": "זיהוי שיחה",
+          "description": "השתמש שוב במזהה PBX עבור אותה שיחה. השמט כדי ליצור מזהה חדש."
+        }
+      }
+    }
+  }
+}

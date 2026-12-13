@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ტელეფონის დამატება",
+        "description": "Managed Relay აზიარებს Push კონტენტს Yak-თან. Self-Hosted Push შიფრავს მათ და აგზავნის პირდაპირ Apple-ზე. დაყენება არაფერს აგზავნის.",
+        "data": {
+          "name": "მოწყობილობის სახელი",
+          "yak_phone_push_token": "Yak Phone Push ჟეტონი",
+          "sender_uri": "შეტყობინების გამგზავნი SIP URI",
+          "direct_apns": "Self-Hosted Push (პირდაპირ Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (მხოლოდ შეტყობინებები)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "გახსენით Yak Phone → Settings → Push Notifications და დააკოპირეთ VoIP Push Token.",
+          "sender_uri": "გამოიყენება შეტყობინებებისა და სატესტო ზარებისთვის. ტესტის ღილაკი რეკავს რეალურ ტელეფონს SIP აუდიო კავშირის გარეშე.",
+          "direct_apns": "საჭიროებს Yak ხელმოწერის ფაილს Home Assistant-ზე და წარმოების აპლიკაციაზე. ამის გამორთვა წაშლის პირდაპირ ავტორიზაციას და ირჩევს Managed Relay.",
+          "push_secret": "საჭიროა პირდაპირი მიწოდებისთვის. დააკოპირეთ push_secret Self-Hosted Push-დან ამ ტელეფონზე.",
+          "alert_token": "არჩევითი ზარებისთვის. ხელახლა შეიყვანეთ შეტყობინებები ტელეფონის ჟეტონის ან საიდუმლოს შეცვლისას."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "ჩასვით მოქმედი თექვსმეტობითი Yak Phone Push ჟეტონი.",
+      "duplicate_token": "ეს Yak Phone Push ტოკენი უკვე კონფიგურირებულია.",
+      "invalid_name": "შეიყვანეთ მოწყობილობის სახელი.",
+      "invalid_uri": "შეიყვანეთ სწორი SIP URI.",
+      "invalid_field": "შეამოწმეთ SIP URI-ის სიგრძე და სიმბოლოები.",
+      "enable_direct": "ჩართეთ Self-Hosted Push პირდაპირი რწმუნებათა სიგელების გამოსაყენებლად.",
+      "invalid_alert": "შეიყვანეთ ცალკე, მოქმედი Yak Phone გაფრთხილების ჟეტონი შეტყობინებებისთვის.",
+      "invalid_push_secret": "შეიყვანეთ 32-ბაიტი Base64 push_secret Yak Phone Self-Hosted Push-დან."
+    },
+    "abort": {
+      "single_instance_allowed": "გამოიყენეთ ტელეფონის დამატება არსებულ ინტეგრაციაზე."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "ტელეფონი",
+      "initiate_flow": {
+        "user": "ტელეფონის დამატება"
+      },
+      "step": {
+        "user": {
+          "title": "ტელეფონის დამატება",
+          "description": "Managed Relay აზიარებს Push კონტენტს Yak-თან. Self-Hosted Push შიფრავს მათ და აგზავნის პირდაპირ Apple-ზე. დაყენება არაფერს აგზავნის.",
+          "data": {
+            "name": "მოწყობილობის სახელი",
+            "yak_phone_push_token": "Yak Phone Push ჟეტონი",
+            "sender_uri": "შეტყობინების გამგზავნი SIP URI",
+            "direct_apns": "Self-Hosted Push (პირდაპირ Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (მხოლოდ შეტყობინებები)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "გახსენით Yak Phone → Settings → Push Notifications და დააკოპირეთ VoIP Push Token.",
+            "sender_uri": "გამოიყენება შეტყობინებებისა და სატესტო ზარებისთვის. ტესტის ღილაკი რეკავს რეალურ ტელეფონს SIP აუდიო კავშირის გარეშე.",
+            "direct_apns": "საჭიროებს Yak ხელმოწერის ფაილს Home Assistant-ზე და წარმოების აპლიკაციაზე. ამის გამორთვა წაშლის პირდაპირ ავტორიზაციას და ირჩევს Managed Relay.",
+            "push_secret": "საჭიროა პირდაპირი მიწოდებისთვის. დააკოპირეთ push_secret Self-Hosted Push-დან ამ ტელეფონზე.",
+            "alert_token": "არჩევითი ზარებისთვის. ხელახლა შეიყვანეთ შეტყობინებები ტელეფონის ჟეტონის ან საიდუმლოს შეცვლისას."
+          }
+        },
+        "reconfigure": {
+          "title": "ტელეფონის ხელახლა კონფიგურაცია",
+          "description": "დატოვეთ რწმუნებათა სიგელები ცარიელი, რათა შეინახოთ ისინი იმავე ტელეფონში. Managed Relay აზიარებს Push კონტენტს Yak-თან. Self-Hosted Push შიფრავს მათ და აგზავნის პირდაპირ Apple-ზე. დაყენება არაფერს აგზავნის.",
+          "data": {
+            "name": "მოწყობილობის სახელი",
+            "yak_phone_push_token": "Yak Phone Push ჟეტონი",
+            "sender_uri": "შეტყობინების გამგზავნი SIP URI",
+            "direct_apns": "Self-Hosted Push (პირდაპირ Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (მხოლოდ შეტყობინებები)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "გახსენით Yak Phone → Settings → Push Notifications და დააკოპირეთ VoIP Push Token.",
+            "sender_uri": "გამოიყენება შეტყობინებებისა და სატესტო ზარებისთვის. ტესტის ღილაკი რეკავს რეალურ ტელეფონს SIP აუდიო კავშირის გარეშე.",
+            "direct_apns": "საჭიროებს Yak ხელმოწერის ფაილს Home Assistant-ზე და წარმოების აპლიკაციაზე. ამის გამორთვა წაშლის პირდაპირ ავტორიზაციას და ირჩევს Managed Relay.",
+            "push_secret": "საჭიროა პირდაპირი მიწოდებისთვის. დააკოპირეთ push_secret Self-Hosted Push-დან ამ ტელეფონზე.",
+            "alert_token": "არჩევითი ზარებისთვის. ხელახლა შეიყვანეთ შეტყობინებები ტელეფონის ჟეტონის ან საიდუმლოს შეცვლისას."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "ჩასვით მოქმედი თექვსმეტობითი Yak Phone Push ჟეტონი.",
+        "duplicate_token": "ეს Yak Phone Push ტოკენი უკვე კონფიგურირებულია.",
+        "invalid_name": "შეიყვანეთ მოწყობილობის სახელი.",
+        "invalid_uri": "შეიყვანეთ სწორი SIP URI.",
+        "invalid_field": "შეამოწმეთ SIP URI-ის სიგრძე და სიმბოლოები.",
+        "enable_direct": "ჩართეთ Self-Hosted Push პირდაპირი რწმუნებათა სიგელების გამოსაყენებლად.",
+        "invalid_alert": "შეიყვანეთ ცალკე, მოქმედი Yak Phone გაფრთხილების ჟეტონი შეტყობინებებისთვის.",
+        "invalid_push_secret": "შეიყვანეთ 32-ბაიტი Base64 push_secret Yak Phone Self-Hosted Push-დან."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "დარეკეთ ტელეფონზე (მხოლოდ ტესტი)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "ბოლო ბიძგი"
+      },
+      "latency": {
+        "name": "ბოლო ბიძგის შეყოვნება"
+      },
+      "status": {
+        "name": "ბოლო ბიძგის სტატუსი"
+      },
+      "errors": {
+        "name": "Push შეცდომები"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "შემომავალი ზარი",
+      "description": "გააღვიძეთ არჩეული ტელეფონები მათი კონფიგურირებული მიწოდების მეთოდის გამოყენებით. PBX უნდა მიაწოდოს SIP ზარი.",
+      "fields": {
+        "device_id": {
+          "name": "ტელეფონები",
+          "description": "ტელეფონები დასარეკად."
+        },
+        "caller_uri": {
+          "name": "აბონენტი SIP URI",
+          "description": "აბონენტის SIP მისამართი."
+        },
+        "caller_name": {
+          "name": "აბონენტის სახელი",
+          "description": "საჩვენებელი სახელი ნაჩვენებია ტელეფონით."
+        },
+        "call_id": {
+          "name": "ზარის ID",
+          "description": "ხელახლა გამოიყენეთ PBX ID იმავე ზარისთვის. გამოტოვეთ ახალი ID-ის გენერირება."
+        }
+      }
+    }
+  }
+}

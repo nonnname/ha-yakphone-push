@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Հեռախոս ավելացնել",
+        "description": "Managed Relay-ը կիսում է push բովանդակությունը Yak-ի հետ: Self-Hosted Push-ը կոդավորում է դրանք և ուղարկում անմիջապես Apple: Կարգավորումը ոչինչ չի ուղարկում:",
+        "data": {
+          "name": "Սարքի անվանումը",
+          "yak_phone_push_token": "Yak Phone Push նշան",
+          "sender_uri": "Հաղորդագրություն ուղարկող SIP URI",
+          "direct_apns": "Self-Hosted Push (ուղիղ Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (միայն հաղորդագրությունները)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Բացեք Yak Phone → Settings → Push Notifications և պատճենեք VoIP Push Token:",
+          "sender_uri": "Օգտագործվում է հաղորդագրությունների և փորձնական զանգերի համար: Փորձարկման կոճակը զանգում է իրական հեռախոսի վրա՝ առանց SIP աուդիո միացման:",
+          "direct_apns": "Պահանջվում է Yak ստորագրման ֆայլ Home Assistant-ում և արտադրական հավելվածում: Սա անջատելը կհեռացնի ուղղակի հավատարմագրերը և ընտրում է Managed Relay:",
+          "push_secret": "Պահանջվում է ուղղակի առաքման համար: Պատճենեք push_secret Self-Hosted Push-ից այս հեռախոսով:",
+          "alert_token": "Ընտրովի զանգերի համար: Հեռախոսի նշանը կամ գաղտնիքը փոխելիս հաղորդագրությունների համար նորից մուտքագրեք:"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Տեղադրեք վավեր տասնվեցական Yak Phone Push նշան:",
+      "duplicate_token": "Այս Yak Phone Push նշանն արդեն կազմաձևված է:",
+      "invalid_name": "Մուտքագրեք սարքի անունը:",
+      "invalid_uri": "Մուտքագրեք վավեր SIP URI:",
+      "invalid_field": "Ստուգեք SIP URI-ի երկարությունը և նիշերը:",
+      "enable_direct": "Միացրեք Self-Hosted Push-ը՝ ուղղակի հավատարմագրերն օգտագործելու համար:",
+      "invalid_alert": "Մուտքագրեք առանձին, վավեր Yak Phone ազդանշանային նշան հաղորդագրությունների համար:",
+      "invalid_push_secret": "Մուտքագրեք 32 բայթ Base64 push_secret Yak Phone Self-Hosted Push-ից:"
+    },
+    "abort": {
+      "single_instance_allowed": "Օգտագործեք «Ավելացնել հեռախոս» գոյություն ունեցող ինտեգրման վրա:"
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Հեռախոս",
+      "initiate_flow": {
+        "user": "Հեռախոս ավելացնել"
+      },
+      "step": {
+        "user": {
+          "title": "Հեռախոս ավելացնել",
+          "description": "Managed Relay-ը կիսում է push բովանդակությունը Yak-ի հետ: Self-Hosted Push-ը կոդավորում է դրանք և ուղարկում անմիջապես Apple: Կարգավորումը ոչինչ չի ուղարկում:",
+          "data": {
+            "name": "Սարքի անվանումը",
+            "yak_phone_push_token": "Yak Phone Push նշան",
+            "sender_uri": "Հաղորդագրություն ուղարկող SIP URI",
+            "direct_apns": "Self-Hosted Push (ուղիղ Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (միայն հաղորդագրությունները)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Բացեք Yak Phone → Settings → Push Notifications և պատճենեք VoIP Push Token:",
+            "sender_uri": "Օգտագործվում է հաղորդագրությունների և փորձնական զանգերի համար: Փորձարկման կոճակը զանգում է իրական հեռախոսի վրա՝ առանց SIP աուդիո միացման:",
+            "direct_apns": "Պահանջվում է Yak ստորագրման ֆայլ Home Assistant-ում և արտադրական հավելվածում: Սա անջատելը կհեռացնի ուղղակի հավատարմագրերը և ընտրում է Managed Relay:",
+            "push_secret": "Պահանջվում է ուղղակի առաքման համար: Պատճենեք push_secret Self-Hosted Push-ից այս հեռախոսով:",
+            "alert_token": "Ընտրովի զանգերի համար: Հեռախոսի նշանը կամ գաղտնիքը փոխելիս հաղորդագրությունների համար նորից մուտքագրեք:"
+          }
+        },
+        "reconfigure": {
+          "title": "Վերակազմավորել հեռախոսը",
+          "description": "Թողեք հավատարմագրերը դատարկ՝ դրանք նույն հեռախոսի համար պահելու համար: Managed Relay-ը կիսում է push բովանդակությունը Yak-ի հետ: Self-Hosted Push-ը կոդավորում է դրանք և ուղարկում անմիջապես Apple: Կարգավորումը ոչինչ չի ուղարկում:",
+          "data": {
+            "name": "Սարքի անվանումը",
+            "yak_phone_push_token": "Yak Phone Push նշան",
+            "sender_uri": "Հաղորդագրություն ուղարկող SIP URI",
+            "direct_apns": "Self-Hosted Push (ուղիղ Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (միայն հաղորդագրությունները)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Բացեք Yak Phone → Settings → Push Notifications և պատճենեք VoIP Push Token:",
+            "sender_uri": "Օգտագործվում է հաղորդագրությունների և փորձնական զանգերի համար: Փորձարկման կոճակը զանգում է իրական հեռախոսի վրա՝ առանց SIP աուդիո միացման:",
+            "direct_apns": "Պահանջվում է Yak ստորագրման ֆայլ Home Assistant-ում և արտադրական հավելվածում: Սա անջատելը կհեռացնի ուղղակի հավատարմագրերը և ընտրում է Managed Relay:",
+            "push_secret": "Պահանջվում է ուղղակի առաքման համար: Պատճենեք push_secret Self-Hosted Push-ից այս հեռախոսով:",
+            "alert_token": "Ընտրովի զանգերի համար: Հեռախոսի նշանը կամ գաղտնիքը փոխելիս հաղորդագրությունների համար նորից մուտքագրեք:"
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Տեղադրեք վավեր տասնվեցական Yak Phone Push նշան:",
+        "duplicate_token": "Այս Yak Phone Push նշանն արդեն կազմաձևված է:",
+        "invalid_name": "Մուտքագրեք սարքի անունը:",
+        "invalid_uri": "Մուտքագրեք վավեր SIP URI:",
+        "invalid_field": "Ստուգեք SIP URI-ի երկարությունը և նիշերը:",
+        "enable_direct": "Միացրեք Self-Hosted Push-ը՝ ուղղակի հավատարմագրերն օգտագործելու համար:",
+        "invalid_alert": "Մուտքագրեք առանձին, վավեր Yak Phone ազդանշանային նշան հաղորդագրությունների համար:",
+        "invalid_push_secret": "Մուտքագրեք 32 բայթ Base64 push_secret Yak Phone Self-Hosted Push-ից:"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Զանգահարել (միայն թեստային)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Վերջին հրում"
+      },
+      "latency": {
+        "name": "Վերջին հրման հետաձգումը"
+      },
+      "status": {
+        "name": "Վերջին հրում կարգավիճակը"
+      },
+      "errors": {
+        "name": "Հրում սխալներ"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Մուտքային զանգ",
+      "description": "Արթնացրեք ընտրված հեռախոսները՝ օգտագործելով դրանց կազմաձևված առաքման եղանակը: PBX-ը պետք է կատարի SIP զանգը:",
+      "fields": {
+        "device_id": {
+          "name": "Հեռախոսներ",
+          "description": "Հեռախոսներ զանգելու համար."
+        },
+        "caller_uri": {
+          "name": "Զանգահարող SIP URI",
+          "description": "Զանգահարողի SIP հասցեն:"
+        },
+        "caller_name": {
+          "name": "Զանգահարողի անունը",
+          "description": "Հեռախոսով ցուցադրվող անունը:"
+        },
+        "call_id": {
+          "name": "Զանգի ID",
+          "description": "Նույն զանգի համար նորից օգտագործեք PBX ID-ն: Բաց թողեք նոր ID ստեղծելու համար:"
+        }
+      }
+    }
+  }
+}

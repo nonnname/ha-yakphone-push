@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "เพิ่มโทรศัพท์",
+        "description": "Managed Relay แบ่งปันเนื้อหาพุชกับ Yak Self-Hosted Push เข้ารหัสและส่งโดยตรงไปยัง Apple โปรแกรมติดตั้งไม่ส่งอะไรเลย",
+        "data": {
+          "name": "ชื่ออุปกรณ์",
+          "yak_phone_push_token": "โทเค็น Yak Phone Push",
+          "sender_uri": "เครื่องส่งข้อความ SIP URI",
+          "direct_apns": "Self-Hosted Push (โดยตรง Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (ข้อความเท่านั้น)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "เปิด Yak Phone → Settings → Push Notifications และคัดลอก VoIP Push Token",
+          "sender_uri": "ใช้สำหรับข้อความและทดสอบการโทร ปุ่มทดสอบส่งเสียงกริ่งโทรศัพท์จริงโดยไม่มีการเชื่อมต่อเสียง SIP",
+          "direct_apns": "ต้องใช้ไฟล์ลงนาม Yak บน Home Assistant และแอปที่ใช้งานจริง การปิดตัวเลือกนี้จะลบข้อมูลรับรองโดยตรงและเลือก Managed Relay",
+          "push_secret": "จำเป็นสำหรับการจัดส่งโดยตรง คัดลอก push_secret จาก Self-Hosted Push บนโทรศัพท์นี้",
+          "alert_token": "ทางเลือกสำหรับการโทร ป้อนข้อความอีกครั้งเมื่อเปลี่ยนโทเค็นโทรศัพท์หรือข้อมูลลับ"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "วางโทเค็น Yak Phone Push เลขฐานสิบหกที่ถูกต้อง",
+      "duplicate_token": "โทเค็น Yak Phone Push นี้ได้รับการกำหนดค่าแล้ว",
+      "invalid_name": "ป้อนชื่ออุปกรณ์",
+      "invalid_uri": "ป้อน SIP URI ที่ถูกต้อง",
+      "invalid_field": "ตรวจสอบความยาวและตัวอักษรของ SIP URI",
+      "enable_direct": "เปิดใช้งาน Self-Hosted Push เพื่อใช้ข้อมูลประจำตัวโดยตรง",
+      "invalid_alert": "ป้อนโทเค็นการแจ้งเตือน Yak Phone ที่ถูกต้องแยกต่างหากสำหรับข้อความ",
+      "invalid_push_secret": "ป้อน Base64 push_secret ขนาด 32 ไบต์จาก Yak Phone Self-Hosted Push"
+    },
+    "abort": {
+      "single_instance_allowed": "ใช้เพิ่มโทรศัพท์ในการรวมระบบที่มีอยู่"
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "โทรศัพท์",
+      "initiate_flow": {
+        "user": "เพิ่มโทรศัพท์"
+      },
+      "step": {
+        "user": {
+          "title": "เพิ่มโทรศัพท์",
+          "description": "Managed Relay แบ่งปันเนื้อหาพุชกับ Yak Self-Hosted Push เข้ารหัสและส่งโดยตรงไปยัง Apple โปรแกรมติดตั้งไม่ส่งอะไรเลย",
+          "data": {
+            "name": "ชื่ออุปกรณ์",
+            "yak_phone_push_token": "โทเค็น Yak Phone Push",
+            "sender_uri": "เครื่องส่งข้อความ SIP URI",
+            "direct_apns": "Self-Hosted Push (โดยตรง Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (ข้อความเท่านั้น)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "เปิด Yak Phone → Settings → Push Notifications และคัดลอก VoIP Push Token",
+            "sender_uri": "ใช้สำหรับข้อความและทดสอบการโทร ปุ่มทดสอบส่งเสียงกริ่งโทรศัพท์จริงโดยไม่มีการเชื่อมต่อเสียง SIP",
+            "direct_apns": "ต้องใช้ไฟล์ลงนาม Yak บน Home Assistant และแอปที่ใช้งานจริง การปิดตัวเลือกนี้จะลบข้อมูลรับรองโดยตรงและเลือก Managed Relay",
+            "push_secret": "จำเป็นสำหรับการจัดส่งโดยตรง คัดลอก push_secret จาก Self-Hosted Push บนโทรศัพท์นี้",
+            "alert_token": "ทางเลือกสำหรับการโทร ป้อนข้อความอีกครั้งเมื่อเปลี่ยนโทเค็นโทรศัพท์หรือข้อมูลลับ"
+          }
+        },
+        "reconfigure": {
+          "title": "กำหนดค่าโทรศัพท์ใหม่",
+          "description": "เว้นว่างข้อมูลประจำตัวไว้เพื่อเก็บไว้สำหรับโทรศัพท์เครื่องเดียวกัน Managed Relay แบ่งปันเนื้อหาพุชกับ Yak Self-Hosted Push เข้ารหัสและส่งโดยตรงไปยัง Apple โปรแกรมติดตั้งไม่ส่งอะไรเลย",
+          "data": {
+            "name": "ชื่ออุปกรณ์",
+            "yak_phone_push_token": "โทเค็น Yak Phone Push",
+            "sender_uri": "เครื่องส่งข้อความ SIP URI",
+            "direct_apns": "Self-Hosted Push (โดยตรง Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (ข้อความเท่านั้น)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "เปิด Yak Phone → Settings → Push Notifications และคัดลอก VoIP Push Token",
+            "sender_uri": "ใช้สำหรับข้อความและทดสอบการโทร ปุ่มทดสอบส่งเสียงกริ่งโทรศัพท์จริงโดยไม่มีการเชื่อมต่อเสียง SIP",
+            "direct_apns": "ต้องใช้ไฟล์ลงนาม Yak บน Home Assistant และแอปที่ใช้งานจริง การปิดตัวเลือกนี้จะลบข้อมูลรับรองโดยตรงและเลือก Managed Relay",
+            "push_secret": "จำเป็นสำหรับการจัดส่งโดยตรง คัดลอก push_secret จาก Self-Hosted Push บนโทรศัพท์นี้",
+            "alert_token": "ทางเลือกสำหรับการโทร ป้อนข้อความอีกครั้งเมื่อเปลี่ยนโทเค็นโทรศัพท์หรือข้อมูลลับ"
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "วางโทเค็น Yak Phone Push เลขฐานสิบหกที่ถูกต้อง",
+        "duplicate_token": "โทเค็น Yak Phone Push นี้ได้รับการกำหนดค่าแล้ว",
+        "invalid_name": "ป้อนชื่ออุปกรณ์",
+        "invalid_uri": "ป้อน SIP URI ที่ถูกต้อง",
+        "invalid_field": "ตรวจสอบความยาวและตัวอักษรของ SIP URI",
+        "enable_direct": "เปิดใช้งาน Self-Hosted Push เพื่อใช้ข้อมูลประจำตัวโดยตรง",
+        "invalid_alert": "ป้อนโทเค็นการแจ้งเตือน Yak Phone ที่ถูกต้องแยกต่างหากสำหรับข้อความ",
+        "invalid_push_secret": "ป้อน Base64 push_secret ขนาด 32 ไบต์จาก Yak Phone Self-Hosted Push"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "โทรศัพท์สายเรียกเข้า (ทดสอบเท่านั้น)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "ดันครั้งสุดท้าย"
+      },
+      "latency": {
+        "name": "เวลาแฝงในการพุชครั้งสุดท้าย"
+      },
+      "status": {
+        "name": "สถานะการกดครั้งสุดท้าย"
+      },
+      "errors": {
+        "name": "ข้อผิดพลาดในการพุช"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "สายเรียกเข้า",
+      "description": "ปลุกโทรศัพท์ที่เลือกโดยใช้วิธีการจัดส่งที่กำหนดค่าไว้ PBX ต้องส่งการเรียก SIP",
+      "fields": {
+        "device_id": {
+          "name": "โทรศัพท์",
+          "description": "โทรศัพท์ที่จะดัง"
+        },
+        "caller_uri": {
+          "name": "เครื่องโทรเข้า SIP URI",
+          "description": "SIP ที่อยู่ของผู้โทร"
+        },
+        "caller_name": {
+          "name": "ชื่อผู้โทร",
+          "description": "ชื่อที่แสดงที่แสดงทางโทรศัพท์"
+        },
+        "call_id": {
+          "name": "รหัสการโทร",
+          "description": "ใช้ PBX ID ซ้ำสำหรับการโทรเดียวกัน ละเว้นเพื่อสร้าง ID ใหม่"
+        }
+      }
+    }
+  }
+}

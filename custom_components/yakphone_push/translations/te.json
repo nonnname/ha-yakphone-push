@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "ఫోన్ జోడించండి",
+        "description": "Managed Relay Yakతో పుష్ కంటెంట్‌లను షేర్ చేస్తుంది. Self-Hosted Push వాటిని గుప్తీకరిస్తుంది మరియు నేరుగా Appleకి పంపుతుంది. సెటప్ ఏమీ పంపదు.",
+        "data": {
+          "name": "పరికరం పేరు",
+          "yak_phone_push_token": "Yak Phone Push టోకెన్",
+          "sender_uri": "సందేశం పంపినవారు SIP URI",
+          "direct_apns": "Self-Hosted Push (ప్రత్యక్ష Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (సందేశాలు మాత్రమే)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications తెరిచి VoIP Push Tokenని కాపీ చేయండి.",
+          "sender_uri": "సందేశాలు మరియు పరీక్ష కాల్‌ల కోసం ఉపయోగించబడుతుంది. పరీక్ష బటన్ SIP ఆడియో కనెక్షన్ లేకుండా నిజమైన ఫోన్‌ను రింగ్ చేస్తుంది.",
+          "direct_apns": "Home Assistant మరియు ప్రొడక్షన్ యాప్‌లో Yak సంతకం ఫైల్ అవసరం. దీన్ని ఆఫ్ చేయడం వలన ప్రత్యక్ష ఆధారాలు తీసివేయబడతాయి మరియు Managed Relayని ఎంపిక చేస్తుంది.",
+          "push_secret": "డైరెక్ట్ డెలివరీ కోసం అవసరం. ఈ ఫోన్‌లో Self-Hosted Push నుండి push_secretని కాపీ చేయండి.",
+          "alert_token": "కాల్‌ల కోసం ఐచ్ఛికం. ఫోన్ టోకెన్ లేదా రహస్యాన్ని మార్చేటప్పుడు సందేశాల కోసం మళ్లీ నమోదు చేయండి."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "చెల్లుబాటు అయ్యే హెక్సాడెసిమల్ Yak Phone Push టోకెన్‌ను అతికించండి.",
+      "duplicate_token": "ఈ Yak Phone Push టోకెన్ ఇప్పటికే కాన్ఫిగర్ చేయబడింది.",
+      "invalid_name": "పరికరం పేరును నమోదు చేయండి.",
+      "invalid_uri": "చెల్లుబాటు అయ్యే SIP URIని నమోదు చేయండి.",
+      "invalid_field": "SIP URI యొక్క పొడవు మరియు అక్షరాలను తనిఖీ చేయండి.",
+      "enable_direct": "ప్రత్యక్ష ఆధారాలను ఉపయోగించడానికి Self-Hosted Pushని ప్రారంభించండి.",
+      "invalid_alert": "సందేశాల కోసం ప్రత్యేక, చెల్లుబాటు అయ్యే Yak Phone హెచ్చరిక టోకెన్‌ను నమోదు చేయండి.",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push నుండి 32-బైట్ Base64 push_secretని నమోదు చేయండి."
+    },
+    "abort": {
+      "single_instance_allowed": "ఇప్పటికే ఉన్న ఇంటిగ్రేషన్‌లో యాడ్ ఫోన్‌ని ఉపయోగించండి."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "ఫోన్",
+      "initiate_flow": {
+        "user": "ఫోన్ జోడించండి"
+      },
+      "step": {
+        "user": {
+          "title": "ఫోన్ జోడించండి",
+          "description": "Managed Relay Yakతో పుష్ కంటెంట్‌లను షేర్ చేస్తుంది. Self-Hosted Push వాటిని గుప్తీకరిస్తుంది మరియు నేరుగా Appleకి పంపుతుంది. సెటప్ ఏమీ పంపదు.",
+          "data": {
+            "name": "పరికరం పేరు",
+            "yak_phone_push_token": "Yak Phone Push టోకెన్",
+            "sender_uri": "సందేశం పంపినవారు SIP URI",
+            "direct_apns": "Self-Hosted Push (ప్రత్యక్ష Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (సందేశాలు మాత్రమే)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications తెరిచి VoIP Push Tokenని కాపీ చేయండి.",
+            "sender_uri": "సందేశాలు మరియు పరీక్ష కాల్‌ల కోసం ఉపయోగించబడుతుంది. పరీక్ష బటన్ SIP ఆడియో కనెక్షన్ లేకుండా నిజమైన ఫోన్‌ను రింగ్ చేస్తుంది.",
+            "direct_apns": "Home Assistant మరియు ప్రొడక్షన్ యాప్‌లో Yak సంతకం ఫైల్ అవసరం. దీన్ని ఆఫ్ చేయడం వలన ప్రత్యక్ష ఆధారాలు తీసివేయబడతాయి మరియు Managed Relayని ఎంపిక చేస్తుంది.",
+            "push_secret": "డైరెక్ట్ డెలివరీ కోసం అవసరం. ఈ ఫోన్‌లో Self-Hosted Push నుండి push_secretని కాపీ చేయండి.",
+            "alert_token": "కాల్‌ల కోసం ఐచ్ఛికం. ఫోన్ టోకెన్ లేదా రహస్యాన్ని మార్చేటప్పుడు సందేశాల కోసం మళ్లీ నమోదు చేయండి."
+          }
+        },
+        "reconfigure": {
+          "title": "ఫోన్‌ని రీకాన్ఫిగర్ చేయండి",
+          "description": "ఆధారాలను ఒకే ఫోన్‌లో ఉంచడానికి వాటిని ఖాళీగా ఉంచండి. Managed Relay Yakతో పుష్ కంటెంట్‌లను షేర్ చేస్తుంది. Self-Hosted Push వాటిని గుప్తీకరిస్తుంది మరియు నేరుగా Appleకి పంపుతుంది. సెటప్ ఏమీ పంపదు.",
+          "data": {
+            "name": "పరికరం పేరు",
+            "yak_phone_push_token": "Yak Phone Push టోకెన్",
+            "sender_uri": "సందేశం పంపినవారు SIP URI",
+            "direct_apns": "Self-Hosted Push (ప్రత్యక్ష Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (సందేశాలు మాత్రమే)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications తెరిచి VoIP Push Tokenని కాపీ చేయండి.",
+            "sender_uri": "సందేశాలు మరియు పరీక్ష కాల్‌ల కోసం ఉపయోగించబడుతుంది. పరీక్ష బటన్ SIP ఆడియో కనెక్షన్ లేకుండా నిజమైన ఫోన్‌ను రింగ్ చేస్తుంది.",
+            "direct_apns": "Home Assistant మరియు ప్రొడక్షన్ యాప్‌లో Yak సంతకం ఫైల్ అవసరం. దీన్ని ఆఫ్ చేయడం వలన ప్రత్యక్ష ఆధారాలు తీసివేయబడతాయి మరియు Managed Relayని ఎంపిక చేస్తుంది.",
+            "push_secret": "డైరెక్ట్ డెలివరీ కోసం అవసరం. ఈ ఫోన్‌లో Self-Hosted Push నుండి push_secretని కాపీ చేయండి.",
+            "alert_token": "కాల్‌ల కోసం ఐచ్ఛికం. ఫోన్ టోకెన్ లేదా రహస్యాన్ని మార్చేటప్పుడు సందేశాల కోసం మళ్లీ నమోదు చేయండి."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "చెల్లుబాటు అయ్యే హెక్సాడెసిమల్ Yak Phone Push టోకెన్‌ను అతికించండి.",
+        "duplicate_token": "ఈ Yak Phone Push టోకెన్ ఇప్పటికే కాన్ఫిగర్ చేయబడింది.",
+        "invalid_name": "పరికరం పేరును నమోదు చేయండి.",
+        "invalid_uri": "చెల్లుబాటు అయ్యే SIP URIని నమోదు చేయండి.",
+        "invalid_field": "SIP URI యొక్క పొడవు మరియు అక్షరాలను తనిఖీ చేయండి.",
+        "enable_direct": "ప్రత్యక్ష ఆధారాలను ఉపయోగించడానికి Self-Hosted Pushని ప్రారంభించండి.",
+        "invalid_alert": "సందేశాల కోసం ప్రత్యేక, చెల్లుబాటు అయ్యే Yak Phone హెచ్చరిక టోకెన్‌ను నమోదు చేయండి.",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push నుండి 32-బైట్ Base64 push_secretని నమోదు చేయండి."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "రింగ్ ఫోన్ (పరీక్ష మాత్రమే)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "చివరి పుష్"
+      },
+      "latency": {
+        "name": "చివరి పుష్ జాప్యం"
+      },
+      "status": {
+        "name": "చివరి పుష్ స్థితి"
+      },
+      "errors": {
+        "name": "పుష్ లోపాలు"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "ఇన్‌కమింగ్ కాల్",
+      "description": "ఎంచుకున్న ఫోన్‌లను వాటి కాన్ఫిగర్ చేసిన డెలివరీ పద్ధతిని ఉపయోగించి వేక్ చేయండి. PBX తప్పనిసరిగా SIP కాల్‌ను డెలివరీ చేయాలి.",
+      "fields": {
+        "device_id": {
+          "name": "ఫోన్లు",
+          "description": "రింగ్ చేయడానికి ఫోన్లు."
+        },
+        "caller_uri": {
+          "name": "కాలర్ SIP URI",
+          "description": "SIP కాలర్ యొక్క చిరునామా."
+        },
+        "caller_name": {
+          "name": "కాలర్ పేరు",
+          "description": "ఫోన్ ద్వారా చూపబడిన ప్రదర్శన పేరు."
+        },
+        "call_id": {
+          "name": "కాల్ ID",
+          "description": "అదే కాల్ కోసం PBX IDని మళ్లీ ఉపయోగించండి. కొత్త IDని రూపొందించడానికి వదిలివేయండి."
+        }
+      }
+    }
+  }
+}

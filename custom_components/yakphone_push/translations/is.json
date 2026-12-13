@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bæta við síma",
+        "description": "Managed Relay deilir þrýstiefni með Yak. Self-Hosted Push dulkóðar þær og sendir beint til Apple. Uppsetning sendir ekkert.",
+        "data": {
+          "name": "Nafn tækis",
+          "yak_phone_push_token": "Yak Phone Push tákn",
+          "sender_uri": "Sendandi skilaboða SIP URI",
+          "direct_apns": "Self-Hosted Push (bein Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (aðeins skilaboð)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Opnaðu Yak Phone → Settings → Push Notifications og afritaðu VoIP Push Token.",
+          "sender_uri": "Notað fyrir skilaboð og prófasímtöl. Prófunarhnappurinn hringir í alvöru síma án SIP hljóðtengingar.",
+          "direct_apns": "Krefst Yak undirritunarskrárinnar á Home Assistant og framleiðsluforritsins. Slökkt er á þessu fjarlægir bein skilríki og velur Managed Relay.",
+          "push_secret": "Nauðsynlegt fyrir beina afhendingu. Afritaðu push_secret frá Self-Hosted Push á þennan síma.",
+          "alert_token": "Valfrjálst fyrir símtöl. Sláðu aftur inn fyrir skilaboð þegar skipt er um símalykilinn eða leyndarmálið."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Límdu gilt sextándabil Yak Phone Push tákn.",
+      "duplicate_token": "Þetta Yak Phone Push tákn er þegar stillt.",
+      "invalid_name": "Sláðu inn heiti tækis.",
+      "invalid_uri": "Sláðu inn gilt SIP URI.",
+      "invalid_field": "Athugaðu lengd og stafi SIP URI.",
+      "enable_direct": "Virkjaðu Self-Hosted Push til að nota bein skilríki.",
+      "invalid_alert": "Sláðu inn sérstakt, gilt Yak Phone viðvörunarmerki fyrir skilaboð.",
+      "invalid_push_secret": "Sláðu inn 32-bæta Base64 push_secret frá Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Notaðu Bæta við síma á núverandi samþættingu."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Sími",
+      "initiate_flow": {
+        "user": "Bæta við síma"
+      },
+      "step": {
+        "user": {
+          "title": "Bæta við síma",
+          "description": "Managed Relay deilir þrýstiefni með Yak. Self-Hosted Push dulkóðar þær og sendir beint til Apple. Uppsetning sendir ekkert.",
+          "data": {
+            "name": "Nafn tækis",
+            "yak_phone_push_token": "Yak Phone Push tákn",
+            "sender_uri": "Sendandi skilaboða SIP URI",
+            "direct_apns": "Self-Hosted Push (bein Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (aðeins skilaboð)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Opnaðu Yak Phone → Settings → Push Notifications og afritaðu VoIP Push Token.",
+            "sender_uri": "Notað fyrir skilaboð og prófasímtöl. Prófunarhnappurinn hringir í alvöru síma án SIP hljóðtengingar.",
+            "direct_apns": "Krefst Yak undirritunarskrárinnar á Home Assistant og framleiðsluforritsins. Slökkt er á þessu fjarlægir bein skilríki og velur Managed Relay.",
+            "push_secret": "Nauðsynlegt fyrir beina afhendingu. Afritaðu push_secret frá Self-Hosted Push á þennan síma.",
+            "alert_token": "Valfrjálst fyrir símtöl. Sláðu aftur inn fyrir skilaboð þegar skipt er um símalykilinn eða leyndarmálið."
+          }
+        },
+        "reconfigure": {
+          "title": "Endurstilla símann",
+          "description": "Skildu skilríkin eftir auð til að halda þeim fyrir sama síma. Managed Relay deilir þrýstiefni með Yak. Self-Hosted Push dulkóðar þær og sendir beint til Apple. Uppsetning sendir ekkert.",
+          "data": {
+            "name": "Nafn tækis",
+            "yak_phone_push_token": "Yak Phone Push tákn",
+            "sender_uri": "Sendandi skilaboða SIP URI",
+            "direct_apns": "Self-Hosted Push (bein Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (aðeins skilaboð)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Opnaðu Yak Phone → Settings → Push Notifications og afritaðu VoIP Push Token.",
+            "sender_uri": "Notað fyrir skilaboð og prófasímtöl. Prófunarhnappurinn hringir í alvöru síma án SIP hljóðtengingar.",
+            "direct_apns": "Krefst Yak undirritunarskrárinnar á Home Assistant og framleiðsluforritsins. Slökkt er á þessu fjarlægir bein skilríki og velur Managed Relay.",
+            "push_secret": "Nauðsynlegt fyrir beina afhendingu. Afritaðu push_secret frá Self-Hosted Push á þennan síma.",
+            "alert_token": "Valfrjálst fyrir símtöl. Sláðu aftur inn fyrir skilaboð þegar skipt er um símalykilinn eða leyndarmálið."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Límdu gilt sextándabil Yak Phone Push tákn.",
+        "duplicate_token": "Þetta Yak Phone Push tákn er þegar stillt.",
+        "invalid_name": "Sláðu inn heiti tækis.",
+        "invalid_uri": "Sláðu inn gilt SIP URI.",
+        "invalid_field": "Athugaðu lengd og stafi SIP URI.",
+        "enable_direct": "Virkjaðu Self-Hosted Push til að nota bein skilríki.",
+        "invalid_alert": "Sláðu inn sérstakt, gilt Yak Phone viðvörunarmerki fyrir skilaboð.",
+        "invalid_push_secret": "Sláðu inn 32-bæta Base64 push_secret frá Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Hringisími (aðeins próf)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Síðasta ýtt"
+      },
+      "latency": {
+        "name": "Síðasta þrýstitími"
+      },
+      "status": {
+        "name": "Síðasta ýta staða"
+      },
+      "errors": {
+        "name": "Push villur"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Móttekið símtal",
+      "description": "Vekja valda síma með því að nota stillta afhendingaraðferð þeirra. PBX verður að skila SIP símtalinu.",
+      "fields": {
+        "device_id": {
+          "name": "Símar",
+          "description": "Símar til að hringja."
+        },
+        "caller_uri": {
+          "name": "Hringir SIP URI",
+          "description": "SIP heimilisfang þess sem hringir."
+        },
+        "caller_name": {
+          "name": "Nafn þess sem hringir",
+          "description": "Birta nafn sem síminn sýnir."
+        },
+        "call_id": {
+          "name": "Hringja auðkenni",
+          "description": "Endurnotaðu PBX auðkennið fyrir sama símtal. Slepptu til að búa til nýtt auðkenni."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tambah telefon",
+        "description": "Managed Relay berkongsi kandungan tolak dengan Yak. Self-Hosted Push menyulitkannya dan menghantar terus kepada Apple. Persediaan tidak menghantar apa-apa.",
+        "data": {
+          "name": "Nama peranti",
+          "yak_phone_push_token": "Token Yak Phone Push",
+          "sender_uri": "Pengirim mesej SIP URI",
+          "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (mesej sahaja)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+          "sender_uri": "Digunakan untuk mesej dan panggilan ujian. Butang ujian membunyikan telefon sebenar tanpa sambungan audio SIP.",
+          "direct_apns": "Memerlukan fail tandatangan Yak pada Home Assistant dan apl pengeluaran. Mematikan ini akan mengalih keluar kelayakan langsung dan memilih Managed Relay.",
+          "push_secret": "Diperlukan untuk penghantaran terus. Salin push_secret daripada Self-Hosted Push pada telefon ini.",
+          "alert_token": "Pilihan untuk panggilan. Masukkan semula untuk mesej apabila menukar token telefon atau rahsia."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Tampalkan Token Yak Phone Push perenambelasan yang sah.",
+      "duplicate_token": "Token Yak Phone Push ini telah dikonfigurasikan.",
+      "invalid_name": "Masukkan nama peranti.",
+      "invalid_uri": "Masukkan SIP URI yang sah.",
+      "invalid_field": "Semak panjang dan aksara SIP URI.",
+      "enable_direct": "Dayakan Self-Hosted Push untuk menggunakan bukti kelayakan langsung.",
+      "invalid_alert": "Masukkan token amaran Yak Phone yang berasingan dan sah untuk mesej.",
+      "invalid_push_secret": "Masukkan 32-bait Base64 push_secret daripada Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Gunakan Tambah telefon pada penyepaduan sedia ada."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "telefon",
+      "initiate_flow": {
+        "user": "Tambah telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Tambah telefon",
+          "description": "Managed Relay berkongsi kandungan tolak dengan Yak. Self-Hosted Push menyulitkannya dan menghantar terus kepada Apple. Persediaan tidak menghantar apa-apa.",
+          "data": {
+            "name": "Nama peranti",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Pengirim mesej SIP URI",
+            "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (mesej sahaja)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+            "sender_uri": "Digunakan untuk mesej dan panggilan ujian. Butang ujian membunyikan telefon sebenar tanpa sambungan audio SIP.",
+            "direct_apns": "Memerlukan fail tandatangan Yak pada Home Assistant dan apl pengeluaran. Mematikan ini akan mengalih keluar kelayakan langsung dan memilih Managed Relay.",
+            "push_secret": "Diperlukan untuk penghantaran terus. Salin push_secret daripada Self-Hosted Push pada telefon ini.",
+            "alert_token": "Pilihan untuk panggilan. Masukkan semula untuk mesej apabila menukar token telefon atau rahsia."
+          }
+        },
+        "reconfigure": {
+          "title": "Konfigurasi semula telefon",
+          "description": "Biarkan bukti kelayakan kosong untuk menyimpannya untuk telefon yang sama. Managed Relay berkongsi kandungan tolak dengan Yak. Self-Hosted Push menyulitkannya dan menghantar terus kepada Apple. Persediaan tidak menghantar apa-apa.",
+          "data": {
+            "name": "Nama peranti",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Pengirim mesej SIP URI",
+            "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (mesej sahaja)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+            "sender_uri": "Digunakan untuk mesej dan panggilan ujian. Butang ujian membunyikan telefon sebenar tanpa sambungan audio SIP.",
+            "direct_apns": "Memerlukan fail tandatangan Yak pada Home Assistant dan apl pengeluaran. Mematikan ini akan mengalih keluar kelayakan langsung dan memilih Managed Relay.",
+            "push_secret": "Diperlukan untuk penghantaran terus. Salin push_secret daripada Self-Hosted Push pada telefon ini.",
+            "alert_token": "Pilihan untuk panggilan. Masukkan semula untuk mesej apabila menukar token telefon atau rahsia."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Tampalkan Token Yak Phone Push perenambelasan yang sah.",
+        "duplicate_token": "Token Yak Phone Push ini telah dikonfigurasikan.",
+        "invalid_name": "Masukkan nama peranti.",
+        "invalid_uri": "Masukkan SIP URI yang sah.",
+        "invalid_field": "Semak panjang dan aksara SIP URI.",
+        "enable_direct": "Dayakan Self-Hosted Push untuk menggunakan bukti kelayakan langsung.",
+        "invalid_alert": "Masukkan token amaran Yak Phone yang berasingan dan sah untuk mesej.",
+        "invalid_push_secret": "Masukkan 32-bait Base64 push_secret daripada Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Dering telefon (ujian sahaja)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Tolak terakhir"
+      },
+      "latency": {
+        "name": "Kependaman tolak terakhir"
+      },
+      "status": {
+        "name": "Status tolak terakhir"
+      },
+      "errors": {
+        "name": "Ralat tolak"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Panggilan masuk",
+      "description": "Bangunkan telefon yang dipilih menggunakan kaedah penghantaran yang dikonfigurasikan. PBX mesti menyampaikan panggilan SIP.",
+      "fields": {
+        "device_id": {
+          "name": "telefon",
+          "description": "Telefon untuk berdering."
+        },
+        "caller_uri": {
+          "name": "Pemanggil SIP URI",
+          "description": "SIP alamat pemanggil."
+        },
+        "caller_name": {
+          "name": "Nama pemanggil",
+          "description": "Nama paparan ditunjukkan oleh telefon."
+        },
+        "call_id": {
+          "name": "ID Panggilan",
+          "description": "Gunakan semula ID PBX untuk panggilan yang sama. Abaikan untuk menjana ID baharu."
+        }
+      }
+    }
+  }
+}

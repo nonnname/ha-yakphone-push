@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lisa telefon",
+        "description": "Managed Relay jagab tõukesisu Yak-ga. Self-Hosted Push krüpteerib need ja saadab otse Apple-le. Seadistamine ei saada midagi.",
+        "data": {
+          "name": "Seadme nimi",
+          "yak_phone_push_token": "Yak Phone Push märk",
+          "sender_uri": "Sõnumi saatja SIP URI",
+          "direct_apns": "Self-Hosted Push (otsene Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (ainult sõnumid)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Avage Yak Phone → Settings → Push Notifications ja kopeerige VoIP Push Token.",
+          "sender_uri": "Kasutatakse sõnumite ja testkõnede jaoks. Testnupp heliseb päris telefonis ilma SIP heliühenduseta.",
+          "direct_apns": "Nõuab Yak allkirjastamisfaili Home Assistant-s ja tootmisrakenduses. Selle väljalülitamine eemaldab otsesed mandaadid ja valib Managed Relay.",
+          "push_secret": "Vajalik otse kohaletoimetamiseks. Kopeerige push_secret failist Self-Hosted Push sellesse telefoni.",
+          "alert_token": "Valikuline kõnede jaoks. Telefoni märgi või saladuse muutmisel sisestage sõnumid uuesti."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Kleepige kehtiv kuueteistkümnendsüsteemis Yak Phone Push tunnus.",
+      "duplicate_token": "See Yak Phone Push tunnus on juba konfigureeritud.",
+      "invalid_name": "Sisestage seadme nimi.",
+      "invalid_uri": "Sisestage kehtiv SIP URI.",
+      "invalid_field": "Kontrollige SIP URI pikkust ja tähemärke.",
+      "enable_direct": "Otseste mandaatide kasutamiseks lubage Self-Hosted Push.",
+      "invalid_alert": "Sisestage sõnumite jaoks eraldi kehtiv Yak Phone hoiatusmärk.",
+      "invalid_push_secret": "Sisestage Yak Phone Self-Hosted Push 32-baidine Base64 push_secret."
+    },
+    "abort": {
+      "single_instance_allowed": "Kasutage olemasoleva integratsiooni puhul valikut Lisa telefon."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Lisa telefon"
+      },
+      "step": {
+        "user": {
+          "title": "Lisa telefon",
+          "description": "Managed Relay jagab tõukesisu Yak-ga. Self-Hosted Push krüpteerib need ja saadab otse Apple-le. Seadistamine ei saada midagi.",
+          "data": {
+            "name": "Seadme nimi",
+            "yak_phone_push_token": "Yak Phone Push märk",
+            "sender_uri": "Sõnumi saatja SIP URI",
+            "direct_apns": "Self-Hosted Push (otsene Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (ainult sõnumid)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Avage Yak Phone → Settings → Push Notifications ja kopeerige VoIP Push Token.",
+            "sender_uri": "Kasutatakse sõnumite ja testkõnede jaoks. Testnupp heliseb päris telefonis ilma SIP heliühenduseta.",
+            "direct_apns": "Nõuab Yak allkirjastamisfaili Home Assistant-s ja tootmisrakenduses. Selle väljalülitamine eemaldab otsesed mandaadid ja valib Managed Relay.",
+            "push_secret": "Vajalik otse kohaletoimetamiseks. Kopeerige push_secret failist Self-Hosted Push sellesse telefoni.",
+            "alert_token": "Valikuline kõnede jaoks. Telefoni märgi või saladuse muutmisel sisestage sõnumid uuesti."
+          }
+        },
+        "reconfigure": {
+          "title": "Seadistage telefon uuesti",
+          "description": "Jätke mandaadid tühjaks, et neid sama telefoni jaoks säilitada. Managed Relay jagab tõukesisu Yak-ga. Self-Hosted Push krüpteerib need ja saadab otse Apple-le. Seadistamine ei saada midagi.",
+          "data": {
+            "name": "Seadme nimi",
+            "yak_phone_push_token": "Yak Phone Push märk",
+            "sender_uri": "Sõnumi saatja SIP URI",
+            "direct_apns": "Self-Hosted Push (otsene Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (ainult sõnumid)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Avage Yak Phone → Settings → Push Notifications ja kopeerige VoIP Push Token.",
+            "sender_uri": "Kasutatakse sõnumite ja testkõnede jaoks. Testnupp heliseb päris telefonis ilma SIP heliühenduseta.",
+            "direct_apns": "Nõuab Yak allkirjastamisfaili Home Assistant-s ja tootmisrakenduses. Selle väljalülitamine eemaldab otsesed mandaadid ja valib Managed Relay.",
+            "push_secret": "Vajalik otse kohaletoimetamiseks. Kopeerige push_secret failist Self-Hosted Push sellesse telefoni.",
+            "alert_token": "Valikuline kõnede jaoks. Telefoni märgi või saladuse muutmisel sisestage sõnumid uuesti."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Kleepige kehtiv kuueteistkümnendsüsteemis Yak Phone Push tunnus.",
+        "duplicate_token": "See Yak Phone Push tunnus on juba konfigureeritud.",
+        "invalid_name": "Sisestage seadme nimi.",
+        "invalid_uri": "Sisestage kehtiv SIP URI.",
+        "invalid_field": "Kontrollige SIP URI pikkust ja tähemärke.",
+        "enable_direct": "Otseste mandaatide kasutamiseks lubage Self-Hosted Push.",
+        "invalid_alert": "Sisestage sõnumite jaoks eraldi kehtiv Yak Phone hoiatusmärk.",
+        "invalid_push_secret": "Sisestage Yak Phone Self-Hosted Push 32-baidine Base64 push_secret."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Helista telefon (ainult test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Viimane tõuge"
+      },
+      "latency": {
+        "name": "Viimase tõuke latentsus"
+      },
+      "status": {
+        "name": "Viimase tõuke olek"
+      },
+      "errors": {
+        "name": "Tõukevead"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Sissetulev kõne",
+      "description": "Äratage valitud telefonid nende konfigureeritud edastusviisi abil. PBX peab edastama SIP kõne.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonid",
+          "description": "Telefonid helisema."
+        },
+        "caller_uri": {
+          "name": "Helistaja SIP URI",
+          "description": "SIP helistaja aadress."
+        },
+        "caller_name": {
+          "name": "Helistaja nimi",
+          "description": "Telefoni kuvatav nimi."
+        },
+        "call_id": {
+          "name": "Kõne ID",
+          "description": "Kasutage sama kõne jaoks uuesti PBX ID-d. Jätke uue ID genereerimine."
+        }
+      }
+    }
+  }
+}

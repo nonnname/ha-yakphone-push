@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aldonu telefonon",
+        "description": "Managed Relay dividas puŝan enhavon kun Yak. Self-Hosted Push ĉifras ilin kaj sendas rekte al Apple. Agordo sendas nenion.",
+        "data": {
+          "name": "Aparato nomo",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Mesaĝinto SIP URI",
+          "direct_apns": "Self-Hosted Push (rekta Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (nur mesaĝoj)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Malfermu Yak Phone → Settings → Push Notifications kaj kopiu la VoIP Push Token.",
+          "sender_uri": "Uzita por mesaĝoj kaj testvokoj. La testbutono sonoregas realan telefonon sen SIP sonkonekto.",
+          "direct_apns": "Postulas la subskriban dosieron Yak sur Home Assistant kaj la produktadprogramon. Malŝalti ĉi tion forigas rektajn akreditaĵojn kaj elektas Managed Relay.",
+          "push_secret": "Bezonata por rekta livero. Kopiu push_secret de Self-Hosted Push sur ĉi tiu telefono.",
+          "alert_token": "Laŭvola por vokoj. Reenigu por mesaĝoj kiam vi ŝanĝas la telefonan ĵetonon aŭ sekreton."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Algluu validan deksesuma Yak Phone Push Token.",
+      "duplicate_token": "Ĉi tiu Yak Phone Push Token jam estas agordita.",
+      "invalid_name": "Enigu aparatan nomon.",
+      "invalid_uri": "Enigu validan SIP URI.",
+      "invalid_field": "Kontrolu la longon kaj signojn de la SIP URI.",
+      "enable_direct": "Ebligu Self-Hosted Push por uzi la rektajn akreditaĵojn.",
+      "invalid_alert": "Enigu apartan, validan Yak Phone atentigan signon por mesaĝoj.",
+      "invalid_push_secret": "Enigu la 32-bajtan Base64 push_secret de Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Uzu Aldoni telefonon ĉe la ekzistanta integriĝo."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefono",
+      "initiate_flow": {
+        "user": "Aldonu telefonon"
+      },
+      "step": {
+        "user": {
+          "title": "Aldonu telefonon",
+          "description": "Managed Relay dividas puŝan enhavon kun Yak. Self-Hosted Push ĉifras ilin kaj sendas rekte al Apple. Agordo sendas nenion.",
+          "data": {
+            "name": "Aparato nomo",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Mesaĝinto SIP URI",
+            "direct_apns": "Self-Hosted Push (rekta Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nur mesaĝoj)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Malfermu Yak Phone → Settings → Push Notifications kaj kopiu la VoIP Push Token.",
+            "sender_uri": "Uzita por mesaĝoj kaj testvokoj. La testbutono sonoregas realan telefonon sen SIP sonkonekto.",
+            "direct_apns": "Postulas la subskriban dosieron Yak sur Home Assistant kaj la produktadprogramon. Malŝalti ĉi tion forigas rektajn akreditaĵojn kaj elektas Managed Relay.",
+            "push_secret": "Bezonata por rekta livero. Kopiu push_secret de Self-Hosted Push sur ĉi tiu telefono.",
+            "alert_token": "Laŭvola por vokoj. Reenigu por mesaĝoj kiam vi ŝanĝas la telefonan ĵetonon aŭ sekreton."
+          }
+        },
+        "reconfigure": {
+          "title": "Reagordi telefonon",
+          "description": "Lasu akreditaĵojn malplenaj por konservi ilin por la sama telefono. Managed Relay dividas puŝan enhavon kun Yak. Self-Hosted Push ĉifras ilin kaj sendas rekte al Apple. Agordo sendas nenion.",
+          "data": {
+            "name": "Aparato nomo",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Mesaĝinto SIP URI",
+            "direct_apns": "Self-Hosted Push (rekta Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (nur mesaĝoj)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Malfermu Yak Phone → Settings → Push Notifications kaj kopiu la VoIP Push Token.",
+            "sender_uri": "Uzita por mesaĝoj kaj testvokoj. La testbutono sonoregas realan telefonon sen SIP sonkonekto.",
+            "direct_apns": "Postulas la subskriban dosieron Yak sur Home Assistant kaj la produktadprogramon. Malŝalti ĉi tion forigas rektajn akreditaĵojn kaj elektas Managed Relay.",
+            "push_secret": "Bezonata por rekta livero. Kopiu push_secret de Self-Hosted Push sur ĉi tiu telefono.",
+            "alert_token": "Laŭvola por vokoj. Reenigu por mesaĝoj kiam vi ŝanĝas la telefonan ĵetonon aŭ sekreton."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Algluu validan deksesuma Yak Phone Push Token.",
+        "duplicate_token": "Ĉi tiu Yak Phone Push Token jam estas agordita.",
+        "invalid_name": "Enigu aparatan nomon.",
+        "invalid_uri": "Enigu validan SIP URI.",
+        "invalid_field": "Kontrolu la longon kaj signojn de la SIP URI.",
+        "enable_direct": "Ebligu Self-Hosted Push por uzi la rektajn akreditaĵojn.",
+        "invalid_alert": "Enigu apartan, validan Yak Phone atentigan signon por mesaĝoj.",
+        "invalid_push_secret": "Enigu la 32-bajtan Base64 push_secret de Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Sonorigi telefonon (nur testo)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Lasta puŝo"
+      },
+      "latency": {
+        "name": "Lasta puŝo latenteco"
+      },
+      "status": {
+        "name": "Lasta puŝo statuso"
+      },
+      "errors": {
+        "name": "Puŝ-eraroj"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Envenanta voko",
+      "description": "Veku elektitajn telefonojn per ilia agordita livera metodo. La PBX devas liveri la SIP alvokon.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonoj",
+          "description": "Telefonoj por sonori."
+        },
+        "caller_uri": {
+          "name": "Alvokanto SIP URI",
+          "description": "SIP adreso de la alvokanto."
+        },
+        "caller_name": {
+          "name": "Nomo de la alvokanto",
+          "description": "Montra nomo montrata de la telefono."
+        },
+        "call_id": {
+          "name": "Voku ID",
+          "description": "Reuzu la PBX ID por la sama voko. Forlasu por generi novan ID."
+        }
+      }
+    }
+  }
+}

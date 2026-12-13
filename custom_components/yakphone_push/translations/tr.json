@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Telefon ekle",
+        "description": "Managed Relay, push içeriğini Yak ile paylaşır. Self-Hosted Push bunları şifreler ve doğrudan Apple'ye gönderir. Kurulum hiçbir şey göndermez.",
+        "data": {
+          "name": "Cihaz adı",
+          "yak_phone_push_token": "Yak Phone Push Tokenı",
+          "sender_uri": "Mesajı gönderen SIP URI",
+          "direct_apns": "Self-Hosted Push (doğrudan Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (yalnızca mesajlar)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Yak Phone → Settings → Push Notifications'yi açın ve VoIP Push Token dosyasını kopyalayın.",
+          "sender_uri": "Mesajlar ve test çağrıları için kullanılır. Test düğmesi, SIP ses bağlantısı olmayan gerçek bir telefonu çalar.",
+          "direct_apns": "Home Assistant ve üretim uygulamasında Yak imzalama dosyasını gerektirir. Bunu kapatmak doğrudan kimlik bilgilerini kaldırır ve Managed Relay'yi seçer.",
+          "push_secret": "Doğrudan teslimat için gereklidir. Bu telefondaki Self-Hosted Push'den push_secret'yi kopyalayın.",
+          "alert_token": "Aramalar için isteğe bağlıdır. Telefon belirtecini veya sırrını değiştirirken mesajlar için yeniden girin."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Geçerli bir onaltılık Yak Phone Push Belirteci yapıştırın.",
+      "duplicate_token": "Bu Yak Phone Push Belirteci zaten yapılandırılmış.",
+      "invalid_name": "Bir cihaz adı girin.",
+      "invalid_uri": "Geçerli bir SIP URI girin.",
+      "invalid_field": "SIP URI'nin uzunluğunu ve karakterlerini kontrol edin.",
+      "enable_direct": "Doğrudan kimlik bilgilerini kullanmak için Self-Hosted Push'yi etkinleştirin.",
+      "invalid_alert": "İletiler için ayrı, geçerli bir Yak Phone uyarı jetonu girin.",
+      "invalid_push_secret": "Yak Phone Self-Hosted Push'den 32 bayt Base64 push_secret'ye girin."
+    },
+    "abort": {
+      "single_instance_allowed": "Mevcut entegrasyonda Telefon ekle'yi kullanın."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telefon",
+      "initiate_flow": {
+        "user": "Telefon ekle"
+      },
+      "step": {
+        "user": {
+          "title": "Telefon ekle",
+          "description": "Managed Relay, push içeriğini Yak ile paylaşır. Self-Hosted Push bunları şifreler ve doğrudan Apple'ye gönderir. Kurulum hiçbir şey göndermez.",
+          "data": {
+            "name": "Cihaz adı",
+            "yak_phone_push_token": "Yak Phone Push Tokenı",
+            "sender_uri": "Mesajı gönderen SIP URI",
+            "direct_apns": "Self-Hosted Push (doğrudan Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (yalnızca mesajlar)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications'yi açın ve VoIP Push Token dosyasını kopyalayın.",
+            "sender_uri": "Mesajlar ve test çağrıları için kullanılır. Test düğmesi, SIP ses bağlantısı olmayan gerçek bir telefonu çalar.",
+            "direct_apns": "Home Assistant ve üretim uygulamasında Yak imzalama dosyasını gerektirir. Bunu kapatmak doğrudan kimlik bilgilerini kaldırır ve Managed Relay'yi seçer.",
+            "push_secret": "Doğrudan teslimat için gereklidir. Bu telefondaki Self-Hosted Push'den push_secret'yi kopyalayın.",
+            "alert_token": "Aramalar için isteğe bağlıdır. Telefon belirtecini veya sırrını değiştirirken mesajlar için yeniden girin."
+          }
+        },
+        "reconfigure": {
+          "title": "Telefonu yeniden yapılandırın",
+          "description": "Kimlik bilgilerini aynı telefona ait tutmak için boş bırakın. Managed Relay, push içeriğini Yak ile paylaşır. Self-Hosted Push bunları şifreler ve doğrudan Apple'ye gönderir. Kurulum hiçbir şey göndermez.",
+          "data": {
+            "name": "Cihaz adı",
+            "yak_phone_push_token": "Yak Phone Push Tokenı",
+            "sender_uri": "Mesajı gönderen SIP URI",
+            "direct_apns": "Self-Hosted Push (doğrudan Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (yalnızca mesajlar)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Yak Phone → Settings → Push Notifications'yi açın ve VoIP Push Token dosyasını kopyalayın.",
+            "sender_uri": "Mesajlar ve test çağrıları için kullanılır. Test düğmesi, SIP ses bağlantısı olmayan gerçek bir telefonu çalar.",
+            "direct_apns": "Home Assistant ve üretim uygulamasında Yak imzalama dosyasını gerektirir. Bunu kapatmak doğrudan kimlik bilgilerini kaldırır ve Managed Relay'yi seçer.",
+            "push_secret": "Doğrudan teslimat için gereklidir. Bu telefondaki Self-Hosted Push'den push_secret'yi kopyalayın.",
+            "alert_token": "Aramalar için isteğe bağlıdır. Telefon belirtecini veya sırrını değiştirirken mesajlar için yeniden girin."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Geçerli bir onaltılık Yak Phone Push Belirteci yapıştırın.",
+        "duplicate_token": "Bu Yak Phone Push Belirteci zaten yapılandırılmış.",
+        "invalid_name": "Bir cihaz adı girin.",
+        "invalid_uri": "Geçerli bir SIP URI girin.",
+        "invalid_field": "SIP URI'nin uzunluğunu ve karakterlerini kontrol edin.",
+        "enable_direct": "Doğrudan kimlik bilgilerini kullanmak için Self-Hosted Push'yi etkinleştirin.",
+        "invalid_alert": "İletiler için ayrı, geçerli bir Yak Phone uyarı jetonu girin.",
+        "invalid_push_secret": "Yak Phone Self-Hosted Push'den 32 bayt Base64 push_secret'ye girin."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Telefonu çaldır (yalnızca test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Son itme"
+      },
+      "latency": {
+        "name": "Son gönderme gecikmesi"
+      },
+      "status": {
+        "name": "Son gönderim durumu"
+      },
+      "errors": {
+        "name": "İtme hataları"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Gelen arama",
+      "description": "Seçilen telefonları yapılandırılmış dağıtım yöntemlerini kullanarak uyandırın. PBX, SIP çağrısını iletmelidir.",
+      "fields": {
+        "device_id": {
+          "name": "Telefonlar",
+          "description": "Çalacak telefonlar."
+        },
+        "caller_uri": {
+          "name": "Arayan SIP URI",
+          "description": "Arayanın SIP adresi."
+        },
+        "caller_name": {
+          "name": "Arayanın adı",
+          "description": "Telefonun gösterdiği ekran adı."
+        },
+        "call_id": {
+          "name": "Arama kimliği",
+          "description": "Aynı çağrı için PBX kimliğini yeniden kullanın. Yeni bir kimlik oluşturmayı atlayın."
+        }
+      }
+    }
+  }
+}

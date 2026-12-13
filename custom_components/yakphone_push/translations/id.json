@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tambahkan telepon",
+        "description": "Managed Relay berbagi konten push dengan Yak. Self-Hosted Push mengenkripsinya dan mengirimkan langsung ke Apple. Penyiapan tidak mengirimkan apa pun.",
+        "data": {
+          "name": "Nama perangkat",
+          "yak_phone_push_token": "Token Yak Phone Push",
+          "sender_uri": "Pengirim pesan SIP URI",
+          "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (hanya pesan)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+          "sender_uri": "Digunakan untuk pesan dan panggilan uji. Tombol tes berdering pada telepon asli tanpa sambungan audio SIP.",
+          "direct_apns": "Memerlukan file penandatanganan Yak di Home Assistant dan aplikasi produksi. Menonaktifkan ini akan menghapus kredensial langsung dan memilih Managed Relay.",
+          "push_secret": "Diperlukan untuk pengiriman langsung. Salin push_secret dari Self-Hosted Push di ponsel ini.",
+          "alert_token": "Opsional untuk panggilan. Masukkan kembali pesan ketika mengubah token atau rahasia telepon."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Tempelkan Token Yak Phone Push heksadesimal yang valid.",
+      "duplicate_token": "Token Yak Phone Push ini sudah dikonfigurasi.",
+      "invalid_name": "Masukkan nama perangkat.",
+      "invalid_uri": "Masukkan SIP URI yang valid.",
+      "invalid_field": "Periksa panjang dan karakter SIP URI.",
+      "enable_direct": "Aktifkan Self-Hosted Push untuk menggunakan kredensial langsung.",
+      "invalid_alert": "Masukkan token peringatan Yak Phone terpisah yang valid untuk pesan.",
+      "invalid_push_secret": "Masukkan Base64 push_secret 32-byte dari Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Gunakan Tambahkan telepon pada integrasi yang ada."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Telepon",
+      "initiate_flow": {
+        "user": "Tambahkan telepon"
+      },
+      "step": {
+        "user": {
+          "title": "Tambahkan telepon",
+          "description": "Managed Relay berbagi konten push dengan Yak. Self-Hosted Push mengenkripsinya dan mengirimkan langsung ke Apple. Penyiapan tidak mengirimkan apa pun.",
+          "data": {
+            "name": "Nama perangkat",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Pengirim pesan SIP URI",
+            "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (hanya pesan)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+            "sender_uri": "Digunakan untuk pesan dan panggilan uji. Tombol tes berdering pada telepon asli tanpa sambungan audio SIP.",
+            "direct_apns": "Memerlukan file penandatanganan Yak di Home Assistant dan aplikasi produksi. Menonaktifkan ini akan menghapus kredensial langsung dan memilih Managed Relay.",
+            "push_secret": "Diperlukan untuk pengiriman langsung. Salin push_secret dari Self-Hosted Push di ponsel ini.",
+            "alert_token": "Opsional untuk panggilan. Masukkan kembali pesan ketika mengubah token atau rahasia telepon."
+          }
+        },
+        "reconfigure": {
+          "title": "Konfigurasi ulang telepon",
+          "description": "Biarkan kredensial kosong agar tetap pada telepon yang sama. Managed Relay berbagi konten push dengan Yak. Self-Hosted Push mengenkripsinya dan mengirimkan langsung ke Apple. Penyiapan tidak mengirimkan apa pun.",
+          "data": {
+            "name": "Nama perangkat",
+            "yak_phone_push_token": "Token Yak Phone Push",
+            "sender_uri": "Pengirim pesan SIP URI",
+            "direct_apns": "Self-Hosted Push (langsung Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (hanya pesan)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Buka Yak Phone → Settings → Push Notifications dan salin VoIP Push Token.",
+            "sender_uri": "Digunakan untuk pesan dan panggilan uji. Tombol tes berdering pada telepon asli tanpa sambungan audio SIP.",
+            "direct_apns": "Memerlukan file penandatanganan Yak di Home Assistant dan aplikasi produksi. Menonaktifkan ini akan menghapus kredensial langsung dan memilih Managed Relay.",
+            "push_secret": "Diperlukan untuk pengiriman langsung. Salin push_secret dari Self-Hosted Push di ponsel ini.",
+            "alert_token": "Opsional untuk panggilan. Masukkan kembali pesan ketika mengubah token atau rahasia telepon."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Tempelkan Token Yak Phone Push heksadesimal yang valid.",
+        "duplicate_token": "Token Yak Phone Push ini sudah dikonfigurasi.",
+        "invalid_name": "Masukkan nama perangkat.",
+        "invalid_uri": "Masukkan SIP URI yang valid.",
+        "invalid_field": "Periksa panjang dan karakter SIP URI.",
+        "enable_direct": "Aktifkan Self-Hosted Push untuk menggunakan kredensial langsung.",
+        "invalid_alert": "Masukkan token peringatan Yak Phone terpisah yang valid untuk pesan.",
+        "invalid_push_secret": "Masukkan Base64 push_secret 32-byte dari Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Dering telepon (hanya tes)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Dorongan terakhir"
+      },
+      "latency": {
+        "name": "Latensi dorongan terakhir"
+      },
+      "status": {
+        "name": "Status dorongan terakhir"
+      },
+      "errors": {
+        "name": "Kesalahan dorong"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Panggilan masuk",
+      "description": "Bangunkan ponsel yang dipilih menggunakan metode pengiriman yang dikonfigurasi. PBX harus mengirimkan panggilan SIP.",
+      "fields": {
+        "device_id": {
+          "name": "Telepon",
+          "description": "Telepon berdering."
+        },
+        "caller_uri": {
+          "name": "Penelepon SIP URI",
+          "description": "SIP alamat penelepon."
+        },
+        "caller_name": {
+          "name": "Nama penelepon",
+          "description": "Nama tampilan yang ditunjukkan oleh telepon."
+        },
+        "call_id": {
+          "name": "ID Panggilan",
+          "description": "Gunakan kembali ID PBX untuk panggilan yang sama. Abaikan untuk membuat ID baru."
+        }
+      }
+    }
+  }
+}

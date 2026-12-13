@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lisää puhelin",
+        "description": "Managed Relay jakaa push-sisällön Yak:n kanssa. Self-Hosted Push salaa ne ja lähettää suoraan Apple:lle. Asennus ei lähetä mitään.",
+        "data": {
+          "name": "Laitteen nimi",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Viestin lähettäjä SIP URI",
+          "direct_apns": "Self-Hosted Push (suora Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (vain viestit)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Avaa Yak Phone → Settings → Push Notifications ja kopioi VoIP Push Token.",
+          "sender_uri": "Käytetään viesteihin ja testipuheluihin. Testipainike soi oikealla puhelimella ilman SIP-ääniliitäntää.",
+          "direct_apns": "Vaatii Yak-allekirjoitustiedoston Home Assistant:ssä ja tuotantosovelluksessa. Tämän poistaminen käytöstä poistaa suorat kirjautumistiedot ja valitsee Managed Relay.",
+          "push_secret": "Vaaditaan suoratoimitukseen. Kopioi push_secret tästä puhelimesta Self-Hosted Push:stä.",
+          "alert_token": "Valinnainen puheluille. Syötä uudelleen viestiä varten, kun vaihdat puhelimen tunnusta tai salaisuutta."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Liitä kelvollinen heksadesimaalinen Yak Phone Push-tunnus.",
+      "duplicate_token": "Tämä Yak Phone Push-tunnus on jo määritetty.",
+      "invalid_name": "Anna laitteen nimi.",
+      "invalid_uri": "Anna kelvollinen SIP URI.",
+      "invalid_field": "Tarkista SIP URI:n pituus ja merkit.",
+      "enable_direct": "Ota Self-Hosted Push käyttöön, jos haluat käyttää suoria tunnistetietoja.",
+      "invalid_alert": "Anna viesteille erillinen kelvollinen Yak Phone-hälytystunnus.",
+      "invalid_push_secret": "Syötä 32-tavuinen Base64 push_secret kohteesta Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Käytä Lisää puhelin olemassa olevaan integraatioon."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Puhelin",
+      "initiate_flow": {
+        "user": "Lisää puhelin"
+      },
+      "step": {
+        "user": {
+          "title": "Lisää puhelin",
+          "description": "Managed Relay jakaa push-sisällön Yak:n kanssa. Self-Hosted Push salaa ne ja lähettää suoraan Apple:lle. Asennus ei lähetä mitään.",
+          "data": {
+            "name": "Laitteen nimi",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Viestin lähettäjä SIP URI",
+            "direct_apns": "Self-Hosted Push (suora Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (vain viestit)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Avaa Yak Phone → Settings → Push Notifications ja kopioi VoIP Push Token.",
+            "sender_uri": "Käytetään viesteihin ja testipuheluihin. Testipainike soi oikealla puhelimella ilman SIP-ääniliitäntää.",
+            "direct_apns": "Vaatii Yak-allekirjoitustiedoston Home Assistant:ssä ja tuotantosovelluksessa. Tämän poistaminen käytöstä poistaa suorat kirjautumistiedot ja valitsee Managed Relay.",
+            "push_secret": "Vaaditaan suoratoimitukseen. Kopioi push_secret tästä puhelimesta Self-Hosted Push:stä.",
+            "alert_token": "Valinnainen puheluille. Syötä uudelleen viestiä varten, kun vaihdat puhelimen tunnusta tai salaisuutta."
+          }
+        },
+        "reconfigure": {
+          "title": "Määritä puhelin uudelleen",
+          "description": "Jätä kirjautumistiedot tyhjäksi, jotta ne säilyvät samassa puhelimessa. Managed Relay jakaa push-sisällön Yak:n kanssa. Self-Hosted Push salaa ne ja lähettää suoraan Apple:lle. Asennus ei lähetä mitään.",
+          "data": {
+            "name": "Laitteen nimi",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Viestin lähettäjä SIP URI",
+            "direct_apns": "Self-Hosted Push (suora Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (vain viestit)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Avaa Yak Phone → Settings → Push Notifications ja kopioi VoIP Push Token.",
+            "sender_uri": "Käytetään viesteihin ja testipuheluihin. Testipainike soi oikealla puhelimella ilman SIP-ääniliitäntää.",
+            "direct_apns": "Vaatii Yak-allekirjoitustiedoston Home Assistant:ssä ja tuotantosovelluksessa. Tämän poistaminen käytöstä poistaa suorat kirjautumistiedot ja valitsee Managed Relay.",
+            "push_secret": "Vaaditaan suoratoimitukseen. Kopioi push_secret tästä puhelimesta Self-Hosted Push:stä.",
+            "alert_token": "Valinnainen puheluille. Syötä uudelleen viestiä varten, kun vaihdat puhelimen tunnusta tai salaisuutta."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Liitä kelvollinen heksadesimaalinen Yak Phone Push-tunnus.",
+        "duplicate_token": "Tämä Yak Phone Push-tunnus on jo määritetty.",
+        "invalid_name": "Anna laitteen nimi.",
+        "invalid_uri": "Anna kelvollinen SIP URI.",
+        "invalid_field": "Tarkista SIP URI:n pituus ja merkit.",
+        "enable_direct": "Ota Self-Hosted Push käyttöön, jos haluat käyttää suoria tunnistetietoja.",
+        "invalid_alert": "Anna viesteille erillinen kelvollinen Yak Phone-hälytystunnus.",
+        "invalid_push_secret": "Syötä 32-tavuinen Base64 push_secret kohteesta Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Soita puhelin (vain testi)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Viimeinen painallus"
+      },
+      "latency": {
+        "name": "Viimeisen painalluksen latenssi"
+      },
+      "status": {
+        "name": "Viimeisen painalluksen tila"
+      },
+      "errors": {
+        "name": "Push-virheet"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Saapuva puhelu",
+      "description": "Herätä valitut puhelimet niiden määritetyllä toimitustavalla. PBX:n on toimitettava SIP-puhelu.",
+      "fields": {
+        "device_id": {
+          "name": "Puhelimet",
+          "description": "Puhelimet soimaan."
+        },
+        "caller_uri": {
+          "name": "Soittaja SIP URI",
+          "description": "SIP soittajan osoite."
+        },
+        "caller_name": {
+          "name": "Soittajan nimi",
+          "description": "Puhelimen näyttämä näyttönimi."
+        },
+        "call_id": {
+          "name": "Puhelutunnus",
+          "description": "Käytä PBX-tunnusta uudelleen samaan puheluun. Älä luo uutta tunnusta."
+        }
+      }
+    }
+  }
+}

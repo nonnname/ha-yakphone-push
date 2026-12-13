@@ -1,0 +1,142 @@
+{
+  "title": "Yak Phone Push",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add telefoan",
+        "description": "Managed Relay dielt push-ynhâld mei Yak. Self-Hosted Push fersiferet se en stjoert direkt nei Apple. Setup stjoert neat.",
+        "data": {
+          "name": "Apparaat namme",
+          "yak_phone_push_token": "Yak Phone Push Token",
+          "sender_uri": "Berjocht stjoerder SIP URI",
+          "direct_apns": "Self-Hosted Push (direkte Apple APNs)",
+          "push_secret": "Yak Phone push_secret",
+          "alert_token": "Yak Phone alert_token (allinich berjochten)"
+        },
+        "data_description": {
+          "yak_phone_push_token": "Iepenje Yak Phone → Settings → Push Notifications en kopiearje de VoIP Push Token.",
+          "sender_uri": "Wurdt brûkt foar berjochten en testoproppen. De testknop rinkelt in echte tillefoan sûnder in SIP audioferbining.",
+          "direct_apns": "Fereasket it Yak-ûndertekeningbestân op Home Assistant en de produksje-app. It útskeakeljen fan dit ferwideret direkte bewiisbrieven en selektearje Managed Relay.",
+          "push_secret": "Ferplicht foar direkte levering. Kopiearje push_secret fan Self-Hosted Push op dizze telefoan.",
+          "alert_token": "Opsjoneel foar petearen. Fier opnij yn foar berjochten by it feroarjen fan it tillefoantoken as geheim."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Plak in jildich heksadesimale Yak Phone Push Token.",
+      "duplicate_token": "Dit Yak Phone Push Token is al konfigurearre.",
+      "invalid_name": "Fier in apparaatnamme yn.",
+      "invalid_uri": "Fier in jildich SIP URI yn.",
+      "invalid_field": "Kontrolearje de lingte en karakters fan 'e SIP URI.",
+      "enable_direct": "Aktivearje Self-Hosted Push om de direkte bewiisbrieven te brûken.",
+      "invalid_alert": "Fier in apart, jildich Yak Phone warskôgingstoken yn foar berjochten.",
+      "invalid_push_secret": "Fier de 32-byte Base64 push_secret yn fan Yak Phone Self-Hosted Push."
+    },
+    "abort": {
+      "single_instance_allowed": "Brûk Add telefoan op de besteande yntegraasje."
+    }
+  },
+  "config_subentries": {
+    "phone": {
+      "entry_type": "Tillefoan",
+      "initiate_flow": {
+        "user": "Add telefoan"
+      },
+      "step": {
+        "user": {
+          "title": "Add telefoan",
+          "description": "Managed Relay dielt push-ynhâld mei Yak. Self-Hosted Push fersiferet se en stjoert direkt nei Apple. Setup stjoert neat.",
+          "data": {
+            "name": "Apparaat namme",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Berjocht stjoerder SIP URI",
+            "direct_apns": "Self-Hosted Push (direkte Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (allinich berjochten)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Iepenje Yak Phone → Settings → Push Notifications en kopiearje de VoIP Push Token.",
+            "sender_uri": "Wurdt brûkt foar berjochten en testoproppen. De testknop rinkelt in echte tillefoan sûnder in SIP audioferbining.",
+            "direct_apns": "Fereasket it Yak-ûndertekeningbestân op Home Assistant en de produksje-app. It útskeakeljen fan dit ferwideret direkte bewiisbrieven en selektearje Managed Relay.",
+            "push_secret": "Ferplicht foar direkte levering. Kopiearje push_secret fan Self-Hosted Push op dizze telefoan.",
+            "alert_token": "Opsjoneel foar petearen. Fier opnij yn foar berjochten by it feroarjen fan it tillefoantoken as geheim."
+          }
+        },
+        "reconfigure": {
+          "title": "Rekonfigurearje telefoan",
+          "description": "Lit referinsjes leech litte om se foar deselde tillefoan te hâlden. Managed Relay dielt push-ynhâld mei Yak. Self-Hosted Push fersiferet se en stjoert direkt nei Apple. Setup stjoert neat.",
+          "data": {
+            "name": "Apparaat namme",
+            "yak_phone_push_token": "Yak Phone Push Token",
+            "sender_uri": "Berjocht stjoerder SIP URI",
+            "direct_apns": "Self-Hosted Push (direkte Apple APNs)",
+            "push_secret": "Yak Phone push_secret",
+            "alert_token": "Yak Phone alert_token (allinich berjochten)"
+          },
+          "data_description": {
+            "yak_phone_push_token": "Iepenje Yak Phone → Settings → Push Notifications en kopiearje de VoIP Push Token.",
+            "sender_uri": "Wurdt brûkt foar berjochten en testoproppen. De testknop rinkelt in echte tillefoan sûnder in SIP audioferbining.",
+            "direct_apns": "Fereasket it Yak-ûndertekeningbestân op Home Assistant en de produksje-app. It útskeakeljen fan dit ferwideret direkte bewiisbrieven en selektearje Managed Relay.",
+            "push_secret": "Ferplicht foar direkte levering. Kopiearje push_secret fan Self-Hosted Push op dizze telefoan.",
+            "alert_token": "Opsjoneel foar petearen. Fier opnij yn foar berjochten by it feroarjen fan it tillefoantoken as geheim."
+          }
+        }
+      },
+      "error": {
+        "invalid_token": "Plak in jildich heksadesimale Yak Phone Push Token.",
+        "duplicate_token": "Dit Yak Phone Push Token is al konfigurearre.",
+        "invalid_name": "Fier in apparaatnamme yn.",
+        "invalid_uri": "Fier in jildich SIP URI yn.",
+        "invalid_field": "Kontrolearje de lingte en karakters fan 'e SIP URI.",
+        "enable_direct": "Aktivearje Self-Hosted Push om de direkte bewiisbrieven te brûken.",
+        "invalid_alert": "Fier in apart, jildich Yak Phone warskôgingstoken yn foar berjochten.",
+        "invalid_push_secret": "Fier de 32-byte Base64 push_secret yn fan Yak Phone Self-Hosted Push."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "test_call": {
+        "name": "Ring tillefoan (allinich test)"
+      }
+    },
+    "sensor": {
+      "last_push": {
+        "name": "Lêste druk"
+      },
+      "latency": {
+        "name": "Lêste push latency"
+      },
+      "status": {
+        "name": "Lêste push status"
+      },
+      "errors": {
+        "name": "Push flaters"
+      }
+    }
+  },
+  "services": {
+    "incoming_call": {
+      "name": "Ynkommende oprop",
+      "description": "Wekker selekteare tillefoans mei har ynstelde leveringsmetoade. De PBX moat de SIP-oprop leverje.",
+      "fields": {
+        "device_id": {
+          "name": "Tillefoans",
+          "description": "Tillefoans om te beljen."
+        },
+        "caller_uri": {
+          "name": "Caller SIP URI",
+          "description": "SIP adres fan de beller."
+        },
+        "caller_name": {
+          "name": "Caller namme",
+          "description": "Display namme werjûn troch de telefoan."
+        },
+        "call_id": {
+          "name": "Call ID",
+          "description": "Brûk de PBX ID opnij foar deselde oprop. Oerslaan om in nije ID te generearjen."
+        }
+      }
+    }
+  }
+}
