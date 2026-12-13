@@ -46,10 +46,13 @@ def register_actions(hass: HomeAssistant) -> None:
             for key, phone in entry.runtime_data.items()
         }
         selected = {}
-        for device_id in dict.fromkeys(data[ATTR_DEVICE_ID]):
+        targets = dict.fromkeys(data[ATTR_DEVICE_ID])
+        unavailable = 0
+        for device_id in targets:
             device = dr.async_get(hass).async_get(device_id)
             if not device or device.disabled_by:
-                raise ServiceValidationError("Select an enabled Yak Phone device")
+                unavailable += 1
+                continue
             if (
                 user
                 and not user.is_admin
@@ -63,14 +66,15 @@ def register_actions(hass: HomeAssistant) -> None:
                 raise Unauthorized(context=call.context)
             key = next((key for domain, key in device.identifiers if domain == DOMAIN), None)
             if key not in phones:
-                raise ServiceValidationError("Selected phone is unavailable")
+                unavailable += 1
+                continue
             selected[key] = phones[key]
 
         results = await asyncio.gather(
             *(phone.send(payload) for phone in selected.values()), return_exceptions=True
         )
-        failures = sum(isinstance(result, BaseException) for result in results)
+        failures = unavailable + sum(isinstance(result, BaseException) for result in results)
         if failures:
-            raise HomeAssistantError(f"Yak push failed for {failures} of {len(selected)} phones")
+            raise HomeAssistantError(f"Yak push failed for {failures} of {len(targets)} phones")
 
     hass.services.async_register(DOMAIN, "incoming_call", incoming_call, schema=SCHEMA)

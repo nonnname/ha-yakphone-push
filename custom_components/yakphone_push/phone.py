@@ -1,6 +1,8 @@
 """Shared state for the entities belonging to one phone."""
 
+import logging
 from collections.abc import Callable
+from hashlib import sha256
 from typing import Any
 
 from homeassistant.config_entries import ConfigSubentry
@@ -11,6 +13,8 @@ from homeassistant.helpers.entity import Entity
 from .api import Relay, Result
 from .const import CONF_YAK_PHONE_PUSH_TOKEN, DOMAIN
 
+_LOGGER = logging.getLogger(__name__)
+
 
 class Phone:
     """Track only non-sensitive metadata for the last completed attempt."""
@@ -18,9 +22,17 @@ class Phone:
     def __init__(self, subentry: ConfigSubentry, relay: Relay) -> None:
         self.subentry = subentry
         self.relay = relay
+        self.relay.on_result = self._record
+        self._credential = sha256(subentry.data[CONF_YAK_PHONE_PUSH_TOKEN].encode()).digest()
         self.last: Result | None = None
         self.errors = 0
         self.listeners: set[Callable[[], None]] = set()
+
+    def matches(self, subentry: ConfigSubentry) -> bool:
+        """Config subentry data may be mutated in place by Home Assistant."""
+        return (
+            self._credential == sha256(subentry.data[CONF_YAK_PHONE_PUSH_TOKEN].encode()).digest()
+        )
 
     @property
     def id(self) -> str:
@@ -28,16 +40,21 @@ class Phone:
 
     async def send(self, payload: dict[str, str]) -> None:
         result = await self.relay.send(self.subentry.data[CONF_YAK_PHONE_PUSH_TOKEN], payload)
-        if result is None:
-            return
+        if result.status != "accepted":
+            raise HomeAssistantError(f"Yak Managed Relay delivery failed ({result.status})")
+
+    def _record(self, result: Result) -> None:
+        """Update diagnostics once per HTTP request, regardless of waiter count."""
         self.last = result
         failed = result.status != "accepted"
         if failed:
             self.errors += 1
         for update in tuple(self.listeners):
-            update()
-        if failed:
-            raise HomeAssistantError(f"Yak Managed Relay delivery failed ({result.status})")
+            try:
+                update()
+            except Exception:
+                # A diagnostics failure must never affect delivery or disclose app data.
+                _LOGGER.warning("Unable to refresh a delivery sensor")
 
     def diagnostics(self) -> dict[str, Any]:
         return {

@@ -64,7 +64,8 @@ async def test_concurrent_duplicate_and_expiry(monkeypatch):
     )
     assert await relay.send("dummy", api.call_payload(URI, "Test", "second"))
     clock[0] = 119.999
-    assert await relay.send("dummy", payload) is None
+    assert (await relay.send("dummy", payload)).status == "accepted"
+    assert session.post.call_count == 2
     clock[0] = 120
     assert await relay.send("dummy", payload)
     assert session.post.call_count == 3
@@ -87,7 +88,8 @@ async def test_status(code, status, retry):
     payload = api.call_payload(URI)
     assert (await relay.send("dummy", payload)).status == status
     session.post.assert_called_once()
-    assert bool(await relay.send("dummy", payload)) == retry
+    assert (await relay.send("dummy", payload)).status == status
+    assert session.post.call_count == 1 + int(retry)
 
 
 @pytest.mark.parametrize(
@@ -100,7 +102,7 @@ async def test_ambiguous_network_failure(error, status):
     payload = api.call_payload(URI)
     result = await relay.send("sensitive", payload)
     assert result.status == status and "sensitive" not in repr(result)
-    assert await relay.send("sensitive", payload) is None
+    assert await relay.send("sensitive", payload) is result
     session.post.assert_called_once()
 
 
@@ -112,3 +114,116 @@ async def test_messages_are_independent():
     for _ in range(2):
         assert (await relay.send("dummy", payload)).status == "accepted"
     assert session.post.call_count == 2
+
+
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "sip:user:password@example.invalid",
+        "sip:user%3Asecret@host",
+        "sips:a:b@[::1]:5061",
+        "sip:user@host:99999",
+    ],
+)
+def test_reject_credentials_and_bad_ports(uri):
+    with pytest.raises(ValueError, match="invalid_uri"):
+        parse_phone({"name": "Phone", TOKEN: "a" * 64, SENDER: uri})
+    with pytest.raises(ValueError, match="invalid_uri"):
+        api.call_payload(uri)
+    with pytest.raises(ValueError, match="invalid_uri"):
+        api.message_payload(uri, "hello", None)
+
+
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "sip:user@host:5060",
+        "sips:+101@[2001:db8::1]:5061",
+        "sip:host:5060",
+        "sip:user@example.invalid",
+    ],
+)
+def test_valid_addresses(uri):
+    assert api.call_payload(uri)["caller_uri"] == uri
+
+
+async def test_dns_failure_allows_explicit_retry():
+    session = fake()
+    session.post.side_effect = aiohttp.ClientConnectorDNSError(None, OSError("DNS"))
+    relay = api.Relay(session)
+    payload = api.call_payload(URI)
+    assert (await relay.send("dummy", payload)).status == "connection_failed"
+    assert session.post.call_count == 1
+    session.post.side_effect = None
+    assert (await relay.send("dummy", payload)).status == "accepted"
+    assert session.post.call_count == 2
+    assert api.TIMEOUT.total == 8 and api.TIMEOUT.ceil_threshold > 8
+
+
+@pytest.mark.parametrize("cancel_first", [False, True])
+async def test_duplicate_waits_for_failure_without_double_counting(cancel_first):
+    from types import SimpleNamespace
+
+    from homeassistant.exceptions import HomeAssistantError
+
+    from custom_components.yakphone_push.phone import Phone
+
+    started = asyncio.Event()
+    release = asyncio.Event()
+
+    async def delayed():
+        started.set()
+        await release.wait()
+        return SimpleNamespace(status=401)
+
+    session = fake()
+    session.post.return_value.__aenter__.side_effect = delayed
+    phone = Phone(SimpleNamespace(data={TOKEN: "dummy"}), api.Relay(session))
+    payload = api.call_payload(URI)
+    first = asyncio.create_task(phone.send(payload))
+    await asyncio.wait_for(started.wait(), 1)
+    second = asyncio.create_task(phone.send(payload))
+    await asyncio.sleep(0)
+    assert not second.done()
+    if cancel_first:
+        first.cancel()
+    release.set()
+    results = await asyncio.gather(first, second, return_exceptions=True)
+    assert isinstance(results[0], asyncio.CancelledError if cancel_first else HomeAssistantError)
+    assert isinstance(results[1], HomeAssistantError)
+    session.post.assert_called_once()
+    assert phone.errors == 1 and phone.last.status == "rejected"
+
+
+async def test_sensor_failure_cannot_resend_successful_call(caplog):
+    from types import SimpleNamespace
+
+    from custom_components.yakphone_push.phone import Phone
+
+    session = fake(204)
+    phone = Phone(SimpleNamespace(data={TOKEN: "dummy"}), api.Relay(session))
+    broken = MagicMock(side_effect=RuntimeError("secret details"))
+    healthy = MagicMock()
+    phone.listeners.update([broken, healthy])
+    payload = api.call_payload(URI)
+    await phone.send(payload)
+    await phone.send(payload)
+    session.post.assert_called_once()
+    healthy.assert_called_once()
+    assert phone.errors == 0 and phone.last.status == "accepted"
+    assert "secret details" not in caplog.text
+
+
+def test_reconfigure_never_echoes_a_legacy_password():
+    from types import SimpleNamespace
+
+    import probatio
+    from homeassistant.helpers import config_validation as cv
+
+    from custom_components.yakphone_push.config_flow import phone_schema
+
+    current = SimpleNamespace(title="Phone", data={SENDER: "sip:user:password123@host"})
+    fields = probatio.to_field_list(phone_schema(current), custom_serializer=cv.custom_serializer)
+    assert "password123" not in str(fields)
+    uri = "sip:100@[::1]:5060;transport=tcp"
+    assert api.call_payload(uri)["caller_uri"] == uri

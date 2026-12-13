@@ -1,17 +1,17 @@
 """Integration smoke test using an isolated Home Assistant registry."""
 
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import probatio
 from homeassistant import auth, bootstrap, config_entries, loader
 from homeassistant.components.blueprint.models import Blueprint, BlueprintInputs
 from homeassistant.components.blueprint.schemas import BLUEPRINT_SCHEMA
 from homeassistant.core import Context, HomeAssistant
+from homeassistant.exceptions import Unauthorized
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.script import Script
-from homeassistant.helpers.template import Template
 from homeassistant.util.yaml import load_yaml
 
 from custom_components.yakphone_push.const import CONF_YAK_PHONE_PUSH_TOKEN, DOMAIN, SENDER
@@ -70,9 +70,24 @@ async def test_lifecycle(tmp_path, monkeypatch):
         await subs.async_configure(more["flow_id"], form("Other", "b"))
         await hass.async_block_till_done()
         assert len(entry.subentries) == 2
+        await ring()
+        assert session.post.call_count == 1
+        assert entry.runtime_data[phone.id].last.status == "accepted"
+        before = session.post.call_count
+        other = next(k for k in entry.subentries if k != phone.id)
+        hass.config_entries.async_update_subentry(entry, entry.subentries[other], title="Renamed")
+        hass.config_entries.async_update_subentry(
+            entry, entry.subentries[phone.id], title="New name"
+        )
+        await hass.async_block_till_done()
+        await ring()
+        assert session.post.call_count == before
+        assert entry.runtime_data[phone.id] is phone
+        data["call_id"] = "pair"
         second_device = dr.async_get(hass).async_get_device_by_identifier(
             (DOMAIN, next(k for k in entry.subentries if k != phone.id)), entry.entry_id
         )
+        await check_permissions_and_disabled(hass, device, second_device, session, monkeypatch)
         session.post.return_value.__aenter__.return_value.status = 429
         import pytest
         from homeassistant.exceptions import HomeAssistantError
@@ -130,13 +145,33 @@ async def test_lifecycle(tmp_path, monkeypatch):
         assert secret["selector"]["text"]["type"] == "password"
         await subs.async_configure(edit["flow_id"], form("Changed", "c"))
         await hass.async_block_till_done()
+        data["call_id"] = "first"
+        await ring()
+        assert session.post.call_args.kwargs["json"]["token"] == "c" * 64
         data["call_id"] = "second"
         await ring()
         assert session.post.call_args.kwargs["json"]["token"] == "c" * 64
         other = next(k for k in entry.subentries if k != phone.id)
+        before = session.post.call_count
         hass.config_entries.async_remove_subentry(entry, other)
         await hass.async_block_till_done()
         assert len(hass.states.async_all("notify")) == 1
+        await ring()
+        assert session.post.call_count == before
+        assert session.post.call_args.kwargs["json"]["call_id"] == "second"
+        assert entry.runtime_data[phone.id].last.status == "accepted"
+        for index, ids in enumerate(([device.id, second_device.id], [second_device.id, device.id])):
+            before = session.post.call_count
+            with pytest.raises(HomeAssistantError, match="1 of 2"):
+                await hass.services.async_call(
+                    DOMAIN,
+                    "incoming_call",
+                    {**data, "call_id": f"after-removal-{index}"},
+                    target={"device_id": ids},
+                    blocking=True,
+                )
+            assert session.post.call_count == before + 1
+            assert session.post.call_args.kwargs["json"]["token"] == "c" * 64
         await hass.services.async_call(
             "notify",
             "send_message",
@@ -190,12 +225,65 @@ async def run_blueprint(hass, device_id, session):
         {"trigger": "voip_stack.call_received", "options": {"destination_account": "device_1"}}
     ]
     script = Script(hass, cv.SCRIPT_SCHEMA(config["actions"]), "Yak test", "automation")
-    for caller, cid in (("100", "1234"), ("Front Door", "other")):
-        scope = {"trigger": {"call": {"caller": caller, "call_id": cid}}}
-        scope["caller"] = Template(config["variables"]["caller"], hass).async_render(scope)
-        scope["sip_domain"] = config["variables"]["sip_domain"]
+    for caller, number, cid in (
+        ("100", None, "1234"),
+        ("Front Door", "100", "123.00"),
+        ("+123456", None, "123.0"),
+        ("None", None, "None"),
+        ("Front Door", None, "display-only"),
+        ("O'Neil", "a@b", "punctuation"),
+    ):
+        scope = {
+            "trigger": {"call": {"caller": caller, "caller_number": number, "call_id": cid}},
+            **config["variables"],
+        }
+        before = session.post.call_count
         await script.async_run(scope, Context())
+        assert session.post.call_count == before + 1
         sent = session.post.call_args.kwargs["json"]
         assert sent["caller_name"] == caller
-        assert sent["caller_uri"] == "sip:" + caller.replace(" ", "%20") + "@example.invalid"
+        expected = {"None": "anonymous", "display-only": "anonymous", "punctuation": "a%40b"}.get(
+            cid, number or caller
+        )
+        assert sent["caller_uri"] == "sip:" + expected + "@example.invalid"
         assert sent["call_id"] == cid
+
+
+async def check_permissions_and_disabled(hass, first, second, session, monkeypatch):
+    import pytest
+    from homeassistant.exceptions import HomeAssistantError
+    from homeassistant.helpers import entity_registry as er
+
+    orders = ([first.id, second.id], [second.id, first.id])
+    granted = {e.entity_id for e in er.async_entries_for_device(er.async_get(hass), first.id)}
+    user = MagicMock(is_admin=False)
+    user.permissions.check_entity.side_effect = lambda name, _: name in granted
+
+    async def send(ids, cid, context=None):
+        await hass.services.async_call(
+            DOMAIN,
+            "incoming_call",
+            {"caller_uri": "sip:test@example.invalid", "call_id": cid},
+            target={"device_id": ids},
+            blocking=True,
+            context=context,
+        )
+
+    before = session.post.call_count
+    with monkeypatch.context() as patch:
+        patch.setattr(type(hass.auth), "async_get_user", AsyncMock(return_value=user))
+        for ids in orders:
+            with pytest.raises(Unauthorized):
+                await send(ids, "unauthorized", Context(user_id="test-user"))
+    assert session.post.call_count == before
+    registry = dr.async_get(hass)
+    registry.async_update_device(second.id, disabled_by=dr.DeviceEntryDisabler.USER)
+    try:
+        for i, ids in enumerate(orders):
+            with pytest.raises(HomeAssistantError, match="1 of 2"):
+                await send(ids, f"disabled-{i}")
+            assert session.post.call_count == before + i + 1
+            assert session.post.call_args.kwargs["json"]["token"] == "a" * 64
+    finally:
+        registry.async_update_device(second.id, disabled_by=None)
+        await hass.async_block_till_done()

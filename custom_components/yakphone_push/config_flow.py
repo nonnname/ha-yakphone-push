@@ -13,12 +13,19 @@ from .const import DEFAULT_SENDER, DOMAIN, NAME, PHONE, SENDER
 
 def phone_schema(current=None):
     password = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+    sender = DEFAULT_SENDER
+    if current:
+        try:
+            sender = validate_field(current.data[SENDER], 1024, uri=True)
+        except ValueError:
+            # Never render an old address that might contain credentials.
+            sender = ""
     marker = vol.Optional if current else vol.Required
     return vol.Schema(
         {
             vol.Required(CONF_NAME, default=current.title if current else ""): str,
             marker(vol.Secret(TOKEN)): password,
-            vol.Required(SENDER, default=current.data[SENDER] if current else DEFAULT_SENDER): str,
+            vol.Required(SENDER, default=sender): str,
         }
     )
 

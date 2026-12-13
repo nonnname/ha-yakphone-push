@@ -34,16 +34,20 @@ triggers:
       destination_account: !input account
 variables:
   sip_domain: !input sip_domain
-  caller: "{{ trigger.call.caller | default('Anonymous', true) }}"
+  phones: !input phones
 conditions:
   - condition: template
     value_template: "{{ trigger.call.call_id | default('', true) | string | trim | length > 0 }}"
 actions:
   - action: yakphone_push.incoming_call
-    data:
-      device_id: !input phones
-      caller_name: "{{ caller }}"
-      caller_uri: >-
-        {% set user = (caller | string).split('@')[0] | regex_replace('^sips?:', '', ignorecase=true) %}
-        sip:{{ user | urlencode }}@{{ sip_domain | trim }}
-      call_id: "{{ trigger.call.call_id }}"
+    # Render one mapping so HA keeps numeric-looking SIP identifiers as strings.
+    data: >-
+      {% set c = trigger.call %}
+      {% set display = c.get('caller_name') or c.get('caller') or c.get('caller_number') or 'Anonymous' %}
+      {% set numeric = c.get('caller') | string %}
+      {% set user = c.get('caller_number') or c.get('source_account_username') or c.get('caller_account_username')
+          or c.get('source_extension') or c.get('caller_extension')
+          or (numeric if not c.get('caller_name') and numeric is match('^[+]?[0-9]+$') else 'anonymous') %}
+      {{ dict(device_id=phones, caller_name=display | string,
+              caller_uri='sip:' ~ (user | string | urlencode | replace('%2B', '+')) ~ '@' ~ (sip_domain | trim),
+              call_id=c.call_id | string) }}
