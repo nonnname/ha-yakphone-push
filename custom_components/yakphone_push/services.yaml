@@ -1,0 +1,22 @@
+incoming_call:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          filter:
+            - integration: yakphone_push
+          multiple: true
+    caller_uri:
+      required: true
+      example: "sip:100@example.invalid"
+      selector:
+        text:
+    caller_name:
+      example: "Front door"
+      selector:
+        text:
+    call_id:
+      example: "example-call-id"
+      selector:
+        text:

@@ -1,0 +1,49 @@
+blueprint:
+  name: VoIP Stack — Yak Phone incoming call
+  description: >-
+    Wake the selected phones whenever VoIP Stack offers a new call to the
+    selected SIP account, even while a previous registration is still valid.
+    Requires VoIP Stack, Yak Phone Push and Yak Phone Pro.
+  domain: automation
+  homeassistant:
+    min_version: "2026.11.0"
+  input:
+    account:
+      name: Destination SIP account
+      selector:
+        device:
+          filter:
+            - integration: voip_stack
+              model: SIP account
+    phones:
+      name: Yak Phone devices
+      selector:
+        device:
+          filter:
+            - integration: yakphone_push
+          multiple: true
+    sip_domain:
+      name: SIP domain
+      description: Hostname or IP address without a SIP scheme.
+      selector:
+        text: {}
+mode: parallel
+triggers:
+  - trigger: voip_stack.call_received
+    options:
+      destination_account: !input account
+variables:
+  sip_domain: !input sip_domain
+  caller: "{{ trigger.call.caller | default('Anonymous', true) }}"
+conditions:
+  - condition: template
+    value_template: "{{ trigger.call.call_id | default('', true) | string | trim | length > 0 }}"
+actions:
+  - action: yakphone_push.incoming_call
+    data:
+      device_id: !input phones
+      caller_name: "{{ caller }}"
+      caller_uri: >-
+        {% set user = (caller | string).split('@')[0] | regex_replace('^sips?:', '', ignorecase=true) %}
+        sip:{{ user | urlencode }}@{{ sip_domain | trim }}
+      call_id: "{{ trigger.call.call_id }}"

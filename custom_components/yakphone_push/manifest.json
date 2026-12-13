@@ -1,0 +1,14 @@
+{
+  "domain": "yakphone_push",
+  "name": "Yak Phone Push",
+  "codeowners": [
+    "@nonnname"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/nonnname/ha-yakphone-push",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/nonnname/ha-yakphone-push/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
