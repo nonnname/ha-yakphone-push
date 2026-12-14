@@ -29,7 +29,7 @@ The **Ring phone (test only)** button sends a real notification. It can wake a l
 
 1. In Yak Phone open **Push Notifications → Self-Hosted Push**. Use the production export for this iPhone.
 2. Add or reconfigure the phone in Home Assistant. Enable **Self-Hosted Push (direct Apple APNs)** and paste the VoIP token and the Base64 `push_secret` from the export. For messages, also paste the `alert_token`.
-3. Place the [Yak Phone APNs signing file](https://github.com/HaoQiUK/yakphone-push#configure) at `.secrets/yakphone-apns.txt` in your Home Assistant configuration directory. One signing file serves all configured phones.
+3. The [official YakPhone Push example](https://github.com/HaoQiUK/yakphone-push#configure) includes a signing file for the production app. Place that file at `.secrets/yakphone-apns.txt` in your Home Assistant configuration directory. One signing file serves all configured phones. The export from step 1 supplies the credentials for each phone.
 4. Press **Ring phone (test only)** and check the status. Then test a real call using the same automation. No external webhook or inbound port is required.
 
 The integration expects the original signing file from upstream revision `e03d45d7d6c02a68369a6b572f7c9845497ac836` with SHA-256 `4370f1193f6c6218be2597091783921fefd95a85df64e0b8cf0a56c61144b411`. Keep its original line endings and restrict access to the Home Assistant process.
