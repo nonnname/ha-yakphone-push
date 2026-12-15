@@ -42,22 +42,31 @@ If the status is `signer_unavailable`, check the signing file and reload the int
 
 ## VoIP Stack automation
 
-The optional [blueprint](blueprints/automation/voip_stack_incoming_call.yaml) was written for the [VoIP Stack fork with smartphone calling changes](https://github.com/nonnname/esphome-intercom/pull/5). Yak Phone Push works independently of that fork. If you use another SIP integration in Home Assistant, use this blueprint as an example. Create an automation with your SIP integration's incoming-call trigger, map its caller details and call ID, and call `yakphone_push.incoming_call` for the phones you want to ring.
+VoIP Stack routes the SIP call. Yak Phone Push sends the notification that wakes Yak Phone, which then registers with the PBX. For sleeping SIP phones, use a VoIP Stack build that includes late registration and SIP contact changes during ringing. The fix was merged into upstream `dev` for **2026.12.1**. See the [merged change](https://github.com/n-IA-hane/esphome-intercom/pull/187) and the [VoIP Stack setup guide](https://github.com/n-IA-hane/esphome-intercom/blob/dev/docs/USER_GUIDE.md#receive-calls-on-a-sleeping-sip-phone).
 
 [![Import the VoIP Stack blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fnonnname%2Fha-yakphone-push%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fvoip_stack_incoming_call.yaml)
 
-1. Import the blueprint into Home Assistant. For manual import, copy the YAML file to `blueprints/automation/yakphone_push/` under your Home Assistant configuration directory and reload automations.
-2. Create an automation from **VoIP Stack — Yak Phone incoming call**.
-3. Choose the receiving **SIP account** device, one or more **Yak Phone devices** and the **SIP domain** without a scheme. Use brackets around IPv6 addresses, for example `[2001:db8::1]`. Save and enable the automation.
-4. Call that account through the PBX. The automation needs real trigger data. Running its actions manually skips that context.
+1. Configure Yak Phone to register with the receiving VoIP Stack SIP account. Confirm that the iPhone can reach the SIP server from the networks where it will receive calls. For a private SIP server, this may require a VPN. Add the iPhone to Yak Phone Push using the [phone setup](#set-up-a-phone) above.
+2. **Enable Call Popups on the same receiving SIP account.** This keeps the call active while Yak Phone wakes and registers, even with no browser dashboard cards open. Another reachable destination can also keep the call active. If the PBX takes the account's unavailable route and ends the call, a later registration cannot recover it.
+3. Import the [blueprint](blueprints/automation/voip_stack_incoming_call.yaml) and create an automation from **VoIP Stack — Yak Phone incoming call**. For manual import, copy the YAML file to `blueprints/automation/yakphone_push/` in your Home Assistant configuration directory and reload automations.
+4. Choose the receiving **SIP account**, the **Yak Phone devices** to ring, and the **SIP domain** for the caller URI. Omit the scheme and use brackets around IPv6 addresses, for example `[2001:db8::1]`. Save and enable the automation.
+5. Lock the iPhone and call the account through the PBX. Check that the call can be answered and that audio works in both directions. The blueprint needs data from a real incoming call. Use **Ring phone (test only)** to check push delivery on its own.
 
-The trigger is `voip_stack.call_received` with `destination_account`. Every new call to that account qualifies, even when a previous SIP registration is still valid. The sender can be a browser, a phone or a door station. The blueprint preserves the PBX call ID and display name as text. It builds the SIP URI from the calling number, account username or extension and the selected domain. A numeric caller without a separate display name can supply the number. If no address is available, the SIP user is anonymous.
+The trigger is `voip_stack.call_received` with `destination_account`. It qualifies every new call offer for that account, including when a SIP registration is still present. The blueprint forwards the PBX call ID for deduplication and uses caller details to build the SIP URI.
 
-The PBX must keep the offer alive until the phone registers and send an INVITE to the reachable contact. Keep a working parallel destination if your PBX otherwise ends the call immediately. Check the automation trace, delivery status and SIP logs separately. The push action cannot cancel a previously delivered alert.
+For other SIP integrations, use the blueprint as an example. Create an automation with their incoming-call trigger and pass the caller details, call ID and selected phones to `yakphone_push.incoming_call`.
 
 ### Tested VoIP Stack setup
 
-We tested incoming calls on a physical iPhone running Yak Phone, using the smartphone calling changes in [nonnname/esphome-intercom PR #5](https://github.com/nonnname/esphome-intercom/pull/5). This is a fork of [VoIP Stack for Home Assistant and ESPHome](https://github.com/n-IA-hane/esphome-intercom).
+We tested calls from a Home Assistant browser client to Yak Phone on a locked iPhone over 5G and NetBird. The setup used Home Assistant Core 2026.12.2, a 0.2.0 development build of Yak Phone Push with Direct APNs, and VoIP Stack 2026.12.0 with the mobile-call changes in commit `ad9202a`. SIP used UDP, with a 32-second initial INVITE timeout and a 120-second ringing timeout. The tests covered a call without an existing SIP registration, answering after 20 seconds, two-way audio, hangup from either side, and immediate redial. The test caller was the browser client. See the [test report in the upstream PR](https://github.com/n-IA-hane/esphome-intercom/pull/187).
+
+The VoIP Stack maintainer separately verified late registration and two-way audio with Call Popups enabled, no open browser cards and no initial SIP contact. See the [maintainer's test report](https://github.com/n-IA-hane/esphome-intercom/pull/187#issuecomment-7728922358).
+
+### Troubleshoot a call stuck on Connecting
+
+- Check the automation trace for the matching call and the phone's delivery status. An accepted push confirms provider acceptance. The SIP logs show whether the iPhone registered and whether the PBX sent an INVITE to its current contact while the call was still ringing.
+- Verify that the iPhone can reach the SIP server over the expected network or VPN, and that Call Popups is enabled for the receiving account if it has no other reachable destination.
+- In our 5G and NetBird setup, using a reachable numeric IP address in both Yak Phone's SIP server setting and the blueprint's SIP domain made calls reliable. Try this as a comparison if a hostname leaves the call on **Connecting**. The cause was unresolved in that setup.
 
 ## Actions
 

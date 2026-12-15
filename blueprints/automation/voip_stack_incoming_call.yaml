@@ -3,10 +3,11 @@ blueprint:
   description: >-
     Wake the selected phones whenever VoIP Stack offers a new call to the
     selected SIP account, even while a previous registration is still valid.
-    Written for the VoIP Stack fork with smartphone calling changes in
-    nonnname/esphome-intercom PR #5. For other Home Assistant SIP integrations,
-    use this blueprint as an example and adapt the incoming-call trigger and
-    caller fields. Requires Yak Phone Push. Managed Relay requires Yak Phone Pro.
+    For sleeping SIP phones, use a VoIP Stack build with late SIP registration
+    during ringing and enable Call Popups on the destination account to keep
+    the call active while the phone wakes. For other SIP integrations, adapt
+    the incoming-call trigger and caller fields. Requires Yak Phone Push.
+    Managed Relay requires Yak Phone Pro.
   domain: automation
   source_url: https://github.com/nonnname/ha-yakphone-push/blob/main/blueprints/automation/voip_stack_incoming_call.yaml
   homeassistant:
